@@ -1,0 +1,10 @@
+interface:
+  display_name: "PMP Project Artifacts"
+  short_description: "Create PMP-ready project artifacts"
+  icon_small: "./assets/pmp-project-artifacts.svg"
+  icon_large: "./assets/pmp-project-artifacts.svg"
+  brand_color: "#2563EB"
+  default_prompt: "Use $pmp-project-artifacts to create a PMP-aligned project charter for my project."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,37 @@
+{
+  "created": "2026-05-08",
+  "requirement_summary": "# Cloud SaaS Requirement\n\nCreate a multi-tenant SaaS claims-processing application on Azure. The system needs web UI, API services, relational data storage, external payment integration, identity through Microsoft Entra ID, audit logging, monitoring, backup, DR, GDPR privacy controls, and a draw.io architecture diagram.\n",
+  "selected_templates": [
+    "adr.md",
+    "architecture-governance-checklist.md",
+    "architecture-intake.md",
+    "architecture-vision.md",
+    "azure-cloud-architecture.md",
+    "backup-dr-architecture.md",
+    "c4-diagram-pack.md",
+    "cloud-architecture.md",
+    "data-architecture.md",
+    "drawio-architecture-diagram.md",
+    "integration-architecture.md",
+    "nfr-catalog.md",
+    "observability-architecture.md",
+    "production-readiness-review.md",
+    "security-architecture.md",
+    "solution-architecture-document.md",
+    "well-architected-review.md"
+  ],
+  "selected_references": [
+    "azure-well-architected-reference.md",
+    "cloud-reference.md",
+    "compliance-reference.md",
+    "gdpr-reference.md",
+    "official-research-guide.md",
+    "production-grade-rules.md",
+    "template-catalog.md"
+  ],
+  "validation": [
+    "Run scripts/validate_output.py against completed Markdown artifacts.",
+    "Run scripts/validate_drawio_xml.py for .drawio/.xml diagrams.",
+    "Run scripts/score_architecture_pack.py for readiness scoring."
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI UX Pro Max"
+  short_description: "Searchable UI and UX design guidance"
+  default_prompt: "Use $ui-ux-pro-max to design or review this interface with a tailored design system and UX checks."

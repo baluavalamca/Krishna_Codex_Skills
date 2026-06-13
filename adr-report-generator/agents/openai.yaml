@@ -1,0 +1,8 @@
+interface:
+  display_name: "ADR Report Generator"
+  short_description: "Research-backed ADRs in MD, DOCX, PPTX, PDF"
+  icon_small: "./assets/adr-report-generator-icon-small.png"
+  icon_large: "./assets/adr-report-generator-icon-large.png"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $adr-report-generator to create a research-backed Lite or Full ADR and export it as Markdown, Word, PowerPoint, and PDF."
+

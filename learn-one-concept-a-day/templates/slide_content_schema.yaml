@@ -1,0 +1,25 @@
+topic: string
+topic_slug: string
+age_group: string
+language_level: "simple English"
+slides:
+  - slide_number: integer
+    title: string
+    subtitle: string
+    main_idea: string
+    kid_explanation: string
+    visual_elements:
+      - string
+    onslide_text:
+      - string
+    teacher_notes: string
+    vocabulary:
+      - word: string
+        meaning: string
+    activity: string
+    quiz:
+      question: string
+      options:
+        - string
+      answer: string
+    image_prompt: string

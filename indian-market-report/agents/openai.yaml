@@ -1,0 +1,8 @@
+interface:
+  display_name: "Indian Market Intelligence"
+  short_description: "Validated Indian market HTML reports"
+  icon_small: "./assets/indian-market-report-icon-small.png"
+  icon_large: "./assets/indian-market-report-icon-large.png"
+  brand_color: "#047857"
+  default_prompt: "Use $indian-market-report to create a trusted Indian market intelligence HTML PPT for the latest session."
+

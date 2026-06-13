@@ -1,0 +1,30 @@
+{
+  "name": "Universal Presentation Architect Skill",
+  "version": "1.3.0",
+  "description": "Research-first, design-first, modular presentation system for PPTX, PDF, and HTML slide decks across technical, non-technical, dashboard, finance, market, executive, and learning use cases.",
+  "entrypoint": "SKILL.md",
+  "supports": [
+    "PowerPoint",
+    "PDF",
+    "HTML slides",
+    "technical learning",
+    "non-technical learning",
+    "executive briefing",
+    "solution architecture",
+    "Power BI-style dashboards",
+    "finance and market presentations",
+    "visual asset planning",
+    "on-demand Noto Emoji asset usage",
+    "emoji license attribution guidance",
+    "progressive disclosure reference routing",
+    "lean SKILL.md dispatcher",
+    "Claude-inspired extended color theme",
+    "Blue Pencil liquid glass theme",
+    "Dark liquid glass gradient theme",
+    "source provenance",
+    "output validation",
+    "validation contract tests",
+    "generated-output fixture validation",
+    "reusable visual asset components"
+  ]
+}

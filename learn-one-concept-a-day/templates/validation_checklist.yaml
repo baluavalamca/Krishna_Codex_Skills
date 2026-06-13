@@ -1,0 +1,34 @@
+required:
+  pptx_created: true
+  all_images_created_or_fallback: true
+  slide_count_correct: true
+  summary_slide_present: true
+  drawing_slide_present: true
+  manifest_created: true
+content_checks:
+  - topic is present
+  - slide count matches manifest
+  - all required slides exist
+  - summary slide exists
+  - drawing slide exists
+  - vocabulary slide exists
+  - quiz or challenge exists
+  - no empty slide titles
+  - no unsafe content for kids
+image_checks:
+  - every slide has an image
+  - image files are readable
+  - image aspect ratio is 16:9
+  - image dimensions meet minimum requirement
+  - file size is not zero
+ppt_checks:
+  - PPTX exists
+  - PPTX slide count matches expected count
+  - slides are in order
+  - images are embedded
+  - widescreen layout is used
+quality_checks:
+  - no overly long slide text
+  - no missing slide number badges in prompts
+  - no missing safe-margin instruction in prompts
+  - no missing no-crop instruction in prompts

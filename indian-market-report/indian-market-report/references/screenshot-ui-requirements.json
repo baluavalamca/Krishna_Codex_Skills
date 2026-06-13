@@ -1,0 +1,131 @@
+{
+  "name": "Indian Daily Market Analysis Screenshot UI Contract",
+  "version": "2026-05-09",
+  "purpose": "Make generated HTML PPT reports match the user's provided reference screenshots as closely as possible while staying responsive, single-file, source-backed, and SEBI-safe.",
+  "source_images_observed": [
+    "ChatGPT Image May 9, 2026, 06_58_27 PM.png",
+    "ChatGPT Image May 9, 2026, 07_20_03 PM.png",
+    "ChatGPT Image May 9, 2026, 07_20_13 PM.png",
+    "ChatGPT Image May 9, 2026, 07_20_21 PM.png",
+    "ChatGPT Image May 9, 2026, 07_20_30 PM.png",
+    "ChatGPT Image May 9, 2026, 07_20_39 PM.png",
+    "ChatGPT Image May 9, 2026, 07_20_52 PM.png",
+    "ChatGPT Image May 9, 2026, 07_20_59 PM.png",
+    "ChatGPT Image May 9, 2026, 07_21_05 PM.png",
+    "ChatGPT Image May 9, 2026, 07_21_12 PM.png",
+    "ChatGPT Image May 9, 2026, 07_21_18 PM.png",
+    "ChatGPT Image May 9, 2026, 07_21_28 PM.png",
+    "ChatGPT Image May 9, 2026, 07_21_36 PM.png",
+    "ChatGPT Image May 9, 2026, 07_21_42 PM.png",
+    "ChatGPT Image May 9, 2026, 07_21_51 PM.png",
+    "ChatGPT Image May 9, 2026, 07_21_58 PM.png",
+    "ChatGPT Image May 9, 2026, 07_22_05 PM.png",
+    "ChatGPT Image May 9, 2026, 07_22_13 PM.png",
+    "ChatGPT Image May 9, 2026, 07_22_19 PM.png",
+    "ChatGPT Image May 9, 2026, 07_22_25 PM.png"
+  ],
+  "layout": {
+    "stage": "Full viewport PPT-style canvas with no scrolling in normal desktop presentation mode.",
+    "desktop_reference_size": "1536x1024 or 16:10-like presentation frame, visually compatible with 1600x1024 screenshots.",
+    "grid": "Left content area plus fixed right control rail. Main area uses dense card grids, not marketing-style sections.",
+    "header": {
+      "left": "Rounded slide badge with icon and text: Slide N of Total.",
+      "center": "Large title: Indian Daily Market Analysis. Subtitle in blue or theme accent.",
+      "right": "Calendar icon, generated/report timestamp, and green market status pill."
+    },
+    "right_rail": {
+      "position": "Always fixed visually on the right side of each slide.",
+      "controls": ["theme", "read_out", "fullscreen", "slide_number", "previous", "next", "slide_index"],
+      "shape": "Large circular glossy icon controls with labels below on desktop.",
+      "mobile": "Keep controls icon-only and compact; hide labels when width is constrained."
+    },
+    "footer": {
+      "required": "One compact disclaimer/info strip at the bottom of each slide.",
+      "source_rows": "Use source information rows where source coverage is meaningful."
+    }
+  },
+  "visual_style": {
+    "default_theme": "Exchange Light",
+    "themes": ["Exchange Light", "Terminal Dark", "Volatility High Contrast", "Closing Bell"],
+    "metaphor": "modern glossy financial dashboard: soft glass cards, subtle inner highlights, crisp borders, restrained shadows, semantic multicolor icons.",
+    "avoid": ["flat plain document look", "single-color palette", "decorative blobs", "empty text-heavy slides", "visible text navigation buttons inside button elements"],
+    "colors": {
+      "positive": "#078c35",
+      "negative": "#e72025",
+      "warning": "#ee7b00",
+      "primary": "#0451d8",
+      "purple": "#5f35c8",
+      "teal": "#007d93",
+      "ink": "#07142f",
+      "light_background": "#f7fbff",
+      "dark_background": "#061726"
+    },
+    "icon_rules": {
+      "use_icons_for": ["metrics", "risk", "flows", "trend", "calendar", "sources", "verification", "voice", "fullscreen", "navigation"],
+      "style": "Use Lucide-style inline SVG icons or a real Lucide icon library when building a React app. For single-file HTML PPT output, embed the SVG icons inline and do not require lucide-react at runtime.",
+      "hit_target": "Minimum 44x44 px; preferred rail circle 64-74 px desktop.",
+      "asset_policy": [
+        "Do not extract icons from generated PNG screenshots.",
+        "Do not use PNG/JPG icons unless the user provides them as assets.",
+        "Do not invent official company, broker, exchange, or regulator logos.",
+        "Use text badges for NSE, BSE, SEBI, RBI, Moneycontrol, TradingView, and broker names unless official logo assets are provided.",
+        "Use inline SVG or CSS-only shapes for gauges, donut charts, mini line charts, progress bars, heatmaps, and navigation bubbles."
+      ],
+      "required_icon_names": [
+        "Sun",
+        "Moon",
+        "Volume2",
+        "Maximize2",
+        "ChevronUp",
+        "ChevronDown",
+        "Grid2X2",
+        "TrendingUp",
+        "TrendingDown",
+        "Activity",
+        "Building2",
+        "Landmark",
+        "Calendar",
+        "TriangleAlert",
+        "Info",
+        "ShieldCheck"
+      ]
+    }
+  },
+  "slide_patterns": {
+    "overview": "Top metric cards, sentiment gauge, FII/DII or source-flow card, trend chart, gainers/losers or top signals, source strip.",
+    "sector": "Horizontal sector bars, sector heatmap, weekly trend bars, summary bullets, key-insight strip.",
+    "news": "Priority cards, ranked impact table, impact donut, key themes, watch-next icons.",
+    "trend": "Index metric cards, large trend/candlestick-style chart where data exists, trend summary table, breadth card, technical insight strip.",
+    "flows": "FII/DII metric cards, flow trend bars, breadth donut, key takeaways, source row.",
+    "global": "Global cue tiles, commodities/bonds only when enabled or market-critical, global risk gauge, source row.",
+    "options": "Nifty/Bank Nifty context cards, option-chain table from available cells, OI/PCR visual, expiry-risk notes.",
+    "watchlist": "Evidence-ranked table with score and verification status, score breakdown bars, sector summary tiles.",
+    "analyst_view": "Consider / Avoid / Verify columns with clear risk labels and no personalized advice.",
+    "coverage": "One consolidated Data Quality & Coverage slide for missing, stale, image-only, unread, or unavailable data.",
+    "learning": "Optional concept/glossary/fun-fact slides only if they add value and do not replace market data.",
+    "final": "Day in review, key levels/checklist/risk framework, final SEBI-safe view."
+  },
+  "data_rules": {
+    "truthfulness": "Never fabricate market prices, VIX, OI, FII/DII, sector returns, holidays, filings, or index levels. Render unavailable values as coverage limitations.",
+    "source_priority": ["NSE/BSE/SEBI/RBI/company filings", "official broker or market-data sources", "reputable news", "Telegram/social discovery"],
+    "must_show_dates": ["report_date", "report_window", "generated_at", "timezone"],
+    "empty_sections": "Do not create a slide only to say no data; consolidate into Data Quality & Coverage.",
+    "suppressed_by_default": ["IPO", "metals", "currency"],
+    "action_language": ["Consider", "Watch", "Avoid", "Verify", "Wait"],
+    "disclaimer": "Research support only. Not personalized investment advice. No guaranteed returns."
+  },
+  "responsive_rules": {
+    "desktop": "Dense dashboard cards can use 2-5 columns depending on slide pattern.",
+    "tablet": "Reduce rail width, collapse metric rows, hide rail labels, keep header readable.",
+    "mobile": "Slides may become vertically stacked preview pages but must not overlap; controls remain usable.",
+    "typography": "Use clamp() but never viewport-only font scaling. Keep letter spacing at 0.",
+    "overflow": "No card, table, chart, or control may overflow its slide bounds at 1536x1024, 1366x768, 1280x720, 1024x768, or mobile widths."
+  },
+  "validation_checks": [
+    "Requires screenshot-ui marker in generated HTML.",
+    "Requires right rail controls with circular icon buttons.",
+    "Requires Exchange Light and Terminal Dark themes.",
+    "Requires at least one chart-like visual per major market slide where data exists.",
+    "Fails on Date: n/a, empty section slides, external CSS/JS, visible Prev/Next/Read/Pause/Fullscreen button text inside button elements, or missing aria labels."
+  ]
+}

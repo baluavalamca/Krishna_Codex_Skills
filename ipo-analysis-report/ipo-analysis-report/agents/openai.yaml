@@ -1,0 +1,6 @@
+interface:
+  display_name: "IPO Analysis Report"
+  short_description: "Deep IPO business and valuation reports"
+  brand_color: "#0F766E"
+  default_prompt: "Use $ipo-analysis-report to analyze this IPO with business, demand, competitor, valuation, and risk research."
+

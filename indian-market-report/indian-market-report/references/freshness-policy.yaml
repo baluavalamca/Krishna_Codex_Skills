@@ -1,0 +1,32 @@
+version: 1
+timezone: Asia/Kolkata
+report_windows:
+  today_latest:
+    rule: Fetch live/latest public and official sources before analysis.
+    stale_if_older_than_hours: 12
+  daily:
+    rule: Use previous Asia/Kolkata calendar day unless user specifies date.
+    stale_if_outside_requested_window: true
+  weekly:
+    rule: Use the last completed trading week unless user specifies otherwise.
+freshness_labels:
+  current: Data is from live/latest source for today or current session.
+  requested-window: Data falls inside requested date/session window.
+  historical-context: Older data used only for comparison or trend context.
+  stale: Data is older than requested window and should not drive action.
+  unknown: Source date cannot be determined.
+holiday_rules:
+  - If NSE/BSE are closed, state the holiday and use last valid trading session for market close metrics.
+  - If a source has no posts for the window, mark no_posts_in_window.
+  - If a source only has older posts, mark stale and do not use for final action labels.
+conflict_rules:
+  - Official exchange/regulatory source wins over Telegram/news.
+  - Market data source wins over screenshot text for prices.
+  - If two reputable news sources conflict and no official source is found, mark verify.
+action_freshness_rules:
+  consider: Requires current or requested-window data and high or medium confidence.
+  watch: Allows requested-window or historical-context when marked as trend context.
+  avoid: Can use stale data only if the reason is explicitly stale or unverified.
+  verify: Use for unconfirmed, single-source, rumor, OCR-only, or conflicting claims.
+  wait: Use when event risk or missing latest data prevents a stronger label.
+

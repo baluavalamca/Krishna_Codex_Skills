@@ -1,0 +1,108 @@
+version: 1
+report_sections:
+  - executive_summary
+  - major_news_priority_board
+  - indian_market_snapshot
+  - vix_and_volatility
+  - weekly_trend_close_line
+  - global_markets
+  - economic_releases
+  - event_calendar
+  - market_holiday_calendar
+  - fii_dii_flows
+  - sector_heatmap
+  - results_tracker
+  - ipo_allotment_listing_tracker
+  - exchange_listings_actions
+  - exchange_filings_corporate_announcements
+  - metals_commodities
+  - currency_rates_macro
+  - options_data
+  - broker_research_views
+  - source_stated_trading_calls
+  - what_to_consider
+  - what_to_avoid
+  - what_to_verify_before_entry
+  - watchlist_ranked_by_evidence
+  - missing_stale_extraction_limitations
+  - final_sebi_safe_analyst_view
+extraction_types:
+  - telegram_text
+  - telegram_images
+  - telegram_documents
+  - pdf
+  - docx
+  - xlsx
+  - pptx
+  - html_linked_pages
+  - gmail_body
+  - gmail_attachments
+sentiment_values:
+  - positive
+  - negative
+  - neutral
+  - mixed
+impact_values:
+  - high
+  - medium
+  - low
+action_labels:
+  - consider
+  - watch
+  - avoid
+  - verify
+  - wait
+cell_required_fields:
+  - section
+  - headline
+  - one_line_summary
+  - sentiment
+  - market_impact
+  - action_label
+  - freshness
+  - confidence
+  - source_quality
+  - source_links
+html_requirements:
+  - full_screen_slides
+  - multiple_themes
+  - keyboard_navigation
+  - icon_only_navigation
+  - circular_icon_controls
+  - accessible_icon_labels
+  - fullscreen_icon_button
+  - voice_readout_icon_controls
+  - chart_first_market_slides
+  - no_empty_section_slides
+  - data_quality_coverage_slide
+  - disclaimer_slide_or_footer
+market_visuals:
+  - candlestick_chart
+  - weekly_close_line_chart
+  - vix_line_chart
+  - fii_dii_bar_chart
+  - options_oi_or_strike_bar_chart
+  - sector_heatmap
+  - global_market_signal_tiles
+  - event_calendar_timeline
+  - sentiment_impact_matrix
+  - source_coverage_table
+validation_rules:
+  - no_personalized_buy_sell_commands
+  - no_guaranteed_returns
+  - no_empty_tba_rows
+  - no_date_na
+  - no_visible_text_navigation_buttons
+  - no_visible_dropdown_navigation
+  - no_repeated_empty_slides
+  - every_icon_control_has_aria_label
+  - charts_present_when_data_exists
+  - viewport_fit_no_overlap
+  - every_major_claim_has_source
+  - stale_data_not_used_for_action_without_warning
+  - unread_images_reported
+  - source_stated_calls_separated_from_analysis
+default_hidden_sections:
+  - ipo_allotment_listing_tracker
+  - metals_commodities
+  - currency_rates_macro

@@ -1,0 +1,32 @@
+{
+  "created": "2026-05-08",
+  "requirement_summary": "# On-Prem Enterprise Requirement\n\nDesign an on-premises enterprise workflow application hosted in a regulated datacenter using VMware vSphere. The system needs network segmentation, database storage, backup and restore, monitoring, patching, disaster recovery, and ISO 27001-aligned security controls.\n",
+  "selected_templates": [
+    "adr.md",
+    "architecture-governance-checklist.md",
+    "architecture-intake.md",
+    "architecture-vision.md",
+    "backup-dr-architecture.md",
+    "c4-diagram-pack.md",
+    "data-architecture.md",
+    "infrastructure-architecture.md",
+    "nfr-catalog.md",
+    "observability-architecture.md",
+    "onprem-architecture.md",
+    "onprem-vmware-architecture.md",
+    "security-architecture.md",
+    "solution-architecture-document.md"
+  ],
+  "selected_references": [
+    "compliance-reference.md",
+    "iso27001-reference.md",
+    "official-research-guide.md",
+    "production-grade-rules.md",
+    "template-catalog.md"
+  ],
+  "validation": [
+    "Run scripts/validate_output.py against completed Markdown artifacts.",
+    "Run scripts/validate_drawio_xml.py for .drawio/.xml diagrams.",
+    "Run scripts/score_architecture_pack.py for readiness scoring."
+  ]
+}

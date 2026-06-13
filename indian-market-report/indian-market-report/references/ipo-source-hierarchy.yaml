@@ -1,0 +1,113 @@
+version: 1
+purpose: Validate and label IPO data for Indian market reports.
+confidence_tiers:
+  tier_1_official:
+    label: Official / highest confidence
+    sources:
+      - name: NSE Public Issues / IPO
+        url: https://www.nseindia.com/market-data/public-issues-initial-public-offering-ipo
+        use_for:
+          - current NSE issues
+          - forthcoming issues
+          - RHP links
+      - name: NSE Corporate Filings - Offer Documents
+        url: https://www.nseindia.com/companies-listing/corporate-filings-offer-documents
+        use_for:
+          - RHP
+          - prospectus
+          - final listing documents
+      - name: NSE Corporate Filings - Summary Documents
+        url: https://www.nseindia.com/companies-listing/corporate-filings-summary-documents
+        use_for:
+          - issue summary documents
+          - basis of allotment
+          - final listing documents
+      - name: BSE Public Issues
+        url: https://www.bseindia.com/publicissue.html
+        use_for:
+          - BSE/Mainboard/SME issue status
+          - public issue details
+      - name: SEBI Public Issues Filings
+        url: https://www.sebi.gov.in/filings/public-issues.html
+        use_for:
+          - DRHP
+          - RHP
+          - final offer document verification
+      - name: KFintech IPO Status
+        url: https://ipostatus.kfintech.com/
+        use_for:
+          - allotment status
+        caveat: May be JavaScript/CAPTCHA protected; use manual verify when automation cannot read it.
+      - name: MUFG Intime / Link Intime allotment portal
+        url: https://in.mpms.mufg.com/
+        use_for:
+          - allotment status
+        caveat: Use issue-specific links where available.
+      - name: Bigshare IPO allotment portal
+        url: https://www.bigshareonline.com/
+        use_for:
+          - allotment status
+        caveat: Use issue-specific links where available.
+  tier_2_practical_aggregators:
+    label: Practical aggregator / source-labeled
+    sources:
+      - name: Moneycontrol IPO
+        url: https://www.moneycontrol.com/ipo/
+        use_for:
+          - open IPOs
+          - upcoming IPOs
+          - closed/listed IPOs
+          - subscription
+          - allotment dates
+          - listing dates
+          - registrar links
+      - name: Chittorgarh IPO
+        url: https://www.chittorgarh.com/
+        use_for:
+          - IPO calendar
+          - subscription
+          - registrar links
+          - SME/mainboard separation
+          - GMP context
+  tier_3_context_only:
+    label: Context only / low confidence
+    sources:
+      - IPO Watch
+      - IPO Central
+      - IPOCraft
+      - broker IPO pages
+      - Telegram/social posts
+rules:
+  official_override: NSE/BSE/SEBI/registrar data overrides aggregator, broker, Telegram, and GMP sources.
+  gmp_label: Always label GMP as "market chatter / unofficial"; never present GMP as official valuation.
+  social_label: If only Telegram/GMP/social data is available, use Verify or Watch, never Consider.
+  registrar_blocked: If registrar pages are JavaScript/CAPTCHA protected, include the official registrar link and mark status as "manual verify".
+template_fields:
+  open_ipo:
+    required_when_available:
+      - name
+      - platform
+      - price_band
+      - lot_size
+      - issue_size
+      - open_date
+      - close_date
+      - subscription
+      - rhp_link
+      - source_tier
+  upcoming_ipo:
+    required_when_available:
+      - name
+      - expected_open_date
+      - price_band
+      - issue_size
+      - source_tier
+  closed_or_listed_ipo:
+    required_when_available:
+      - name
+      - allotment_date
+      - refund_date
+      - demat_credit_date
+      - listing_date
+      - listing_gain_or_ltp
+      - source_tier

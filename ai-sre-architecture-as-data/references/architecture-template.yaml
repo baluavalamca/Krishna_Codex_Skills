@@ -1,0 +1,896 @@
+schema_version: "1.0"
+template_name: "architecture-as-data-ai-sre-platform"
+client_name: "<client-name>"
+environment: "<dev | test | stage | prod>"
+owner_team: "<platform-engineering-team>"
+business_unit: "<business-unit>"
+
+cloud:
+  provider: "<azure | aws | gcp | hybrid | multi_cloud>"
+  primary_account_scope:
+    azure_subscription_id: "<subscription-id-if-azure>"
+    aws_account_id: "<aws-account-id-if-aws>"
+    gcp_project_id: "<gcp-project-id-if-gcp>"
+  organization_scope:
+    azure_management_group: "<management-group-if-azure>"
+    aws_organization_unit: "<aws-ou-if-aws>"
+    gcp_folder_or_org: "<gcp-folder-or-org-if-gcp>"
+  primary_region: "<region>"
+  secondary_region: "<region>"
+
+provider_services:
+  observability:
+    metrics: "<azure-monitor | cloudwatch | cloud-monitoring | third-party>"
+    logs: "<log-analytics | cloudwatch-logs | cloud-logging | third-party>"
+    tracing: "<application-insights | x-ray | cloud-trace | opentelemetry | third-party>"
+    query_language: "<kql | logs-insights | gcp-logging-query | logql | spl | other>"
+  governance:
+    policy: "<azure-policy | aws-config-and-scp | gcp-organization-policy | third-party>"
+    asset_inventory: "<azure-resource-graph | aws-config | cloud-asset-inventory | third-party>"
+    audit: "<azure-activity-log | cloudtrail | cloud-audit-logs | third-party>"
+  identity:
+    workload_identity: "<managed-identity | iam-role | service-account | workload-identity-federation | other>"
+    secrets_provider: "<key-vault | secrets-manager | parameter-store | secret-manager | third-party-vault>"
+    key_management: "<key-vault | aws-kms | cloud-kms | third-party-kms>"
+  eventing:
+    events: "<event-grid | eventbridge | eventarc | pubsub | third-party>"
+    queue_or_bus: "<service-bus | sqs-sns | pubsub | kafka | other>"
+  remediation:
+    execution_runtime: "<azure-automation-functions-logic-apps | ssm-automation-lambda-step-functions | cloud-run-workflows-functions | third-party>"
+  networking:
+    network: "<vnet | vpc | gcp-vpc | hybrid-network>"
+    private_connectivity: "<private-link | vpc-endpoints | private-service-connect | vpn | expressroute | direct-connect | cloud-interconnect | other>"
+    load_balancing: "<front-door-app-gateway-load-balancer | elb-alb-nlb-global-accelerator | cloud-load-balancing | third-party>"
+    dns: "<azure-dns-private-dns | route53 | cloud-dns | third-party>"
+    waf_ddos: "<azure-waf-ddos | aws-waf-shield | cloud-armor | third-party>"
+  data_protection:
+    backup: "<azure-backup | aws-backup | backup-and-dr-service | native-service-backup | third-party>"
+    replication: "<zone-redundant | cross-region | multi-az | multi-region | service-native | third-party>"
+    archival: "<storage-lifecycle | s3-lifecycle | cloud-storage-lifecycle | third-party>"
+
+metadata:
+  architecture_name: "<architecture-name>"
+  business_service: "<business-service-name>"
+  criticality: "<tier-1 | tier-2 | tier-3>"
+  primary_region: "<region>"
+  secondary_region: "<region>"
+  source_of_truth: "git"
+  documentation_mode: "living-documentation"
+  last_reviewed: "<yyyy-mm-dd>"
+  architecture_owner: "<owner-name-or-team>"
+  technical_owner: "<technical-owner>"
+  business_owner: "<business-owner>"
+
+governance:
+  policy:
+    enabled: true
+    mode: "enforce"
+    provider: "<azure-policy | aws-config-and-scp | gcp-organization-policy | third-party-policy>"
+    required_controls:
+      - telemetry_export_to_central_observability
+      - required_tags
+      - private_connectivity_required_where_supported
+      - deny_public_network_access_where_supported
+      - workload_identity_required
+      - encryption_required
+      - backup_required_for_stateful_services
+    telemetry_settings:
+      destination_type: "<log_analytics | cloudwatch_logs | cloud_logging | third-party>"
+      workspace_or_sink_name: "<observability-workspace-or-sink-name>"
+      enforcement: "deploy_if_not_exists"
+    required_tags:
+      - name: "Application"
+        required: true
+      - name: "Environment"
+        required: true
+      - name: "Owner"
+        required: true
+      - name: "CostCenter"
+        required: true
+      - name: "Criticality"
+        required: true
+    drift_detection:
+      enabled: true
+      sources:
+        - provider_policy_compliance
+        - provider_resource_inventory
+        - terraform_plan
+        - cloudformation_change_set
+        - bicep_what_if
+        - gcloud_plan_or_validator
+      action_on_drift: "create_incident_or_task"
+
+identity_and_access:
+  automation_identity:
+    type: "<user_assigned_managed_identity | iam_role | service_account | workload_identity_federation>"
+    name: "<automation-identity-name>"
+    account_scope: "<subscription-id | aws-account-id | gcp-project-id>"
+    resource_container: "<resource-group | aws-account-or-ou | gcp-project-or-folder>"
+  rbac:
+    default_mode: "least_privilege"
+    human_approval_required_for_write_actions: true
+    read_only_investigation_roles:
+      - "Reader"
+      - "Monitoring Reader"
+      - "Log Analytics Reader"
+      - "CloudWatchReadOnlyAccess"
+      - "roles/monitoring.viewer"
+    remediation_execution_roles:
+      - "Website Contributor"
+      - "Virtual Machine Contributor"
+      - "Azure Kubernetes Service Cluster User Role"
+      - "Network Contributor"
+    secret_access_roles:
+      - "Key Vault Secrets User"
+      - "SecretsManagerReadWrite-or-read-only-custom-role"
+      - "roles/secretmanager.secretAccessor"
+    forbidden_roles:
+      - "Owner"
+      - "User Access Administrator"
+  secrets:
+    provider: "<azure_key_vault | aws_secrets_manager | aws_parameter_store | gcp_secret_manager | third-party-vault>"
+    vault_name: "<vault-or-secret-store-name>"
+    rules:
+      - "Never store PATs, OAuth tokens, passwords, API keys, or certificates in YAML."
+      - "YAML may reference secret names only."
+      - "Automation fetches secrets at runtime using provider-native workload identity."
+    secret_references:
+      incident_system_client_id: "<secret-name-if-required>"
+      incident_system_client_secret: "<secret-name-if-required>"
+      approval_channel_client_secret: "<secret-name-if-required>"
+      source_control_token: "<secret-name-if-required>"
+      cicd_token: "<secret-name-if-required>"
+
+service_catalog:
+  services:
+    - name: "<service-name>"
+      service_id: "<unique-service-id>"
+      business_owner: "<business-owner>"
+      technical_owner: "<technical-owner>"
+      criticality: "<tier-1 | tier-2 | tier-3>"
+      runtime: "<app-service | aks | eks | gke | ec2 | gce | vm | lambda | cloud-functions | cloud-run | function-app | container-app>"
+      cloud_provider: "<azure | aws | gcp | hybrid>"
+      account_scope: "<subscription-id | aws-account-id | gcp-project-id>"
+      resource_container: "<resource-group | aws-resource-tags-or-stack | gcp-project-or-namespace>"
+      primary_region: "<primary-region>"
+      secondary_region: "<secondary-region>"
+      resources:
+        compute_name: "<app-service | eks-service | gke-service | cloud-run-service | vm | function>"
+        kubernetes_cluster_name: "<aks | eks | gke cluster name if any>"
+        function_name: "<function-name-if-any>"
+        tracing_resource_name: "<application-insights | x-ray | cloud-trace | third-party>"
+        log_workspace_or_sink: "<log-analytics | cloudwatch-log-group | cloud-logging-sink | third-party>"
+        database_name: "<database-name>"
+        cache_name: "<redis-cache-name>"
+        service_bus_namespace: "<service-bus-namespace>"
+      health:
+        health_check_endpoint: "https://<service-url>/health"
+        deep_health_check_endpoint: "https://<service-url>/health/deep"
+        expected_status_code: 200
+        max_response_time_ms: 1000
+        dependency_health_checks:
+          - name: "<database-name>"
+            type: "azure-sql"
+            check_mode: "connection-and-query"
+          - name: "<cache-name>"
+            type: "azure-cache-redis"
+            check_mode: "ping"
+          - name: "<queue-or-topic-name>"
+            type: "service-bus"
+            check_mode: "send-or-peek-test"
+      static_dependencies:
+        upstream:
+          - "<upstream-service-1>"
+          - "<upstream-service-2>"
+        downstream:
+          - "<downstream-service-1>"
+          - "<database>"
+          - "<cache>"
+          - "<message-broker>"
+      dynamic_dependency_sources:
+        enabled: true
+        sources:
+          - name: "provider-native-application-map-or-service-map"
+            priority: 1
+          - name: "opentelemetry-traces"
+            priority: 2
+          - name: "provider-resource-inventory"
+            priority: 3
+          - name: "cmdb-or-service-catalog"
+            priority: 4
+          - name: "vm-insights-map"
+            priority: 5
+            status: "transitional"
+            note: "Do not make this the long-term dependency source."
+
+observability:
+  logs:
+    provider: "<log_analytics | cloudwatch_logs | cloud_logging | third-party>"
+    workspace_or_log_group_or_sink: "<observability-workspace-or-sink-name>"
+    retention_days: 90
+    daily_cap_gb: 50
+    cost_control_enabled: true
+  tracing:
+    provider: "<application_insights | x_ray | cloud_trace | opentelemetry | third-party>"
+    enabled: true
+    distributed_tracing: true
+    adaptive_sampling_enabled: true
+  opentelemetry:
+    enabled: true
+    trace_correlation_required: true
+    service_name_required: true
+    environment_tag_required: true
+  alerts:
+    provider: "<azure_monitor | cloudwatch | cloud_monitoring | third-party>"
+    enabled: true
+    action_groups:
+      - name: "<automation-action-target>"
+        type: "webhook"
+      - name: "<platform-oncall-action-group>"
+        type: "email_sms_voice"
+  synthetic_monitoring:
+    enabled: true
+    provider: "<application-insights-availability-tests | cloudwatch-synthetics | cloud-monitoring-synthetic-monitors | third-party>"
+    frequency_minutes: 5
+    timeout_seconds: 10
+    alert_on_failure_count: 2
+    locations:
+      - "<region-1>"
+      - "<region-2>"
+      - "<region-3>"
+    tests:
+      - name: "<service-health-test>"
+        url: "https://<service-url>/health"
+        expected_status_code: 200
+      - name: "<critical-user-journey-test>"
+        type: "multi-step-or-playwright"
+        expected_result: "login-or-transaction-success"
+  health_model:
+    states:
+      - "healthy"
+      - "degraded"
+      - "unhealthy"
+      - "maintenance"
+      - "unknown"
+    golden_signals:
+      - "latency"
+      - "traffic"
+      - "errors"
+      - "saturation"
+      - "availability"
+      - "dependency_health"
+    correlation:
+      trace_id_required: true
+      request_id_required: true
+      service_name_required: true
+      environment_tag_required: true
+      owner_tag_required: true
+    telemetry_categories:
+      - "operational"
+      - "security"
+      - "audit"
+      - "business"
+      - "dependency"
+    data_governance:
+      pii_redaction_required: true
+      retention_policy_required: true
+      sampling_policy_required: true
+      raw_log_access_restricted: true
+
+networking:
+  topology:
+    pattern: "<hub-spoke | landing-zone | shared-vpc | transit-gateway | flat | hybrid>"
+    network_name: "<network-name>"
+    cidr_or_address_space: "<cidr-range>"
+    environments_separated: true
+    tiers:
+      - name: "ingress"
+        subnet: "<subnet-name-or-cidr>"
+      - name: "application"
+        subnet: "<subnet-name-or-cidr>"
+      - name: "data"
+        subnet: "<subnet-name-or-cidr>"
+      - name: "management"
+        subnet: "<subnet-name-or-cidr>"
+  connectivity:
+    internet_ingress_allowed: "<true | false | limited>"
+    internet_egress_allowed: "<true | false | limited>"
+    private_connectivity_required: true
+    provider_private_connectivity: "<private-link | vpc-endpoint | private-service-connect | vpn | expressroute | direct-connect | cloud-interconnect | other>"
+    nat_or_egress_gateway: "<nat-gateway | cloud-nat | egress-proxy | firewall | other>"
+    on_prem_connectivity: "<none | vpn | expressroute | direct-connect | cloud-interconnect | sdwan>"
+  dns:
+    provider: "<azure-dns | route53 | cloud-dns | third-party>"
+    private_dns_required: true
+    split_horizon_required: "<true | false>"
+    failover_records_required: "<true | false>"
+  segmentation:
+    firewall_policy_required: true
+    microsegmentation_required: "<true | false>"
+    allowed_inbound_sources:
+      - "<source-cidr-or-identity>"
+    allowed_outbound_destinations:
+      - "<destination-fqdn-cidr-or-service-tag>"
+    denied_paths:
+      - "direct_public_database_access"
+      - "management_ports_from_internet"
+
+traffic_management:
+  ingress:
+    public_entrypoint: "<none | global-load-balancer | regional-load-balancer | api-gateway | ingress-controller | cdn>"
+    internal_entrypoint: "<none | internal-load-balancer | service-mesh | private-api-gateway>"
+    layer: "<l4 | l7 | both>"
+    tls_termination: "<edge | load-balancer | service | passthrough>"
+    certificate_source: "<managed-certificate | key-vault | acm | certificate-manager | third-party>"
+    mtls_required: "<true | false>"
+  load_balancing:
+    provider: "<azure-front-door-app-gateway-load-balancer | aws-alb-nlb-global-accelerator | gcp-cloud-load-balancing | third-party>"
+    scope: "<global | regional | zonal | internal | external>"
+    health_probe_path: "/health"
+    unhealthy_target_behavior: "remove_from_rotation"
+    cross_zone_or_cross_region_enabled: "<true | false>"
+    session_affinity: "<none | cookie | source-ip | application>"
+    connection_draining_seconds: 30
+    timeout_seconds: 30
+  application_protection:
+    waf_enabled: true
+    ddos_protection_enabled: true
+    bot_protection_enabled: "<true | false>"
+    rate_limiting_enabled: true
+  deployment_routing:
+    blue_green_supported: true
+    canary_supported: true
+    weighted_routing_supported: true
+    rollback_routing_supported: true
+
+incident_management:
+  incident_system:
+    enabled: true
+    name: "<incident-system-name>"
+    type: "<servicenow | jira-service-management | pagerduty | custom-itsm | other>"
+    instance_url: "https://<incident-system-url>"
+    auth:
+      type: "oauth"
+      client_id_secret_ref: "<incident-system-client-id-secret-name>"
+      client_secret_ref: "<incident-system-client-secret-name>"
+    incident_creation:
+      enabled: true
+      default_assignment_group: "<assignment-group>"
+      severity_mapping:
+        sev1: "P1"
+        sev2: "P2"
+        sev3: "P3"
+        sev4: "P4"
+    incident_enrichment:
+      attach_alert_context: true
+      attach_kql_results: true
+      attach_dependency_graph: true
+      attach_recent_deployments: true
+      attach_recommended_action: true
+      attach_confidence_score: true
+      attach_rollback_plan: true
+
+human_in_the_loop:
+  enabled: true
+  approval_required_for:
+    - "restart_service"
+    - "scale_out"
+    - "rollback_deployment"
+    - "modify_network_rule"
+    - "failover_region"
+    - "delete_or_recreate_resource"
+    - "change_firewall_rule"
+    - "change_rbac"
+  collaboration_channels:
+    primary_approval_channel:
+      enabled: true
+      tool: "<microsoft-teams | slack | servicenow | jira | pagerduty | custom-portal | other>"
+      channel_name: "<approval-channel-name>"
+      approval_card_type: "<adaptive_card | interactive_message | portal_task | custom>"
+      actions:
+        - "approve"
+        - "reject"
+        - "request_more_context"
+        - "escalate_to_human"
+    slack:
+      enabled: false
+      channel_name: "<slack-channel-name>"
+  approval_policy:
+    minimum_approvers: 1
+    sev1_requires_senior_approver: true
+    critical_action_requires_two_approvers: true
+    approval_timeout_minutes: 15
+    timeout_action: "escalate"
+  audit:
+    record_approver: true
+    record_timestamp: true
+    record_decision_reason: true
+    store_in:
+      - "incident_system_work_notes"
+      - "immutable_audit_storage"
+
+ai_sre_agent:
+  mode: "review-first"
+  autonomy_level: "guarded"
+  max_actions_per_incident: 3
+  max_queries_per_incident: 20
+  max_runtime_minutes: 15
+  global_limits:
+    max_concurrent_incidents: 10
+    max_concurrent_queries_per_account_scope: 50
+    max_concurrent_remediation_actions: 3
+    max_api_calls_per_minute: 100
+    backoff_strategy: "exponential"
+    circuit_breaker_enabled: true
+  self_monitoring:
+    enabled: true
+    health_endpoint: "https://<ai-sre-agent-url>/health"
+    non_ai_fallback_alert_enabled: true
+    fallback_action_group: "<human-platform-oncall-action-group>"
+    alert_if_agent_unhealthy_minutes: 5
+    alert_if_no_heartbeat_minutes: 5
+  hallucination_controls:
+    enabled: true
+    rules:
+      - "Agent must cite telemetry source for every diagnosis."
+      - "Agent must classify confidence as low, medium, or high."
+      - "Agent cannot execute remediation based only on LLM reasoning."
+      - "Agent must use golden provider-specific queries before generating custom queries."
+      - "Agent must compare static YAML dependencies with live telemetry dependencies."
+      - "Agent must show rollback plan before remediation."
+      - "Agent must request human approval for all medium, high, and critical risk actions."
+  investigation_workflow:
+    stages:
+      - name: "collect_alert_context"
+        required: true
+      - name: "identify_affected_service"
+        required: true
+      - name: "load_architecture_yaml"
+        required: true
+      - name: "load_static_dependencies"
+        required: true
+      - name: "collect_dynamic_dependencies"
+        required: true
+      - name: "run_golden_query_library"
+        required: true
+      - name: "check_synthetic_test_results"
+        required: true
+      - name: "check_recent_deployments"
+        required: true
+      - name: "check_change_records"
+        required: true
+      - name: "generate_root_cause_hypothesis"
+        required: true
+      - name: "assign_confidence_score"
+        required: true
+      - name: "recommend_remediation"
+        required: true
+      - name: "prepare_rollback_plan"
+        required: true
+      - name: "request_human_approval"
+        required_for_write_actions: true
+      - name: "execute_remediation"
+        requires_approval: true
+      - name: "validate_recovery"
+        required: true
+      - name: "update_incident"
+        required: true
+      - name: "generate_postmortem_draft"
+        required: true
+
+remediation_actions:
+  allowed:
+    - name: "restart_app_service"
+      provider_scope: "<azure | aws | gcp | any>"
+      risk: "medium"
+      requires_approval: true
+    - name: "scale_out_app_service"
+      provider_scope: "<azure | aws | gcp | any>"
+      risk: "medium"
+      requires_approval: true
+    - name: "rollback_last_deployment"
+      risk: "high"
+      requires_approval: true
+    - name: "clear_safe_cache"
+      risk: "low"
+      requires_approval: false
+    - name: "restart_function_app"
+      provider_scope: "<azure | aws | gcp | any>"
+      risk: "medium"
+      requires_approval: true
+    - name: "failover_to_secondary_region"
+      risk: "critical"
+      requires_approval: true
+      requires_two_approvers: true
+  denied:
+    - "delete_database"
+    - "disable_firewall"
+    - "grant_owner_role"
+    - "delete_secret_store"
+    - "disable_telemetry_export"
+    - "disable_security_policy"
+    - "delete_backup"
+    - "disable_logging"
+
+query_library:
+  strategy: "golden-query-first"
+  provider_query_language: "<kql | logs-insights | gcp-logging-query | logql | spl | other>"
+  allow_agent_generated_queries: true
+  agent_generated_queries_require_review: true
+  azure_kql_examples:
+    - id: "app_service_5xx_spike"
+      name: "App Service 5xx Spike"
+      purpose: "Detect increase in server-side failures."
+      query: |
+        requests
+        | where timestamp > ago(30m)
+        | summarize total=count(), failures=countif(success == false) by bin(timestamp, 5m), cloud_RoleName
+        | extend failure_rate = todouble(failures) / todouble(total) * 100
+        | where failure_rate > 5
+        | order by timestamp desc
+    - id: "dependency_failure_rate"
+      name: "Dependency Failure Rate"
+      purpose: "Find failing downstream dependencies."
+      query: |
+        dependencies
+        | where timestamp > ago(30m)
+        | summarize total=count(), failures=countif(success == false), avg_duration_ms=avg(duration) by target, type
+        | extend failure_rate = todouble(failures) / todouble(total) * 100
+        | where failures > 0
+        | order by failure_rate desc
+    - id: "slow_requests"
+      name: "Slow Requests"
+      purpose: "Find slow endpoints causing latency."
+      query: |
+        requests
+        | where timestamp > ago(30m)
+        | summarize avg_duration_ms=avg(duration), p95_duration_ms=percentile(duration, 95), count() by name
+        | order by p95_duration_ms desc
+    - id: "exceptions_by_type"
+      name: "Exceptions by Type"
+      purpose: "Identify top exception types."
+      query: |
+        exceptions
+        | where timestamp > ago(30m)
+        | summarize count() by type, outerMessage
+        | order by count_ desc
+    - id: "recent_deploy_correlation"
+      name: "Recent Deployment Correlation"
+      purpose: "Check whether failures started after deployment."
+      query: |
+        traces
+        | where timestamp > ago(2h)
+        | where message has_any ("deployment", "release", "slot swap", "build")
+        | order by timestamp desc
+  aws_logs_insights_examples:
+    - id: "lambda_errors"
+      name: "Lambda Errors"
+      purpose: "Find recent function errors."
+      query: |
+        fields @timestamp, @message, @logStream
+        | filter @message like /ERROR|Exception/
+        | sort @timestamp desc
+        | limit 100
+    - id: "api_gateway_5xx"
+      name: "API Gateway 5xx"
+      purpose: "Find server-side API failures."
+      query: |
+        fields @timestamp, status, requestId, path
+        | filter status >= 500
+        | sort @timestamp desc
+        | limit 100
+  gcp_logging_query_examples:
+    - id: "cloud_run_errors"
+      name: "Cloud Run Errors"
+      purpose: "Find recent Cloud Run error logs."
+      query: |
+        resource.type="cloud_run_revision"
+        severity>=ERROR
+    - id: "gke_container_errors"
+      name: "GKE Container Errors"
+      purpose: "Find recent Kubernetes container errors."
+      query: |
+        resource.type="k8s_container"
+        severity>=ERROR
+
+cost_management:
+  enabled: true
+  budget_scope: "<resource-group | aws-account | gcp-project | cost-center | tag-or-label>"
+  resource_container: "<ai-sre-resource-container>"
+  monthly_budget_amount: 1000
+  currency: "USD"
+  budget_alert_thresholds:
+    - percent: 50
+      action: "notify"
+    - percent: 80
+      action: "notify-and-review"
+    - percent: 100
+      action: "disable-noncritical-agent-runs"
+  telemetry_cost_controls:
+    provider_log_daily_cap_or_budget: 50
+    retention_days: 90
+    query_limits:
+      max_queries_per_incident: 20
+      max_query_time_range_hours_default: 2
+      require_approval_for_query_range_over_days: 7
+
+deployment_and_change_tracking:
+  ci_cd:
+    provider: "<azure-devops | github-actions | gitlab | jenkins>"
+    track_deployments: true
+    deployment_metadata_required:
+      - build_id
+      - commit_sha
+      - release_version
+      - deployed_by
+      - deployment_time
+      - rollback_version
+  change_correlation:
+    enabled: true
+    lookback_window_minutes: 120
+    sources:
+      - "provider_activity_or_audit_log"
+      - "deployment_pipeline"
+      - "distributed_traces"
+      - "change_management_records"
+
+resilience:
+  availability:
+    target_slo_percent: 99.9
+    critical_user_journeys:
+      - name: "<journey-name>"
+        availability_target_percent: 99.9
+        latency_target_ms: 1000
+        error_budget_policy: "<policy-name>"
+    zone_redundancy_required: true
+    multi_zone_or_multi_az_enabled: true
+    active_active_supported: "<true | false>"
+    active_passive_supported: "<true | false>"
+    graceful_degradation_required: true
+  failure_mode_analysis:
+    required: true
+    scenarios:
+      - "compute_instance_or_pod_failure"
+      - "zone_failure"
+      - "region_failure"
+      - "database_unavailable"
+      - "dependency_timeout"
+      - "identity_provider_failure"
+      - "network_path_failure"
+      - "bad_deployment"
+      - "operator_error"
+      - "data_corruption"
+  self_healing:
+    enabled: true
+    actions:
+      - "restart_unhealthy_instance_or_pod"
+      - "replace_failed_node"
+      - "remove_unhealthy_backend_from_rotation"
+      - "scale_out_on_saturation"
+    max_automatic_actions_per_hour: 5
+    escalation_on_repeated_failure: true
+  backup_and_restore:
+    required: true
+    validation_frequency: "monthly"
+    backup_provider: "<azure-backup | aws-backup | google-backup-and-dr | database-native | third-party>"
+    backup_scope:
+      - "databases"
+      - "object_storage"
+      - "file_shares"
+      - "vm_disks"
+      - "configuration"
+      - "iac_state"
+      - "critical_secrets_metadata"
+    schedule: "<hourly | daily | weekly | custom>"
+    retention:
+      short_term_days: 35
+      long_term_months: 12
+    immutable_backups_required: true
+    encrypted_backups_required: true
+    cross_region_backup_required: "<true | false>"
+    restore_testing:
+      required: true
+      frequency: "monthly"
+      evidence_destination: "<audit-storage-or-ticket-system>"
+      max_restore_time_minutes: "<target-restore-time>"
+  rollback:
+    required: true
+    strategy: "<blue-green | slot-swap | canary | previous-version-restore>"
+  disaster_recovery:
+    enabled: true
+    rto_minutes: 30
+    rpo_minutes: 15
+    secondary_region: "<secondary-region>"
+    strategy: "<backup-restore | pilot-light | warm-standby | active-passive | active-active>"
+    failover_requires_approval: true
+    failback_plan_required: true
+    dr_test_frequency: "quarterly"
+    last_dr_test_date: "<yyyy-mm-dd>"
+    dr_success_criteria:
+      - "rto_met"
+      - "rpo_met"
+      - "data_integrity_validated"
+      - "users_can_access_recovered_environment"
+      - "monitoring_and_alerting_active_after_failover"
+
+data_protection:
+  classification:
+    data_classes:
+      - "<public | internal | confidential | restricted>"
+    regulated_data_present: "<true | false>"
+    residency_requirement: "<none | country | region | custom>"
+  redundancy:
+    required: true
+    mode: "<zonal | zone-redundant | geo-redundant | cross-region | multi-region | service-native>"
+    synchronous_replication_required: "<true | false>"
+    asynchronous_replication_allowed: "<true | false>"
+    replication_lag_threshold_seconds: "<max-lag-seconds>"
+  data_stores:
+    - name: "<data-store-name>"
+      type: "<sql | nosql | object | file | queue | cache | search | warehouse>"
+      source_of_truth: true
+      backup_required: true
+      point_in_time_restore_required: "<true | false>"
+      versioning_required: "<true | false>"
+      soft_delete_required: "<true | false>"
+      purge_protection_required: "<true | false>"
+      legal_hold_required: "<true | false>"
+      encryption_at_rest: true
+      encryption_in_transit: true
+      customer_managed_key_required: "<true | false>"
+  lifecycle:
+    retention_policy_required: true
+    archive_policy_required: "<true | false>"
+    deletion_policy_required: true
+    data_disposal_approval_required: true
+
+security:
+  network:
+    private_endpoints_required: true
+    public_access_disabled_where_supported: true
+    firewall_required: true
+    waf_required: true
+    ddos_protection_required: true
+    network_segmentation_required: true
+    egress_filtering_required: true
+    management_ports_publicly_blocked: true
+  identity:
+    least_privilege_required: true
+    privileged_access_workflow_required: true
+    break_glass_accounts_required: true
+    mfa_required_for_humans: true
+    workload_identity_required: true
+    long_lived_keys_forbidden: true
+  data_protection:
+    encryption_at_rest: true
+    encryption_in_transit: true
+    customer_managed_key_required: false
+    key_rotation_required: true
+    secret_rotation_required: true
+    pii_in_logs_forbidden: true
+  supply_chain:
+    container_image_scanning: true
+    dependency_scanning: true
+    iac_scanning: true
+    secret_scanning: true
+    sbom_required: true
+    artifact_signing_required: "<true | false>"
+    provenance_required: "<true | false>"
+  compliance:
+    control_frameworks:
+      - "<iso27001 | soc2 | pci | hipaa | gdpr | client-specific>"
+    evidence_collection_required: true
+    exception_process_required: true
+    security_testing_required: true
+    threat_model_required: true
+  audit:
+    agent_actions_logged: true
+    approval_decisions_logged: true
+    logs_immutable_storage: true
+    security_logs_to_siem: true
+    admin_activity_logged: true
+    data_access_logged: "<true | false>"
+
+documentation_generation:
+  enabled: true
+  output_formats:
+    - "markdown"
+    - "docx"
+    - "pdf"
+    - "pptx"
+    - "architecture_diagram"
+    - "technical_flow_diagram"
+    - "security_boundary_diagram"
+    - "network_topology_diagram"
+    - "traffic_management_diagram"
+    - "resilience_dr_diagram"
+    - "service_dependency_table"
+    - "operational_runbook"
+    - "proposal_document"
+    - "executive_deck"
+    - "research_appendix"
+    - "postmortem_template"
+  diagrams:
+    architecture:
+      source: "yaml"
+      output: "drawio-or-mermaid"
+    flow:
+      source: "yaml"
+      output: "mermaid"
+    security_boundary:
+      source: "yaml"
+      output: "drawio-or-mermaid"
+    network_topology:
+      source: "yaml"
+      output: "drawio-or-mermaid"
+    traffic_management:
+      source: "yaml"
+      output: "drawio-or-mermaid"
+    resilience_dr:
+      source: "yaml"
+      output: "drawio-or-mermaid"
+  research_appendix:
+    required: true
+    sources:
+      - "official_cloud_provider_docs"
+      - "official_third_party_vendor_docs"
+      - "user_provided_context"
+    fields:
+      - "source_title"
+      - "publisher"
+      - "url"
+      - "research_date"
+      - "architecture_domain"
+      - "relevance"
+      - "decision_or_yaml_section_influenced"
+  client_ready_exports:
+    docx_report_required: "<true | false>"
+    pdf_report_required: "<true | false>"
+    pptx_deck_required: "<true | false>"
+    editable_markdown_required: true
+    render_and_layout_verify_required: true
+  update_rule:
+    - "Every pull request changing YAML must regenerate documentation."
+    - "Generated documentation must be reviewed in PR."
+    - "Production deployment blocked if documentation generation fails."
+
+quality_gates:
+  pre_production:
+    required_checks:
+      - "yaml_schema_validation"
+      - "security_policy_validation"
+      - "rbac_least_privilege_check"
+      - "provider_telemetry_export_check"
+      - "synthetic_tests_configured"
+      - "golden_query_library_present"
+      - "rollback_plan_present"
+      - "cost_budget_present"
+      - "human_approval_flow_present"
+      - "agent_self_monitoring_present"
+      - "global_concurrency_limits_present"
+      - "network_segmentation_review"
+      - "private_connectivity_review"
+      - "load_balancer_health_probe_test"
+      - "waf_policy_validation"
+      - "dns_failover_review"
+      - "backup_policy_present"
+      - "restore_test_evidence_present"
+      - "data_redundancy_review"
+      - "rto_rpo_defined"
+      - "dr_runbook_present"
+      - "failure_mode_analysis_present"
+  production:
+    required_checks:
+      - "provider_policy_compliance"
+      - "incident_system_integration_test"
+      - "approval_channel_test"
+      - "synthetic_monitoring_test"
+      - "agent_dry_run_test"
+      - "fallback_non_ai_alert_test"
+      - "audit_log_validation"
+      - "load_balancer_failover_test"
+      - "backup_restore_test"
+      - "dr_exercise_or_tabletop"
+      - "security_log_siem_validation"
+      - "data_access_audit_validation"
+      - "cost_anomaly_alert_test"

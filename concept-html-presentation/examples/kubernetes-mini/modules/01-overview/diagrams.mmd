@@ -1,0 +1,6 @@
+flowchart TD
+  User[User] --> API[API Server]
+  API --> Controller[Controller]
+  Controller --> Node[Worker Node]
+  Node --> Pod[Pod]
+

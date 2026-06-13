@@ -1,0 +1,19 @@
+{
+  "deck_title": "RAG Fundamentals",
+  "created_date": "2026-05-13",
+  "research_required": true,
+  "freshness_date": "2026-05-13",
+  "sources": [
+    {
+      "title": "Official retrieval augmented generation documentation",
+      "url_or_path": "https://example.com/official-rag-docs",
+      "source_type": "official-docs",
+      "retrieved_date": "2026-05-13",
+      "used_for_slides": [1, 2, 3],
+      "notes": "Used for RAG definition and workflow concepts."
+    }
+  ],
+  "assumptions": ["Audience is beginner technical."],
+  "limitations": ["Example source URL is a placeholder for fixture validation only."],
+  "disclaimers": []
+}

@@ -1,0 +1,75 @@
+{
+  "description": "Common alias and typo mappings for safer card identification. Use aliases only as candidates; verify exact variant with the user or official issuer page when ambiguity affects advice.",
+  "last_updated_on": "2026-05-09",
+  "aliases": [
+    {
+      "input_aliases": [
+        "spi barth petroleum",
+        "sbi barth petroleum",
+        "sbi bharat petroleum",
+        "bpcl sbi"
+      ],
+      "canonical_card_name": "BPCL SBI Card",
+      "issuer_name": "SBI Card",
+      "confidence": "medium",
+      "notes": "Common user typo for BPCL SBI Card."
+    },
+    {
+      "input_aliases": [
+        "spi barth petroleum octane",
+        "sbi barth petroleum octane",
+        "sbi bharat petroleum octane",
+        "bpcl sbi octane"
+      ],
+      "canonical_card_name": "BPCL SBI Card Octane",
+      "issuer_name": "SBI Card",
+      "confidence": "medium",
+      "notes": "Common user typo for BPCL SBI Card Octane."
+    },
+    {
+      "input_aliases": [
+        "axis indian oil rupay platinum",
+        "axis bank indian oil rupy platinum",
+        "axis iocl rupay",
+        "indianoil axis rupay"
+      ],
+      "canonical_card_name": "IndianOil Axis Bank RuPay Credit Card",
+      "issuer_name": "Axis Bank",
+      "confidence": "medium",
+      "notes": "Confirm exact network and variant before purchase-specific advice."
+    },
+    {
+      "input_aliases": [
+        "indusind aura edge",
+        "aura edge card",
+        "platinum aura edge"
+      ],
+      "canonical_card_name": "Platinum Aura Edge Credit Card",
+      "issuer_name": "IndusInd Bank",
+      "confidence": "medium",
+      "notes": "IndusInd has multiple Aura Edge pages; verify exact plan when benefits differ."
+    },
+    {
+      "input_aliases": [
+        "hdfc corporate platinum",
+        "hdfc bank corporate platinum"
+      ],
+      "canonical_card_name": "Corporate Platinum Credit Card",
+      "issuer_name": "HDFC Bank",
+      "confidence": "high",
+      "notes": "Treat as corporate/commercial card; many consumer offers may exclude it."
+    },
+    {
+      "input_aliases": [
+        "axis titanium",
+        "axis bank titanium",
+        "titanium smart traveller",
+        "titanium smart traveler"
+      ],
+      "canonical_card_name": "Titanium Smart Traveller Credit Card",
+      "issuer_name": "Axis Bank",
+      "confidence": "medium",
+      "notes": "Axis uses both Traveller and Traveler spelling across pages."
+    }
+  ]
+}

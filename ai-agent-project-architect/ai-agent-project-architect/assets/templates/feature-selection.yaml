@@ -1,0 +1,138 @@
+project:
+  name: ai-agent-platform
+  mode: standard # mvp | standard | enterprise | future
+  project_language: python
+  package_manager: uv
+  api_framework: fastapi
+  provider_mode: undecided # local | azure | aws | gcp | hybrid | multi_cloud | undecided
+
+research:
+  official_docs_required: true
+  research_manifest_required: true
+  unverified_guidance_policy: mark_as_assumption
+
+models:
+  provider_abstraction: true
+  providers:
+    openai: selectable
+    gemini: selectable
+    claude: selectable
+    local_or_open_weight: optional
+  fallback_order: []
+  cost_budget_required: true
+  timeout_retry_policy_required: true
+
+agentic_ai:
+  orchestration:
+    direct_provider_sdk: selectable
+    openai_agents_sdk: selectable
+    langchain: selectable
+    langgraph: selectable
+  patterns:
+    single_agent: selectable
+    tool_calling: selectable
+    router_agent: selectable
+    planner_executor: optional
+    supervisor_worker: optional
+    evaluator_optimizer: selectable
+    human_in_loop: selectable
+  reliability:
+    max_steps: required
+    max_tool_calls: required
+    recursion_limits: required
+    fallback_paths: required
+
+rag:
+  enabled: selectable
+  context_rag: selectable
+  metadata_rag: selectable
+  page_index_rag: selectable
+  graph_rag: optional
+  hybrid_rag: selectable
+  reranking: selectable
+  citations: required_if_enabled
+  acl_aware_retrieval: required_for_enterprise
+  stale_document_policy: required_if_enabled
+
+data:
+  sqlalchemy_async_orm: selectable
+  alembic: selectable
+  relational_database: selectable
+  vector_db: selectable
+  graph_db: optional
+  audit_tables: required
+  retention_policy: required
+  backup_restore: required
+
+integrations:
+  contract_first: true
+  roles:
+    identity_provider: optional
+    secrets_manager: required
+    approval_channel: optional
+    incident_system: optional
+    system_of_record: optional
+    source_control: optional
+    observability_backend: required
+    mcp_server: optional
+    custom_api: optional
+  per_integration_required_fields:
+    - auth
+    - permissions
+    - payload_schema
+    - event_model
+    - limits
+    - retries
+    - idempotency
+    - audit
+    - data_retention
+    - failure_modes
+    - contract_tests
+
+mcp:
+  in_scope: selectable
+  host_application: selectable
+  client_required: selectable
+  server_required: selectable
+  implementation:
+    official_mcp_sdk_client: selectable
+    official_mcp_sdk_server: selectable
+    fastmcp_client: selectable
+    fastmcp_server: selectable
+  transports:
+    stdio: selectable
+    streamable_http: selectable
+    in_memory: optional_for_tests
+    sse_legacy_only: discouraged
+  runtime_environment:
+    powershell_commands_required: when_windows_or_cross_platform
+    bash_commands_required: when_linux_macos_or_cross_platform
+    container_entrypoint_required: when_containerized
+    ci_runner_commands_required: when_ci_is_in_scope
+  validation:
+    list_tools_smoke_test: required_if_in_scope
+    read_resource_smoke_test: required_if_resources_exist
+    call_tool_smoke_test: required_if_tools_exist
+
+platform:
+  memory: selectable
+  observability: required
+  evaluation: required
+  compliance: required
+  audit_logging: required
+  local_runner: required
+  ci_quality_gates: required
+
+deployment:
+  docker: required
+  kubernetes: optional
+  private_networking: required_for_enterprise
+  api_gateway_or_edge: required_for_production
+  waf: required_for_public_apps
+  rate_limits: required
+  secrets_management: required
+  blue_green_or_canary: required_for_production
+  rollback_plan: required
+  disaster_recovery: required_for_production
+  rpo_rto: required_for_production
+  cost_optimization: required

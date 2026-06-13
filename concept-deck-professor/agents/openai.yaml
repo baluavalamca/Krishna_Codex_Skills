@@ -1,0 +1,8 @@
+interface:
+  display_name: "Concept Deck Professor"
+  short_description: "Build Gamma-style technical teaching decks."
+  icon_small: "./assets/concept-deck-professor-icon-small.png"
+  icon_large: "./assets/concept-deck-professor-icon-large.png"
+  brand_color: "#BE123C"
+  default_prompt: "Use $concept-deck-professor to create a beginner-friendly Gamma-style teaching presentation for a technical concept with official documentation research, simple explanations, dark rounded code blocks, large polished concept visualizations, glossary terms, and Bala Krishna Avula creator branding."
+

@@ -1,0 +1,8 @@
+interface:
+  display_name: "Concept HTML Presentation"
+  short_description: "Module-by-module concept HTML deck workflow with validation"
+  icon_small: "./assets/concept-html-presentation-icon-small.png"
+  icon_large: "./assets/concept-html-presentation-icon-large.png"
+  brand_color: "#B45309"
+  default_prompt: "Use $concept-html-presentation to create a staged HTML presentation for [topic]."
+

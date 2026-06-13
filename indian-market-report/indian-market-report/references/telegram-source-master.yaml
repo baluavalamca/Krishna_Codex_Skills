@@ -1,0 +1,108 @@
+version: 1
+timezone: Asia/Kolkata
+primary_channels:
+  - handle: daytradertelugu
+    url: https://t.me/s/daytradertelugu
+    category: telugu_market_news
+    trust_tier: support
+    notes: Public preview is often image-heavy; OCR or image understanding required.
+  - handle: moneycontrolcom
+    url: https://t.me/s/moneycontrolcom
+    category: news
+    trust_tier: reputable_news
+  - handle: ndtvprofitnews
+    url: https://t.me/s/ndtvprofitnews
+    category: news
+    trust_tier: reputable_news
+  - handle: livemint
+    url: https://t.me/s/livemint
+    category: news
+    trust_tier: reputable_news
+  - handle: bsindiaofficial
+    url: https://t.me/s/bsindiaofficial
+    category: news
+    trust_tier: reputable_news
+  - handle: fyersofficial
+    url: https://t.me/s/fyersofficial
+    category: broker
+    trust_tier: official_broker
+  - handle: investyadnya
+    url: https://t.me/s/investyadnya
+    category: education_research
+    trust_tier: support
+  - handle: indextradingnitin
+    url: https://t.me/s/indextradingnitin
+    category: trading_calls
+    trust_tier: source_stated_only
+  - handle: moneypurseadv
+    url: https://t.me/s/moneypurseadv
+    category: market_alerts
+    trust_tier: support
+    notes: Very image-heavy; do not silently ignore unread images.
+  - handle: KotakNeo
+    url: https://t.me/s/KotakNeo
+    category: broker
+    trust_tier: official_broker
+  - handle: TheOfficialUpstox
+    url: https://t.me/s/TheOfficialUpstox
+    category: broker
+    trust_tier: official_broker
+  - handle: Official_AngelOne
+    url: https://t.me/s/Official_AngelOne
+    category: broker
+    trust_tier: official_broker
+  - handle: zerodhain
+    url: https://t.me/s/zerodhain
+    category: broker
+    trust_tier: official_broker
+  - handle: OfficialHDFCsecurities
+    url: https://t.me/s/OfficialHDFCsecurities
+    category: broker
+    trust_tier: official_broker
+  - handle: growwhq
+    url: https://t.me/s/growwhq
+    category: broker
+    trust_tier: official_broker
+  - handle: stockedgeapp
+    url: https://t.me/s/stockedgeapp
+    category: analytics
+    trust_tier: support
+recommended_additions:
+  - handle: cnbc_tv18
+    url: https://t.me/s/cnbc_tv18
+    category: news
+    trust_tier: reputable_news
+  - handle: HinduBusinessLine
+    url: https://t.me/s/HinduBusinessLine
+    category: news_commodities_macro
+    trust_tier: reputable_news
+  - handle: Bloomberg
+    url: https://t.me/s/Bloomberg
+    category: global_macro
+    trust_tier: reputable_news
+  - handle: motilaloswalofficial
+    url: https://t.me/s/motilaloswalofficial
+    category: broker
+    trust_tier: official_broker
+  - handle: ICICIdirectofficial
+    url: https://t.me/s/ICICIdirectofficial
+    category: broker
+    trust_tier: official_broker
+  - handle: ZerodhaPulse
+    url: https://t.me/s/ZerodhaPulse
+    category: aggregator
+    trust_tier: support
+skipped_aliases:
+  - alias: ndtvprofiynews
+    reason: Typo; use ndtvprofitnews.
+  - alias: businessindiaofficial
+    reason: Not found as public channel; use bsindiaofficial.
+  - alias: t.memoneypurse
+    reason: Typo; use moneypurseadv.
+  - alias: moneypurse
+    reason: Not the usable public source found; use moneypurseadv.
+  - alias: zerodha
+    reason: Resolved to unrelated signal channel; use zerodhain.
+  - alias: axis direct
+    reason: No normal public username confirmed; skip until provided.
+

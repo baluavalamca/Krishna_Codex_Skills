@@ -1,0 +1,53 @@
+topic: "<Topic>"
+topic_slug: "<topic-slug>"
+age_group: "6-12"
+slide_count: 16
+slides:
+  - slide_number: 1
+    title: "Title / Wonder Question"
+    purpose: "Introduce the topic with curiosity."
+  - slide_number: 2
+    title: "What Is <Topic>?"
+    purpose: "Give a simple definition."
+  - slide_number: 3
+    title: "Why <Topic> Matters"
+    purpose: "Explain importance in daily life."
+  - slide_number: 4
+    title: "Main Parts / Key Components"
+    purpose: "Show the main pieces children should know."
+  - slide_number: 5
+    title: "How It Works"
+    purpose: "Explain the process simply."
+  - slide_number: 6
+    title: "Types / Categories"
+    purpose: "Group related examples."
+  - slide_number: 7
+    title: "Real-Life Examples"
+    purpose: "Connect the concept to familiar places or situations."
+  - slide_number: 8
+    title: "Step-by-Step Process"
+    purpose: "Show a simple sequence."
+  - slide_number: 9
+    title: "Fun Facts"
+    purpose: "Add curiosity and memorable facts."
+  - slide_number: 10
+    title: "Vocabulary Helper"
+    purpose: "Teach useful words in simple English."
+  - slide_number: 11
+    title: "Common Misconceptions"
+    purpose: "Correct confusing ideas gently."
+  - slide_number: 12
+    title: "Safety / Care / Responsibility"
+    purpose: "Give calm safety or responsible-use guidance."
+  - slide_number: 13
+    title: "Mini Quiz"
+    purpose: "Check understanding."
+  - slide_number: 14
+    title: "Parent-Child Conversation + Daily Challenge"
+    purpose: "Encourage speaking and real-world practice."
+  - slide_number: 15
+    title: "<Topic> Concepts in One Slide"
+    purpose: "Summarize everything learned."
+  - slide_number: 16
+    title: "How to Draw <Topic>"
+    purpose: "End with a creative drawing activity."

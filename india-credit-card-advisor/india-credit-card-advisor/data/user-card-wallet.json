@@ -1,0 +1,28 @@
+{
+  "user_id": "local_user",
+  "last_updated_on": "",
+  "cards": [
+    {
+      "issuer_name": "",
+      "card_name_or_type": "",
+      "network": "",
+      "annual_fee_paid": null,
+      "renewal_month": "",
+      "primary_use": [],
+      "user_satisfaction": "",
+      "keep_or_replace_status": "unknown",
+      "notes": ""
+    }
+  ],
+  "do_not_store": [
+    "full_card_number",
+    "expiry_date",
+    "cvv",
+    "otp",
+    "pin",
+    "upi_pin",
+    "bank_password",
+    "full_pan",
+    "aadhaar"
+  ]
+}

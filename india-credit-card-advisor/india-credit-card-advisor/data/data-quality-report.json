@@ -1,0 +1,32 @@
+{
+  "description": "Latest data quality and freshness report.",
+  "generated_on": "2026-05-09",
+  "card_master_summary": {
+    "total_cards": 0,
+    "high_confidence": 0,
+    "medium_confidence": 0,
+    "low_confidence": 0,
+    "stale_records": 0,
+    "review_required": 0
+  },
+  "offer_master_summary": {
+    "total_offers": 0,
+    "stale_offers": 0,
+    "targeted_offers": 0,
+    "review_required": 0
+  },
+  "overall_status": "usable_with_live_refresh",
+  "issues": [
+    {
+      "severity": "medium",
+      "area": "card_master",
+      "message": "Local card master is intentionally empty and must be refreshed from official sources before high-confidence card-specific advice."
+    },
+    {
+      "severity": "medium",
+      "area": "offer_master",
+      "message": "Local offer master is intentionally empty and must be refreshed from official/current issuer or merchant offer sources before high-confidence live-offer advice."
+    }
+  ],
+  "notes": "Runtime user data has been separated from reusable skill templates. Run scripts/refresh_sources.py to produce official source URLs to check before current recommendations."
+}

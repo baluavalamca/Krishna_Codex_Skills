@@ -1,0 +1,61 @@
+{
+  "description": "Registry of official issuer sources. Add official URLs and refresh settings.",
+  "last_updated_on": "",
+  "issuers": [
+    {
+      "issuer_name": "HDFC Bank",
+      "official_home": "",
+      "card_pages": [],
+      "mitc_pages": [],
+      "fees_pages": [],
+      "reward_terms_pages": [],
+      "offer_pages": [],
+      "refresh_frequency": "weekly",
+      "notes": "Add official HDFC credit-card source URLs."
+    },
+    {
+      "issuer_name": "SBI Card",
+      "official_home": "",
+      "card_pages": [],
+      "mitc_pages": [],
+      "fees_pages": [],
+      "reward_terms_pages": [],
+      "offer_pages": [],
+      "refresh_frequency": "weekly",
+      "notes": "Add official SBI Card source URLs."
+    },
+    {
+      "issuer_name": "ICICI Bank",
+      "official_home": "",
+      "card_pages": [],
+      "mitc_pages": [],
+      "fees_pages": [],
+      "reward_terms_pages": [],
+      "offer_pages": [],
+      "refresh_frequency": "weekly",
+      "notes": "Add official ICICI credit-card source URLs."
+    },
+    {
+      "issuer_name": "Axis Bank",
+      "official_home": "",
+      "card_pages": [],
+      "mitc_pages": [],
+      "fees_pages": [],
+      "reward_terms_pages": [],
+      "offer_pages": [],
+      "refresh_frequency": "weekly",
+      "notes": "Add official Axis Bank credit-card source URLs."
+    },
+    {
+      "issuer_name": "American Express India",
+      "official_home": "",
+      "card_pages": [],
+      "mitc_pages": [],
+      "fees_pages": [],
+      "reward_terms_pages": [],
+      "offer_pages": [],
+      "refresh_frequency": "weekly",
+      "notes": "Add official Amex India source URLs."
+    }
+  ]
+}

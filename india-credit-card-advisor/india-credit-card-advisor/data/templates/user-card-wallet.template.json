@@ -1,0 +1,16 @@
+{
+  "user_id": "local_user",
+  "last_updated_on": "",
+  "cards": [],
+  "do_not_store": [
+    "full_card_number",
+    "expiry_date",
+    "cvv",
+    "otp",
+    "pin",
+    "upi_pin",
+    "bank_password",
+    "full_pan",
+    "aadhaar"
+  ]
+}

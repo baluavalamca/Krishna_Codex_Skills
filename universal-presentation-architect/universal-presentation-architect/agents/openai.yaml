@@ -1,0 +1,5 @@
+interface:
+  display_name: "Universal Presentation Architect"
+  short_description: "Build polished decks and slide systems"
+  brand_color: "#2563EB"
+  default_prompt: "Use $universal-presentation-architect to create a production-ready presentation design brief and slide plan for my topic."

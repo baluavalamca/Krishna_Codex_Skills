@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TOPIC}} - Concept Deck</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css" id="reveal-theme">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/toolbar/prism-toolbar.min.css">
+  <style>
+    :root {
+      --bg: #111827;
+      --surface: #182235;
+      --surface-2: #223149;
+      --text: #edf2f7;
+      --muted: #aeb8c8;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --border: rgba(255,255,255,.14);
+    }
+    html[data-theme="light"] {
+      --bg: #f7f7f2;
+      --surface: #ffffff;
+      --surface-2: #e8eef7;
+      --text: #172033;
+      --muted: #526070;
+      --accent: #047857;
+      --accent-2: #0369a1;
+      --border: rgba(23,32,51,.16);
+    }
+    body { background: var(--bg); color: var(--text); }
+    .reveal { color: var(--text); font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Arial, sans-serif; }
+    .reveal h1, .reveal h2, .reveal h3 { color: var(--text); letter-spacing: 0; }
+    .reveal p, .reveal li { color: var(--muted); }
+    .toolbar {
+      position: fixed; inset: 14px 14px auto auto; z-index: 20; display: flex; gap: 8px;
+      background: color-mix(in srgb, var(--surface), transparent 8%);
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px;
+    }
+    .toolbar button, .toolbar input {
+      border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2);
+      color: var(--text); min-height: 36px; padding: 0 10px; font: inherit;
+    }
+    .toolbar input { width: min(28vw, 260px); }
+    .toolbar button:focus-visible, .toolbar input:focus-visible, summary:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--accent-2), transparent 35%); outline-offset: 2px;
+    }
+    .reveal .slides section { text-align: left; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card, details {
+      border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+      padding: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.16);
+    }
+    .eyebrow { color: var(--accent); text-transform: uppercase; font-size: .46em; font-weight: 800; }
+    .mermaid { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+    .glossary-list [hidden], .interview-list [hidden] { display: none; }
+    details { margin: 12px 0; }
+    summary { cursor: pointer; color: var(--text); font-weight: 700; }
+    .caption { font-size: .48em; color: var(--muted); margin-top: 10px; }
+    @media (max-width: 720px) {
+      .toolbar { inset: auto 10px 10px 10px; justify-content: space-between; }
+      .toolbar input { width: 46vw; }
+      .grid { grid-template-columns: 1fr; }
+      .reveal { font-size: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body data-prismjs-copy="Copy">
+  <nav class="toolbar" aria-label="Deck tools">
+    <button id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+    <input id="deck-search" type="search" placeholder="Search slides" aria-label="Search slides">
+    <input id="glossary-filter" type="search" placeholder="Glossary" aria-label="Search glossary">
+  </nav>
+
+  <div class="reveal">
+    <div class="slides">
+      <section>
+        <p class="eyebrow">Concept Deck</p>
+        <h1>{{TOPIC}}</h1>
+        <p>{{AUDIENCE}} friendly explanation with architect-level details in notes and expandable sections.</p>
+        <aside class="notes">Replace placeholders only after research and staged design artifacts are complete.</aside>
+      </section>
+
+      <section>
+        <h2>Concept Map</h2>
+        <div class="mermaid">
+flowchart TD
+  A[Problem] --> B[Core Concept]
+  B --> C[Inner Concepts]
+  C --> D[Real Use]
+        </div>
+        <p class="caption">Keep Mermaid labels short and split overcrowded diagrams.</p>
+      </section>
+
+      <section>
+        <h2>Key Ideas</h2>
+        <div class="grid">
+          <article class="card"><h3>Why It Exists</h3><p>Replace with research-backed purpose.</p></article>
+          <article class="card"><h3>How It Works</h3><p>Replace with beginner explanation.</p></article>
+          <article class="card"><h3>Best Practice</h3><p>Replace with official guidance.</p></article>
+          <article class="card"><h3>Limitation</h3><p>Replace with real constraints.</p></article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Code Or Config</h2>
+        <pre data-toolbar-order="copy-to-clipboard"><code class="language-js">console.log("Replace with a verified example");</code></pre>
+      </section>
+
+      <section>
+        <h2>Glossary</h2>
+        <div class="glossary-list" data-glossary>
+          <article class="card" data-term="concept"><h3>Concept</h3><p>Replace with definition.</p></article>
+          <article class="card" data-term="module"><h3>Module</h3><p>Replace with definition.</p></article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Interview Prep</h2>
+        <div class="interview-list">
+          <details class="interview-accordion"><summary>What problem does this solve?</summary><p>Replace with short and detailed answer.</p></details>
+          <details class="interview-accordion"><summary>What is a common mistake?</summary><p>Replace with mistake and best practice.</p></details>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/search/search.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/toolbar/prism-toolbar.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+  <script>
+    const root = document.documentElement;
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    });
+    document.getElementById("glossary-filter").addEventListener("input", (event) => {
+      const query = event.target.value.toLowerCase();
+      document.querySelectorAll("[data-term]").forEach((item) => {
+        item.hidden = !item.textContent.toLowerCase().includes(query);
+      });
+    });
+    document.getElementById("deck-search").addEventListener("input", (event) => {
+      const query = event.target.value.toLowerCase();
+      document.querySelectorAll(".slides section").forEach((section) => {
+        section.dataset.match = section.textContent.toLowerCase().includes(query) ? "true" : "false";
+      });
+    });
+    Reveal.initialize({ controls: true, progress: true, hash: true, keyboard: true, plugins: [ RevealNotes, RevealSearch ] });
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "base" });
+    Reveal.on("ready", () => mermaid.run({ querySelector: ".mermaid" }));
+    Reveal.on("slidechanged", () => mermaid.run({ querySelector: ".mermaid" }));
+  </script>
+</body>
+</html>

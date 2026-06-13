@@ -1,0 +1,12 @@
+interface:
+  display_name: "AI Agent Project Architect"
+  short_description: "Plan production-ready AI agent projects"
+  default_prompt: "Use $ai-agent-project-architect to turn my AI agent idea into a production-ready implementation blueprint."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "openaiDeveloperDocs"
+      description: "OpenAI developer documentation MCP server for current OpenAI API, Codex, Agents SDK, tools, and model guidance."
+      transport: "streamable_http"
+      url: "https://developers.openai.com/mcp"

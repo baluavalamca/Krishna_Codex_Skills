@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kubernetes - Concept Deck</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/black.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-tomorrow.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/toolbar/prism-toolbar.min.css">
+  <style>
+    :root { --bg:#111827; --surface:#182235; --surface-2:#223149; --text:#edf2f7; --muted:#aeb8c8; --accent:#22c55e; --accent-2:#38bdf8; --border:rgba(255,255,255,.14); }
+    html[data-theme="light"] { --bg:#f7f7f2; --surface:#fff; --surface-2:#e8eef7; --text:#172033; --muted:#526070; --accent:#047857; --accent-2:#0369a1; --border:rgba(23,32,51,.16); }
+    body { background:var(--bg); color:var(--text); }
+    .reveal { color:var(--text); font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif; }
+    .reveal h1,.reveal h2,.reveal h3 { color:var(--text); letter-spacing:0; }
+    .reveal p,.reveal li { color:var(--muted); }
+    .toolbar { position:fixed; inset:14px 14px auto auto; z-index:20; display:flex; gap:8px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px; }
+    .toolbar button,.toolbar input { border:1px solid var(--border); border-radius:6px; background:var(--surface-2); color:var(--text); min-height:36px; padding:0 10px; font:inherit; }
+    .toolbar input { width:min(28vw,260px); }
+    .toolbar button:focus-visible,.toolbar input:focus-visible,summary:focus-visible { outline:3px solid color-mix(in srgb,var(--accent-2),transparent 35%); outline-offset:2px; }
+    .reveal .slides section { text-align:left; }
+    .card,details,.mermaid { border:1px solid var(--border); border-radius:8px; background:var(--surface); padding:18px; box-shadow:0 18px 50px rgba(0,0,0,.16); }
+    .glossary-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .eyebrow { color:var(--accent); text-transform:uppercase; font-size:.46em; font-weight:800; }
+    .caption { font-size:.48em; color:var(--muted); margin-top:10px; }
+    .glossary-list [hidden] { display:none; }
+    details { margin:12px 0; }
+    summary { cursor:pointer; color:var(--text); font-weight:700; }
+    @media (max-width:720px) { .toolbar { inset:auto 10px 10px 10px; justify-content:space-between; } .toolbar input { width:46vw; } .glossary-list { grid-template-columns:1fr; } .reveal { font-size:26px; } }
+    @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body data-prismjs-copy="Copy">
+  <nav class="toolbar" aria-label="Deck tools">
+    <button id="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+    <input id="deck-search" type="search" placeholder="Search slides" aria-label="Search slides">
+    <input id="glossary-filter" type="search" placeholder="Glossary" aria-label="Search glossary">
+  </nav>
+  <div class="reveal"><div class="slides">
+    <section><p class="eyebrow">Concept Deck</p><h1>Kubernetes</h1><p>Beginner / Architect friendly explanation with architect-level details.</p></section>
+    <section>
+  <p class="eyebrow">Module 1</p>
+  <h2>Overview</h2>
+  <p>Module generated from staged artifacts.</p>
+</section>
+<section>
+  <p class="eyebrow">Overview</p>
+  <h2>Why Kubernetes Exists</h2>
+  <p>Kubernetes helps teams run containerized applications consistently.</p>
+<ul>
+<li>Declarative desired state</li>
+<li>Automated recovery</li>
+<li>Repeatable rollout model</li>
+</ul>
+</section>
+<section>
+  <p class="eyebrow">Overview</p>
+  <h2>The Mental Model</h2>
+  <p>You describe the result you want. Kubernetes keeps checking the cluster and takes action when actual state drifts.</p>
+<ul>
+<li>Desired state lives in the API</li>
+<li>Controllers reconcile changes</li>
+<li>Nodes run workloads</li>
+</ul>
+</section>
+<section>
+  <p class="eyebrow">Overview</p>
+  <h2>Diagram</h2>
+  <div class="mermaid">flowchart TD
+  User[User] --&gt; API[API Server]
+  API --&gt; Controller[Controller]
+  Controller --&gt; Node[Worker Node]
+  Node --&gt; Pod[Pod]</div>
+  <p class="caption">Generated from modules/01-overview/diagrams.mmd</p>
+</section>
+<section>
+  <p class="eyebrow">Overview</p>
+  <h2>Glossary</h2>
+  <div class="glossary-list" data-glossary><article class="card" data-term="pod"><h3>Pod</h3><p>Smallest deployable workload unit in Kubernetes.</p></article>
+<article class="card" data-term="deployment"><h3>Deployment</h3><p>Controller that manages replicated pods.</p></article>
+<article class="card" data-term="service"><h3>Service</h3><p>Stable network abstraction for reaching pods.</p></article>
+<article class="card" data-term="control plane"><h3>Control Plane</h3><p>Components that manage cluster state.</p></article>
+<article class="card" data-term="node"><h3>Node</h3><p>Machine that runs workloads.</p></article>
+<article class="card" data-term="reconciliation"><h3>Reconciliation</h3><p>Process of moving actual state toward desired state.</p></article>
+<article class="card" data-term="api server"><h3>API Server</h3><p>Front door for Kubernetes control-plane requests.</p></article>
+<article class="card" data-term="desired state"><h3>Desired State</h3><p>The requested system condition defined by configuration.</p></article>
+<article class="card" data-term="container image"><h3>Container Image</h3><p>Packaged application and runtime dependencies.</p></article>
+<article class="card" data-term="rollout"><h3>Rollout</h3><p>Controlled release of a new workload version.</p></article></div>
+</section>
+<section>
+  <p class="eyebrow">Overview</p>
+  <h2>Interview Prep</h2>
+  <div class="interview-list"><details class="interview-accordion"><summary>Pod: Smallest deployable workload unit in Kubernetes.
+- Deployment: Controller that manages replicated pods.
+- Service: Stable network abstraction for reaching pods.
+- Control Plane: Components that manage cluster state.
+- Node: Machine that runs workloads.
+- Reconciliation: Process of moving actual state toward desired state.
+- API Server: Front door for Kubernetes control-plane requests.
+- Desired State: The requested system condition defined by configuration.
+- Container Image: Packaged application and runtime dependencies.
+- Rollout: Controlled release of a new workload version.
+
+## Interview Questions
+1. What problem does Kubernetes solve?</summary><p>It automates deployment, scaling, and recovery for containerized workloads.</p></details>
+<details class="interview-accordion"><summary>What is a pod?</summary><p>A pod is the smallest deployable workload unit in Kubernetes.</p></details>
+<details class="interview-accordion"><summary>What does reconciliation mean?</summary><p>Controllers compare desired state with actual state and act on differences.</p></details>
+<details class="interview-accordion"><summary>Why use a Deployment instead of a bare pod?</summary><p>A Deployment manages replicas, rollouts, and recovery.</p></details>
+<details class="interview-accordion"><summary>What does a Service provide?</summary><p>It gives stable networking for dynamic pods.</p></details>
+<details class="interview-accordion"><summary>How does Kubernetes recover a failed pod?</summary><p>A controller notices state drift and schedules a replacement.</p></details>
+<details class="interview-accordion"><summary>What role does the API server play?</summary><p>It receives and validates requests for cluster state.</p></details>
+<details class="interview-accordion"><summary>What is desired state?</summary><p>The declared target condition of the system.</p></details>
+<details class="interview-accordion"><summary>Why are labels important?</summary><p>Labels connect selectors, services, and groups of resources.</p></details>
+<details class="interview-accordion"><summary>What is a rollout?</summary><p>A managed transition from one workload version to another.</p></details>
+<details class="interview-accordion"><summary>How would you explain Kubernetes to a fresher?</summary><p>It is a system that keeps container apps running as requested.</p></details>
+<details class="interview-accordion"><summary>What is a common production mistake?</summary><p>Running workloads without resource requests and limits.</p></details>
+<details class="interview-accordion"><summary>How does Kubernetes improve resilience?</summary><p>It replaces failed workloads and spreads replicas.</p></details>
+<details class="interview-accordion"><summary>What does Kubernetes not solve?</summary><p>It does not automatically fix bad application design.</p></details>
+<details class="interview-accordion"><summary>Why is observability needed?</summary><p>Teams need signals to understand workload and cluster health.</p></details>
+<details class="interview-accordion"><summary>Scenario: one pod crashes. What happens?</summary><p>A controller creates another pod if desired replicas are not met.</p></details>
+<details class="interview-accordion"><summary>Scenario: traffic must reach changing pods. What object helps?</summary><p>A Service provides a stable endpoint.</p></details>
+<details class="interview-accordion"><summary>Scenario: a new version fails. What should you use?</summary><p>Rollback through Deployment history or GitOps state.</p></details>
+<details class="interview-accordion"><summary>Scenario: a workload uses too much CPU. What should be configured?</summary><p>Resource requests, limits, and scaling policies.</p></details>
+<details class="interview-accordion"><summary>Scenario: multiple teams share a cluster. What matters?</summary><p>Namespaces, RBAC, quotas, and network policy.</p></details></div>
+</section>
+  </div></div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/search/search.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/toolbar/prism-toolbar.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"></script>
+  <script>
+    const root = document.documentElement;
+    document.getElementById("theme-toggle").addEventListener("click", () => { root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light"; });
+    document.getElementById("glossary-filter").addEventListener("input", (event) => {
+      const query = event.target.value.toLowerCase();
+      document.querySelectorAll("[data-term]").forEach((item) => { item.hidden = !item.textContent.toLowerCase().includes(query); });
+    });
+    document.getElementById("deck-search").addEventListener("input", (event) => {
+      const query = event.target.value.toLowerCase();
+      document.querySelectorAll(".slides section").forEach((section) => { section.dataset.match = section.textContent.toLowerCase().includes(query) ? "true" : "false"; });
+    });
+    Reveal.initialize({ controls:true, progress:true, hash:true, keyboard:true, plugins:[ RevealNotes, RevealSearch ] });
+    mermaid.initialize({ startOnLoad:false, securityLevel:"strict", theme:"base" });
+    Reveal.on("ready", () => mermaid.run({ querySelector: ".mermaid" }));
+    Reveal.on("slidechanged", () => mermaid.run({ querySelector: ".mermaid" }));
+  </script>
+</body>
+</html>

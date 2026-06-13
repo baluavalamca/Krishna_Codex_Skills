@@ -1,0 +1,40 @@
+{
+  "workflow": "concept-html-presentation",
+  "workflow_version": "2.0",
+  "topic": "Kubernetes",
+  "audience": "Beginner / Architect",
+  "version": "1.0",
+  "created_on": "2026-05-06",
+  "updated_on": "2026-05-06",
+  "stages": {
+    "project_brief": "pass",
+    "research": "pass",
+    "module_breakdown": "pass",
+    "learning_design": "pass",
+    "assessment_design": "pass",
+    "diagram_design": "pass",
+    "html": "pass",
+    "review": "pass",
+    "export": "pending"
+  },
+  "modules": [
+    {
+      "id": 1,
+      "title": "Overview",
+      "slug": "01-overview",
+      "status": {
+        "research": "pass",
+        "slides": "pass",
+        "diagrams": "pass",
+        "assessment": "pass",
+        "html": "pass"
+      },
+      "files": {
+        "research": "modules/01-overview/research.md",
+        "slides": "modules/01-overview/slides.md",
+        "diagrams": "modules/01-overview/diagrams.mmd",
+        "assessment": "modules/01-overview/assessment.md"
+      }
+    }
+  ]
+}

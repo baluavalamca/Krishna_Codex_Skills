@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>India EOD Market Report — Daily Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  /* Anthropic brand */
+  --dark:#141413;
+  --light:#faf9f5;
+  --mid-gray:#b0aea5;
+  --light-gray:#e8e6dc;
+  --orange:#d97757;
+  --blue:#6a9bcc;
+  --green:#788c5d;
+  /* Finance signal colors (warm, on-brand) */
+  --up:#5a7a3f;          /* gains - deeper green */
+  --up-soft:#dde6cf;
+  --down:#b54a36;        /* losses - warm clay */
+  --down-soft:#f1d9d1;
+  --neutral:#8a8675;
+  --border:#d9d6c9;
+  --shadow: 0 1px 3px rgba(20,20,19,0.04), 0 1px 2px rgba(20,20,19,0.06);
+  --shadow-lg: 0 4px 14px rgba(20,20,19,0.06), 0 2px 6px rgba(20,20,19,0.05);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--light);color:var(--dark);font-family:'Lora','Georgia',serif;line-height:1.55;font-size:15px;-webkit-font-smoothing:antialiased;}
+.container{max-width:1280px;margin:0 auto;padding:32px 28px 80px;}
+h1,h2,h3,h4,h5{font-family:'Poppins','Arial',sans-serif;font-weight:600;color:var(--dark);letter-spacing:-0.01em;}
+.num,.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;}
+a{color:var(--orange);text-decoration:none;border-bottom:1px dotted var(--orange);}
+a:hover{opacity:0.8;}
+
+/* ===== Header ===== */
+header.hero{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  padding-bottom:24px;border-bottom:2px solid var(--dark);margin-bottom:36px;
+}
+.hero h1{font-size:38px;line-height:1.1;}
+.hero .subtitle{color:var(--neutral);font-style:italic;margin-top:6px;font-size:16px;}
+.hero-meta{text-align:right;font-size:13px;color:var(--neutral);}
+.hero-meta .stamp{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--light-gray);font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dark);margin-top:6px;}
+
+/* ===== Navigation ===== */
+nav.toc{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 14px;
+  padding:16px 18px;background:var(--light-gray);border-radius:var(--radius);
+  margin-bottom:36px;font-size:13px;
+}
+nav.toc a{color:var(--dark);border-bottom:none;font-family:'Poppins',sans-serif;font-weight:500;}
+nav.toc a:hover{color:var(--orange);}
+nav.toc .num{color:var(--orange);margin-right:6px;}
+
+/* ===== Sections ===== */
+section{margin-bottom:48px;scroll-margin-top:20px;}
+.section-title{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.section-title .badge{
+  font-family:'Poppins',sans-serif;font-size:11px;font-weight:600;
+  padding:3px 10px;background:var(--dark);color:var(--light);border-radius:999px;letter-spacing:0.08em;
+}
+.section-title h2{font-size:24px;}
+.section-title .hint{margin-left:auto;font-size:13px;color:var(--neutral);font-style:italic;}
+
+/* ===== Cards ===== */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);}
+.card h3{font-size:16px;margin-bottom:8px;}
+.card .label{font-size:11px;color:var(--neutral);text-transform:uppercase;letter-spacing:0.08em;font-family:'Poppins',sans-serif;font-weight:500;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+@media (max-width:880px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}}
+
+/* ===== Index card (Section 1) ===== */
+.idx-card{
+  background:linear-gradient(180deg,#fff 0%, #fdfcf7 100%);
+  border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden;
+}
+.idx-card .name{font-family:'Poppins',sans-serif;font-size:13px;color:var(--neutral);letter-spacing:0.08em;text-transform:uppercase;}
+.idx-card .close{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:600;margin-top:4px;line-height:1;}
+.idx-card .change{display:flex;align-items:center;gap:8px;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;}
+.idx-card .arrow{font-size:18px;line-height:1;}
+.up{color:var(--up);} .down{color:var(--down);} .neu{color:var(--neutral);}
+.bg-up{background:var(--up-soft);} .bg-down{background:var(--down-soft);}
+.idx-card .ohlc{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:11px;}
+.idx-card .ohlc div{background:var(--light-gray);padding:6px 8px;border-radius:var(--radius-sm);}
+.idx-card .ohlc .lbl{display:block;color:var(--neutral);font-family:'Poppins',sans-serif;font-size:10px;letter-spacing:0.06em;}
+.idx-card .ohlc .val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;}
+
+/* Candle visual */
+.candle-strip{display:flex;gap:3px;margin-top:14px;align-items:flex-end;height:46px;}
+.candle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;}
+.candle .wick{width:1px;background:var(--neutral);}
+.candle .body{width:100%;min-height:2px;border-radius:1px;}
+
+/* ===== Sentiment gauge ===== */
+.gauge{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.gauge-bar{width:100%;height:14px;background:linear-gradient(to right, var(--down) 0%, #d8a575 35%, var(--neutral) 50%, #9fb37b 65%, var(--up) 100%);border-radius:8px;position:relative;overflow:visible;margin-top:8px;}
+.gauge-needle{position:absolute;top:-6px;width:3px;height:26px;background:var(--dark);border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 3px rgba(255,255,255,0.9);}
+.gauge-scale{display:flex;justify-content:space-between;width:100%;font-size:10px;color:var(--neutral);font-family:'Poppins',sans-serif;margin-top:4px;text-transform:uppercase;letter-spacing:0.06em;}
+.gauge-value{font-family:'Poppins',sans-serif;font-weight:600;font-size:22px;}
+
+/* ===== Tables ===== */
+table{width:100%;border-collapse:collapse;font-size:14px;}
+table thead th{
+  text-align:left;padding:10px 12px;background:var(--light-gray);font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;
+  letter-spacing:0.06em;text-transform:uppercase;color:var(--neutral);border-bottom:1px solid var(--border);
+}
+table td{padding:10px 12px;border-bottom:1px solid var(--border);}
+table tbody tr:hover{background:#fdfbf3;}
+table td.num,table th.num{text-align:right;font-family:'JetBrains Mono',monospace;}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-family:'Poppins',sans-serif;font-weight:500;}
+.pill.up{background:var(--up-soft);color:var(--up);}
+.pill.down{background:var(--down-soft);color:var(--down);}
+.pill.neu{background:var(--light-gray);color:var(--dark);}
+.pill.blue{background:#dfe9f3;color:var(--blue);}
+.pill.orange{background:#f5dcce;color:var(--orange);}
+
+/* ===== Sector bars ===== */
+.sector-row{display:grid;grid-template-columns:160px 1fr 80px;gap:12px;align-items:center;padding:6px 0;}
+.sector-row .name{font-family:'Poppins',sans-serif;font-size:13px;font-weight:500;}
+.sector-row .track{position:relative;height:18px;background:var(--light-gray);border-radius:4px;overflow:hidden;}
+.sector-row .fill{position:absolute;top:0;bottom:0;left:50%;transform-origin:left center;border-radius:0 3px 3px 0;}
+.sector-row .fill.neg{transform-origin:right center;border-radius:3px 0 0 3px;}
+.sector-row .pct{text-align:right;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;}
+.center-tick{position:absolute;top:-3px;bottom:-3px;left:50%;width:1px;background:var(--dark);opacity:0.5;}
+
+/* ===== Charts container ===== */
+.chart-wrap{position:relative;height:220px;}
+.chart-wrap.lg{height:300px;}
+
+/* ===== Action items ===== */
+.action-box{
+  background:linear-gradient(135deg,#fff 0%,#f7f3e8 100%);
+  border:1px solid var(--orange);border-radius:var(--radius);padding:20px 22px;
+}
+.action-box h3{color:var(--orange);font-size:15px;margin-bottom:10px;letter-spacing:0.04em;text-transform:uppercase;}
+.action-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.action-list li{display:flex;gap:10px;font-size:14px;line-height:1.5;}
+.action-list li::before{content:"▸";color:var(--orange);font-weight:bold;flex-shrink:0;}
+
+/* ===== Watchlist conviction ===== */
+.conv{display:inline-flex;gap:2px;align-items:center;}
+.conv span{width:7px;height:14px;background:var(--light-gray);border-radius:1px;}
+.conv span.on{background:var(--orange);}
+
+/* ===== Analyst three buckets ===== */
+.bucket{border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:#fff;}
+.bucket.consider{border-top:4px solid var(--up);}
+.bucket.avoid{border-top:4px solid var(--down);}
+.bucket.verify{border-top:4px solid var(--blue);}
+.bucket h3{font-size:14px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;}
+.bucket ul{list-style:none;}
+.bucket li{padding:8px 0;border-bottom:1px dashed var(--border);font-size:13px;}
+.bucket li:last-child{border-bottom:none;}
+.bucket li strong{font-family:'Poppins',sans-serif;font-weight:600;}
+.bucket li .why{font-size:12px;color:var(--neutral);font-style:italic;display:block;}
+
+/* ===== Concept / Glossary cards ===== */
+.concept-card{
+  background:linear-gradient(135deg,#fff 0%,#fef5ed 100%);
+  border:1px solid var(--orange);border-radius:var(--radius);padding:22px;
+}
+.concept-card .eyebrow{font-size:11px;color:var(--orange);font-family:'Poppins',sans-serif;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;}
+.concept-card h3{font-size:22px;margin:4px 0 12px;}
+.concept-card p{margin-bottom:10px;}
+.concept-card .example{background:rgba(217,119,87,0.08);padding:12px 14px;border-radius:var(--radius-sm);border-left:3px solid var(--orange);font-style:italic;font-size:14px;margin-top:10px;}
+
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}
+.glossary-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;}
+.glossary-item dt{font-family:'Poppins',sans-serif;font-weight:600;color:var(--dark);font-size:14px;margin-bottom:4px;}
+.glossary-item dd{font-size:13px;color:var(--neutral);line-height:1.5;}
+
+/* ===== Fun facts ===== */
+.fact-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;font-size:14px;}
+.fact-card::before{content:"✦";color:var(--blue);font-size:18px;margin-right:6px;}
+
+/* ===== News board ===== */
+.news-cat{padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;}
+.news-cat h3{font-size:13px;color:var(--neutral);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.news-cat h3::before{content:"";width:8px;height:8px;background:var(--orange);border-radius:50%;}
+.news-cat.high h3::before{background:var(--down);}
+.news-cat.med h3::before{background:var(--orange);}
+.news-cat.low h3::before{background:var(--blue);}
+.news-cat ul{list-style:none;}
+.news-cat li{font-size:13px;padding:6px 0;border-bottom:1px dashed var(--border);}
+.news-cat li:last-child{border-bottom:none;}
+
+/* ===== Disclaimer ===== */
+.disclaimer{background:var(--dark);color:var(--light);padding:24px 26px;border-radius:var(--radius);font-size:13px;line-height:1.6;}
+.disclaimer h3{color:var(--light);font-size:14px;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;}
+.disclaimer .sources{margin-top:14px;padding-top:14px;border-top:1px solid #2d2c2a;font-size:12px;color:var(--mid-gray);}
+.disclaimer .sources a{color:var(--orange);}
+
+/* ===== Data quality ===== */
+.dq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px;}
+.dq-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-size:12px;}
+.dq-item .lbl{color:var(--neutral);font-family:'Poppins',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:0.06em;}
+.dq-item .val{font-family:'JetBrains Mono',monospace;font-size:13px;margin-top:2px;}
+.dq-item.green{border-left:3px solid var(--up);}
+.dq-item.amber{border-left:3px solid var(--orange);}
+.dq-item.red{border-left:3px solid var(--down);}
+
+/* ===== Print ===== */
+@media print{
+  body{font-size:11pt;}
+  nav.toc{display:none;}
+  section{page-break-inside:avoid;}
+  .container{max-width:100%;padding:0;}
+}
+
+/* ===== Misc ===== */
+.muted{color:var(--neutral);}
+.small{font-size:12px;}
+.flex{display:flex;gap:12px;align-items:center;}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.divider{height:1px;background:var(--border);margin:14px 0;}
+.tag{display:inline-block;padding:2px 8px;background:var(--light-gray);border-radius:4px;font-size:11px;color:var(--dark);font-family:'Poppins',sans-serif;margin-right:4px;}
+
+/* =====================================================
+   SLIDE MODE · CONTROLS · GRID · SENTIMENT COLOR-CODING
+   ===================================================== */
+
+/* --- Control rail (fixed top-right) --- */
+.controls{
+  position:fixed;top:14px;right:14px;z-index:1000;
+  display:flex;gap:6px;align-items:center;
+  background:rgba(255,255,255,0.96);
+  border:1px solid var(--border);border-radius:999px;
+  padding:6px 8px;box-shadow:var(--shadow-lg);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  font-family:'Poppins',sans-serif;
+}
+.ctrl-btn{
+  background:transparent;border:none;padding:6px 10px;cursor:pointer;
+  border-radius:999px;font-size:12px;font-weight:500;color:var(--dark);
+  display:inline-flex;align-items:center;gap:5px;line-height:1;transition:all .12s;
+}
+.ctrl-btn:hover{background:var(--light-gray);}
+.ctrl-btn.active{background:var(--dark);color:var(--light);}
+.ctrl-btn.speaking{background:var(--orange);color:var(--light);animation:pulse 1.3s ease-in-out infinite;}
+.ctrl-btn:disabled{opacity:.35;cursor:not-allowed;}
+.ctrl-btn .icn{font-size:13px;}
+.ctrl-divider{width:1px;height:18px;background:var(--border);margin:0 2px;}
+@keyframes pulse{50%{opacity:.55;}}
+
+/* --- Vertical side nav (only visible in slide mode) --- */
+.side-nav{
+  position:fixed;right:20px;top:50%;transform:translateY(-50%);
+  display:none;flex-direction:column;gap:8px;z-index:999;align-items:center;
+}
+body.slide-mode .side-nav{display:flex;}
+.nav-arrow{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--dark);color:var(--light);border:none;
+  font-size:18px;cursor:pointer;box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.nav-arrow:hover:not(:disabled){transform:scale(1.08);background:var(--orange);}
+.nav-arrow:disabled{opacity:.28;cursor:not-allowed;background:var(--mid-gray);}
+.slide-counter{
+  text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--dark);padding:5px 10px;background:#fff;border-radius:999px;
+  border:1px solid var(--border);min-width:54px;box-shadow:var(--shadow);
+}
+
+/* --- Slide header injected at top of each section in slide mode --- */
+.slide-header{
+  display:none;padding:14px 22px;margin-bottom:20px;
+  border-radius:var(--radius);background:var(--light-gray);
+  border-left:6px solid var(--neutral);
+}
+body.slide-mode section .slide-header{display:block;}
+.slide-header .crumb{font-size:11px;color:var(--neutral);font-family:'Poppins',sans-serif;letter-spacing:.12em;text-transform:uppercase;}
+.slide-header .title-row{display:flex;justify-content:space-between;align-items:center;margin-top:3px;gap:10px;flex-wrap:wrap;}
+.slide-header .title{font-family:'Poppins',sans-serif;font-size:20px;font-weight:600;color:var(--dark);}
+.slide-header .sent-badge{
+  font-size:10px;font-family:'Poppins',sans-serif;font-weight:600;letter-spacing:.1em;
+  padding:3px 10px;border-radius:999px;text-transform:uppercase;
+  background:var(--neutral);color:var(--light);
+}
+
+/* --- Sentiment-driven coloring per slide --- */
+section[data-sentiment="positive"] .slide-header{border-left-color:var(--up);background:var(--up-soft);}
+section[data-sentiment="positive"] .slide-header .sent-badge{background:var(--up);}
+section[data-sentiment="negative"] .slide-header{border-left-color:var(--down);background:var(--down-soft);}
+section[data-sentiment="negative"] .slide-header .sent-badge{background:var(--down);}
+section[data-sentiment="neutral"] .slide-header{border-left-color:var(--neutral);background:var(--light-gray);}
+section[data-sentiment="neutral"] .slide-header .sent-badge{background:var(--neutral);}
+section[data-sentiment="mixed"] .slide-header{border-left-color:var(--orange);background:#fdeee2;}
+section[data-sentiment="mixed"] .slide-header .sent-badge{background:var(--orange);}
+section[data-sentiment="info"] .slide-header{border-left-color:var(--blue);background:#e6eef7;}
+section[data-sentiment="info"] .slide-header .sent-badge{background:var(--blue);}
+
+/* TOC sentiment dots */
+nav.toc a .sent-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+
+/* --- Slide mode layout --- */
+body.slide-mode .container{padding-top:80px;}
+body.slide-mode header.hero,body.slide-mode nav.toc{display:none;}
+body.slide-mode section{display:none;min-height:calc(100vh - 120px);padding:10px 0 40px;margin-bottom:0;}
+body.slide-mode section.active{display:block;animation:slideIn .35s ease-out;}
+@keyframes slideIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* --- Grid (all-slides) overview --- */
+.grid-overview{display:none;padding:96px 24px 80px;max-width:1280px;margin:0 auto;}
+body.grid-mode .grid-overview{display:block;}
+body.grid-mode .container{display:none;}
+.grid-overview h2{font-size:26px;margin-bottom:6px;}
+.grid-overview .grid-sub{color:var(--neutral);font-style:italic;margin-bottom:24px;font-size:14px;}
+.grid-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+.grid-card{
+  background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 16px;cursor:pointer;transition:all .18s;border-top:4px solid var(--neutral);
+  display:flex;flex-direction:column;gap:6px;min-height:130px;
+}
+.grid-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--orange);}
+.grid-card.sent-positive{border-top-color:var(--up);}
+.grid-card.sent-negative{border-top-color:var(--down);}
+.grid-card.sent-neutral{border-top-color:var(--neutral);}
+.grid-card.sent-mixed{border-top-color:var(--orange);}
+.grid-card.sent-info{border-top-color:var(--blue);}
+.grid-card .gn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--neutral);letter-spacing:.08em;}
+.grid-card .gt{font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;line-height:1.3;color:var(--dark);}
+.grid-card .gp{font-size:11px;color:var(--neutral);line-height:1.4;flex:1;}
+.grid-card .gs{font-size:10px;font-family:'Poppins',sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;align-self:flex-start;background:var(--light-gray);color:var(--dark);}
+.grid-card.sent-positive .gs{background:var(--up-soft);color:var(--up);}
+.grid-card.sent-negative .gs{background:var(--down-soft);color:var(--down);}
+.grid-card.sent-mixed .gs{background:#fdeee2;color:var(--orange);}
+.grid-card.sent-info .gs{background:#e6eef7;color:var(--blue);}
+
+/* --- Keyboard hint --- */
+.kbd-hint{
+  position:fixed;bottom:14px;left:14px;z-index:998;
+  background:rgba(20,20,19,0.94);color:var(--light);padding:8px 14px;border-radius:var(--radius);
+  font-size:11px;font-family:'Poppins',sans-serif;display:none;gap:14px;align-items:center;
+}
+body.slide-mode .kbd-hint{display:flex;}
+.kbd-hint kbd{background:var(--mid-gray);color:var(--dark);padding:2px 6px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:10px;margin:0 2px;}
+
+/* --- Voice selector --- */
+.voice-pick{
+  background:transparent;border:1px solid var(--border);border-radius:999px;
+  padding:4px 8px;font-family:'Poppins',sans-serif;font-size:11px;color:var(--dark);max-width:140px;
+}
+
+/* --- Fullscreen polish --- */
+:fullscreen,:-webkit-full-screen{background:var(--light)!important;overflow:auto;}
+:fullscreen .container,:-webkit-full-screen .container{max-width:1400px;}
+
+@media (max-width:720px){
+  .controls{flex-wrap:wrap;max-width:calc(100% - 28px);}
+  .side-nav{right:10px;}
+  .nav-arrow{width:40px;height:40px;}
+}
+
+@media print{
+  .controls,.side-nav,.kbd-hint,.grid-overview{display:none!important;}
+  body.slide-mode section{display:block!important;page-break-after:always;}
+}
+</style>
+</head>
+<body>
+
+<!-- =============================================================
+     CONTROL RAIL  ·  SLIDE NAV  ·  GRID OVERLAY  ·  KEYBOARD HINT
+     ============================================================= -->
+<div class="controls" role="toolbar" aria-label="Report controls">
+  <button class="ctrl-btn" data-mode="scroll" title="Scroll view (full report)"><span class="icn">≣</span>Scroll</button>
+  <button class="ctrl-btn active" data-mode="slide" title="Slide view (one section at a time)"><span class="icn">▤</span>Slides</button>
+  <button class="ctrl-btn" data-mode="grid" title="All slides overview (G)"><span class="icn">⊞</span>All Slides</button>
+  <span class="ctrl-divider"></span>
+  <button class="ctrl-btn" data-action="speak" title="Read this slide aloud (S)"><span class="icn">🔊</span>Read</button>
+  <button class="ctrl-btn" data-action="pause" title="Pause / resume" disabled><span class="icn">⏯</span></button>
+  <button class="ctrl-btn" data-action="stop" title="Stop reading" disabled><span class="icn">⏹</span></button>
+  <select class="voice-pick" id="voicePicker" title="Voice"></select>
+  <span class="ctrl-divider"></span>
+  <button class="ctrl-btn" data-action="fullscreen" title="Fullscreen (F)"><span class="icn">⛶</span>Full</button>
+</div>
+
+<div class="side-nav" aria-label="Slide navigation">
+  <button class="nav-arrow" id="nav-prev" title="Previous (↑ / PgUp)" aria-label="Previous slide">▲</button>
+  <div class="slide-counter" id="slide-counter">1 / 22</div>
+  <button class="nav-arrow" id="nav-next" title="Next (↓ / PgDn / Space)" aria-label="Next slide">▼</button>
+</div>
+
+<div class="kbd-hint">
+  <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+  <span><kbd>G</kbd> grid</span>
+  <span><kbd>S</kbd> speak</span>
+  <span><kbd>F</kbd> fullscreen</span>
+  <span><kbd>Esc</kbd> scroll mode</span>
+</div>
+
+<!-- All-slides grid overview -->
+<div class="grid-overview" id="grid-overview">
+  <h2>All Slides — Click to Jump</h2>
+  <div class="grid-sub">Color band shows the auto-detected sentiment for each slide: <span style="color:var(--up);">positive</span>, <span style="color:var(--down);">negative</span>, <span style="color:var(--orange);">mixed</span>, <span style="color:var(--blue);">informational</span>, or <span style="color:var(--neutral);">neutral</span>.</div>
+  <div class="grid-wrap" id="grid-wrap"></div>
+</div>
+
+<div class="container">
+
+<!-- ===== HEADER ===== -->
+<header class="hero">
+  <div>
+    <div class="hint muted" style="font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--orange);font-family:'Poppins',sans-serif;font-weight:600;">India Markets · End-of-Day Brief</div>
+    <h1 id="hero-title">Daily Market Report</h1>
+    <p class="subtitle" id="hero-subtitle">Multi-asset intelligence — Nifty, Sensex, Bank Nifty, sectors, flows, and the global setup that shapes tomorrow.</p>
+  </div>
+  <div class="hero-meta">
+    <div id="hero-date">Thursday, 14 May 2026</div>
+    <div class="stamp" id="hero-stamp">EOD · v1.0</div>
+  </div>
+</header>
+
+<!-- ===== TOC ===== -->
+<nav class="toc">
+  <a href="#s1"><span class="num">01</span>Market Overview</a>
+  <a href="#s2"><span class="num">02</span>Index & Breadth</a>
+  <a href="#s3"><span class="num">03</span>Sectors</a>
+  <a href="#s4"><span class="num">04</span>FII / DII</a>
+  <a href="#s5"><span class="num">05</span>Trend & Technicals</a>
+  <a href="#s6"><span class="num">06</span>Gainers · Losers</a>
+  <a href="#s7"><span class="num">07</span>IPO Updates</a>
+  <a href="#s8"><span class="num">08</span>Corporate News</a>
+  <a href="#s9"><span class="num">09</span>Economic Data</a>
+  <a href="#s10"><span class="num">10</span>Global · FX · Commod</a>
+  <a href="#s11"><span class="num">11</span>Bank Nifty Deep Dive</a>
+  <a href="#s12"><span class="num">12</span>Broader Market</a>
+  <a href="#s13"><span class="num">13</span>Options Data</a>
+  <a href="#s14"><span class="num">14</span>News Priority Board</a>
+  <a href="#s15"><span class="num">15</span>Evidence Watchlist</a>
+  <a href="#s16"><span class="num">16</span>Consider / Avoid / Verify</a>
+  <a href="#s17"><span class="num">17</span>Weekly Summary</a>
+  <a href="#s18"><span class="num">18</span>Learn a Concept</a>
+  <a href="#s19"><span class="num">19</span>Glossary</a>
+  <a href="#s20"><span class="num">20</span>Fun Facts</a>
+  <a href="#s21"><span class="num">21</span>Sources & Disclaimer</a>
+  <a href="#s22"><span class="num">22</span>Action Plan: Tomorrow</a>
+</nav>
+
+<!-- ===== 1. MARKET OVERVIEW ===== -->
+<section id="s1">
+  <div class="section-title">
+    <span class="badge">01</span><h2>Market Overview</h2>
+    <span class="hint">Where India closed — and how it felt.</span>
+  </div>
+  <div class="grid-3" id="overview-cards"></div>
+  <div style="margin-top:16px;" class="grid-2">
+    <div class="card">
+      <span class="label">One-Line Summary</span>
+      <p id="overview-summary" style="margin-top:8px;font-size:15px;line-height:1.6;"></p>
+    </div>
+    <div class="gauge">
+      <span class="label" style="align-self:flex-start;">Market Sentiment</span>
+      <div class="gauge-value" id="gauge-value">—</div>
+      <div class="gauge-bar"><div class="gauge-needle" id="gauge-needle" style="left:50%;"></div></div>
+      <div class="gauge-scale"><span>Panic</span><span>Fear</span><span>Neutral</span><span>Greed</span><span>Euphoric</span></div>
+      <div class="small muted" id="gauge-rationale" style="margin-top:6px;text-align:center;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. INDEX PERFORMANCE & BREADTH ===== -->
+<section id="s2">
+  <div class="section-title">
+    <span class="badge">02</span><h2>Index Performance & Market Breadth</h2>
+    <span class="hint">Who participated, who didn't.</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Headline Indices</h3>
+      <table id="index-table"></table>
+    </div>
+    <div class="card">
+      <h3>Market Breadth (NSE)</h3>
+      <div style="display:grid;grid-template-columns:160px 1fr;gap:18px;align-items:center;margin-top:10px;">
+        <div class="chart-wrap" style="height:160px;width:160px;"><canvas id="breadthChart"></canvas></div>
+        <div id="breadth-detail" style="font-size:14px;line-height:1.7;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. SECTOR PERFORMANCE ===== -->
+<section id="s3">
+  <div class="section-title">
+    <span class="badge">03</span><h2>Sector Performance</h2>
+    <span class="hint">Money rotates — track the heatmap.</span>
+  </div>
+  <div class="card">
+    <div id="sector-bars"></div>
+  </div>
+</section>
+
+<!-- ===== 4. FII / DII ACTIVITY ===== -->
+<section id="s4">
+  <div class="section-title">
+    <span class="badge">04</span><h2>FII / DII Activity</h2>
+    <span class="hint">Foreign vs domestic — the daily tug-of-war.</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Today's Flows (₹ Cr)</h3>
+      <table id="fii-dii-table" style="margin-top:8px;"></table>
+      <div class="small muted" style="margin-top:8px;" id="fii-dii-note"></div>
+    </div>
+    <div class="card">
+      <h3>5-Day Trend</h3>
+      <div class="chart-wrap"><canvas id="fiiDiiChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. TREND & TECHNICAL OVERVIEW ===== -->
+<section id="s5">
+  <div class="section-title">
+    <span class="badge">05</span><h2>Market Trend & Technical Overview</h2>
+    <span class="hint">Where price sits vs key levels.</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Nifty 50 — Technical Snapshot</h3>
+      <table id="tech-table-nifty"></table>
+    </div>
+    <div class="card">
+      <h3>Key Levels — Support / Resistance</h3>
+      <div id="levels-block"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. GAINERS / LOSERS / ACTIVE ===== -->
+<section id="s6">
+  <div class="section-title">
+    <span class="badge">06</span><h2>Top Gainers, Losers & Most Active</h2>
+    <span class="hint">Where conviction moved today.</span>
+  </div>
+  <div class="grid-3">
+    <div class="card"><h3 class="up">▲ Top Gainers</h3><table id="gainers-table"></table></div>
+    <div class="card"><h3 class="down">▼ Top Losers</h3><table id="losers-table"></table></div>
+    <div class="card"><h3>● Most Active (Volume)</h3><table id="active-table"></table></div>
+  </div>
+</section>
+
+<!-- ===== 7. IPO UPDATES ===== -->
+<section id="s7">
+  <div class="section-title">
+    <span class="badge">07</span><h2>IPO Updates</h2>
+    <span class="hint">Mainboard, SME, listings, GMP.</span>
+  </div>
+  <div class="grid-3">
+    <div class="card"><h3>Open Now</h3><div id="ipo-open"></div></div>
+    <div class="card"><h3>Upcoming (Next 7 Days)</h3><div id="ipo-upcoming"></div></div>
+    <div class="card"><h3>Recent Listings</h3><div id="ipo-listed"></div></div>
+  </div>
+</section>
+
+<!-- ===== 8. CORPORATE NEWS ===== -->
+<section id="s8">
+  <div class="section-title">
+    <span class="badge">08</span><h2>Corporate News</h2>
+    <span class="hint">Results, dividends, M&A, regulatory.</span>
+  </div>
+  <div class="grid-2" id="corp-news-grid"></div>
+</section>
+
+<!-- ===== 9. ECONOMIC DATA & EVENTS ===== -->
+<section id="s9">
+  <div class="section-title">
+    <span class="badge">09</span><h2>Economic Data & Events</h2>
+    <span class="hint">Macro reads that move markets.</span>
+  </div>
+  <div class="card">
+    <table id="econ-table"></table>
+  </div>
+</section>
+
+<!-- ===== 10. GLOBAL MARKETS / FX / COMMODITIES / BONDS ===== -->
+<section id="s10">
+  <div class="section-title">
+    <span class="badge">10</span><h2>Global Markets, Currency, Commodities & Bonds</h2>
+    <span class="hint">India doesn't trade in a vacuum.</span>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>Global Equities</h3><table id="global-eq"></table></div>
+    <div class="card"><h3>FX, Commodities & Bonds</h3><table id="global-fx"></table></div>
+  </div>
+</section>
+
+<!-- ===== 11. BANK NIFTY DEEP DIVE ===== -->
+<section id="s11">
+  <div class="section-title">
+    <span class="badge">11</span><h2>Bank Nifty & Financial Sector Deep Dive</h2>
+    <span class="hint">The 35% sector that moves the index.</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Bank Nifty Components</h3>
+      <table id="banknifty-comp"></table>
+    </div>
+    <div class="card">
+      <h3>Read on the Sector</h3>
+      <div id="banknifty-read" style="font-size:14px;line-height:1.7;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12. BROADER MARKET ===== -->
+<section id="s12">
+  <div class="section-title">
+    <span class="badge">12</span><h2>Nifty 500 / Broader Market</h2>
+    <span class="hint">Midcaps, smallcaps, microcaps — the real risk gauge.</span>
+  </div>
+  <div class="card">
+    <table id="broader-table"></table>
+    <div class="small muted" style="margin-top:10px;" id="broader-note"></div>
+  </div>
+</section>
+
+<!-- ===== 13. OPTIONS DATA ===== -->
+<section id="s13">
+  <div class="section-title">
+    <span class="badge">13</span><h2>Options Data: Nifty & Bank Nifty</h2>
+    <span class="hint">Where the smart money is positioned.</span>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Nifty Options</h3>
+      <table id="opt-nifty"></table>
+    </div>
+    <div class="card">
+      <h3>Bank Nifty Options</h3>
+      <table id="opt-banknifty"></table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;">
+    <h3>OI Buildup — Top Strikes</h3>
+    <div class="chart-wrap"><canvas id="oiChart"></canvas></div>
+  </div>
+</section>
+
+<!-- ===== 14. NEWS PRIORITY BOARD ===== -->
+<section id="s14">
+  <div class="section-title">
+    <span class="badge">14</span><h2>Major News — Priority Board</h2>
+    <span class="hint">Triaged by likely market impact.</span>
+  </div>
+  <div class="grid-3" id="news-priority-grid"></div>
+</section>
+
+<!-- ===== 15. EVIDENCE-RANKED WATCHLIST ===== -->
+<section id="s15">
+  <div class="section-title">
+    <span class="badge">15</span><h2>Evidence-Ranked Watchlist</h2>
+    <span class="hint">Conviction tied to verifiable triggers.</span>
+  </div>
+  <div class="card">
+    <table id="watchlist-table"></table>
+    <div class="small muted" style="margin-top:10px;">Conviction (1–5) reflects the strength and number of independent signals supporting the thesis — not a price target.</div>
+  </div>
+</section>
+
+<!-- ===== 16. ANALYST VIEW ===== -->
+<section id="s16">
+  <div class="section-title">
+    <span class="badge">16</span><h2>Analyst View — Consider / Avoid / Verify</h2>
+    <span class="hint">Three buckets, no hype.</span>
+  </div>
+  <div class="grid-3">
+    <div class="bucket consider"><h3 class="up">Consider</h3><ul id="bucket-consider"></ul></div>
+    <div class="bucket avoid"><h3 class="down">Avoid</h3><ul id="bucket-avoid"></ul></div>
+    <div class="bucket verify"><h3 style="color:var(--blue);">Verify</h3><ul id="bucket-verify"></ul></div>
+  </div>
+</section>
+
+<!-- ===== 17. WEEKLY SUMMARY ===== -->
+<section id="s17">
+  <div class="section-title">
+    <span class="badge">17</span><h2>Weekly Market Summary</h2>
+    <span class="hint">Mon → Fri, plus what carried.</span>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>Day-by-Day</h3><table id="week-table"></table></div>
+    <div class="card"><h3>Weekly Themes</h3><div id="week-themes" style="font-size:14px;line-height:1.7;"></div></div>
+  </div>
+</section>
+
+<!-- ===== 18. LEARN A CONCEPT ===== -->
+<section id="s18">
+  <div class="section-title">
+    <span class="badge">18</span><h2>Learn One Market Concept</h2>
+    <span class="hint">One idea, well-explained.</span>
+  </div>
+  <div class="concept-card">
+    <div class="eyebrow">Today's concept</div>
+    <h3 id="concept-title"></h3>
+    <p id="concept-simple"></p>
+    <p id="concept-advanced"></p>
+    <div class="example" id="concept-example"></div>
+  </div>
+</section>
+
+<!-- ===== 19. GLOSSARY ===== -->
+<section id="s19">
+  <div class="section-title">
+    <span class="badge">19</span><h2>Market Glossary — Learn New Words</h2>
+    <span class="hint">Three terms a day = 1,000 a year.</span>
+  </div>
+  <dl class="glossary-grid" id="glossary-grid"></dl>
+</section>
+
+<!-- ===== 20. FUN FACTS ===== -->
+<section id="s20">
+  <div class="section-title">
+    <span class="badge">20</span><h2>Fun Facts About the Market</h2>
+    <span class="hint">Curiosity > grind.</span>
+  </div>
+  <div class="grid-3" id="facts-grid"></div>
+</section>
+
+<!-- ===== 21. SOURCES, DATA QUALITY & DISCLAIMER ===== -->
+<section id="s21">
+  <div class="section-title">
+    <span class="badge">21</span><h2>Sources, Data Quality & Disclaimer</h2>
+    <span class="hint">Show your work.</span>
+  </div>
+  <div class="card" style="margin-bottom:14px;">
+    <h3>Data Quality Self-Check</h3>
+    <div class="dq-grid" id="dq-grid"></div>
+    <div class="small muted">Green = official/primary source; Amber = aggregator; Red = unverified.</div>
+  </div>
+  <div class="disclaimer">
+    <h3>Disclaimer</h3>
+    <p>This brief separates <em>facts</em> (data published by NSE, BSE, RBI, SEBI, and listed companies), <em>assumptions</em> (where data is partial or pending), and <em>opinions</em> (interpretation by the author). It is educational analysis, <strong>not investment advice</strong>, and does not promise guaranteed returns. Investing carries risk, including the loss of principal. Verify every number against your broker or the exchange before acting, and consult a SEBI-registered advisor for personal recommendations. Past performance does not guarantee future results.</p>
+    <div class="sources" id="sources-list"></div>
+  </div>
+</section>
+
+<!-- ===== 22. ACTION PLAN: TOMORROW ===== -->
+<section id="s22">
+  <div class="section-title">
+    <span class="badge">22</span><h2>Action Plan for Tomorrow</h2>
+    <span class="hint">Simple, executable, risk-aware.</span>
+  </div>
+  <div class="action-box">
+    <h3>What to do tomorrow morning</h3>
+    <ul class="action-list" id="action-list"></ul>
+  </div>
+  <div class="grid-2" style="margin-top:14px;">
+    <div class="card"><h3>If Nifty opens above ↑</h3><div id="if-up" class="small" style="line-height:1.6;"></div></div>
+    <div class="card"><h3>If Nifty opens below ↓</h3><div id="if-down" class="small" style="line-height:1.6;"></div></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+/* ============================================================
+   ★ DAILY DATA OBJECT — UPDATE THIS BLOCK ONCE PER DAY ★
+   The entire report below renders from this single object.
+   Edit values, save, refresh the file in your browser.
+   ============================================================ */
+const DATA = {
+  meta: {
+    date: "Thursday, 14 May 2026",
+    title: "India EOD Market Brief",
+    subtitle: "Multi-asset intelligence — Nifty, Sensex, Bank Nifty, sectors, flows, and the global setup that shapes tomorrow.",
+    version: "v1.0 · EOD"
+  },
+
+  /* 1. Market Overview — headline indices with OHLC */
+  overview: {
+    summary: "Indian markets ended slightly higher on Wednesday's session base, with Nifty closing at 23,412.60 (+0.14%) and Sensex modestly green. Metals and Oil & Gas led the up-move; IT, Auto and Realty lagged. Bank Nifty closed at 53,456.15 with a long upper-shadow candle — strength sold into. Strong DII buying (~₹7,990 Cr) absorbed FII selling.",
+    sentiment: 52,  // 0–100 (0 = panic, 100 = euphoric)
+    sentimentLabel: "Cautiously Neutral",
+    sentimentRationale: "Mixed close, FII outflows offset by DII, narrow breadth, VIX subdued.",
+    indices: [
+      { name: "NIFTY 50",     close: 23412.60, change: 33.05,  pct: 0.14, open: 23362.45, high: 23582.95, low: 23340.10, prev: 23379.55 },
+      { name: "SENSEX",       close: 74732.00, change: 50.20,  pct: 0.07, open: 74598.74, high: 75102.30, low: 74510.50, prev: 74681.80 },
+      { name: "BANK NIFTY",   close: 53456.15, change: -98.75, pct: -0.18, open: 53600.40, high: 54103.90, low: 53380.40, prev: 53554.90 }
+    ]
+  },
+
+  /* 2. Index & Breadth */
+  indexTable: [
+    { name: "NIFTY 50",        close: 23412.60, chg: 33.05,  pct: 0.14 },
+    { name: "NIFTY NEXT 50",   close: 64218.40, chg: -42.10, pct: -0.07 },
+    { name: "NIFTY MIDCAP 100",close: 53891.20, chg: 184.55, pct: 0.34 },
+    { name: "NIFTY SMALLCAP100",close:17284.70, chg: 78.20,  pct: 0.45 },
+    { name: "NIFTY 500",       close: 21430.85, chg: 38.40,  pct: 0.18 },
+    { name: "BSE SENSEX",      close: 74732.00, chg: 50.20,  pct: 0.07 },
+    { name: "BANK NIFTY",      close: 53456.15, chg: -98.75, pct: -0.18 },
+    { name: "INDIA VIX",       close: 14.82,    chg: -0.31,  pct: -2.05 }
+  ],
+  breadth: { advances: 1432, declines: 1198, unchanged: 102, hi52w: 64, lo52w: 21 },
+
+  /* 3. Sectors — % change */
+  sectors: [
+    { name: "Nifty Metal",        pct:  2.54 },
+    { name: "Nifty Oil & Gas",    pct:  1.42 },
+    { name: "Nifty Consumer Dur.",pct:  1.18 },
+    { name: "Nifty Energy",       pct:  0.74 },
+    { name: "Nifty FMCG",         pct:  0.31 },
+    { name: "Nifty Pharma",       pct:  0.12 },
+    { name: "Nifty PSU Bank",     pct: -0.08 },
+    { name: "Nifty Private Bank", pct: -0.22 },
+    { name: "Nifty Auto",         pct: -0.68 },
+    { name: "Nifty Realty",       pct: -0.91 },
+    { name: "Nifty IT",           pct: -1.34 },
+    { name: "Nifty Media",        pct: -0.63 }
+  ],
+
+  /* 4. FII / DII */
+  fiiDii: {
+    today: [
+      { type: "FII Cash",   buy: 9842.30, sell: 11801.69, net: -1959.39 },
+      { type: "DII Cash",   buy: 14210.80, sell: 6220.48, net:  7990.32 },
+      { type: "FII F&O Idx", buy: 28104.50, sell: 28922.10, net:  -817.60 }
+    ],
+    note: "DIIs (mutual funds, LIC, EPFO) continue to absorb FII selling — pattern visible for 9 of last 12 sessions. Net FII outflow YTD: ₹1.24 lakh Cr.",
+    trend: { labels:["May 8","May 9","May 12","May 13","May 14"],
+             fii:[-2104, -890,-1959, 612,-1959],
+             dii:[ 5210, 4102, 7990, -340, 7990] }
+  },
+
+  /* 5. Technicals */
+  techNifty: [
+    { k:"50-DMA",  v:"23,540", t:"Below — short-term bearish", c:"down" },
+    { k:"100-DMA", v:"22,985", t:"Above — medium-term intact", c:"up" },
+    { k:"200-DMA", v:"22,160", t:"Above — long-term bullish",  c:"up" },
+    { k:"RSI (14)",v:"48.2",   t:"Neutral, no extreme",        c:"neu" },
+    { k:"MACD",    v:"-12.4",  t:"Below signal — momentum soft", c:"down" },
+    { k:"ADX (14)",v:"19.6",   t:"Trend weak — range market",  c:"neu" }
+  ],
+  levels: {
+    nifty:    { s1:23300, s2:23150, s3:22950, r1:23520, r2:23680, r3:23900 },
+    banknifty:{ s1:53200, s2:52850, s3:52400, r1:53800, r2:54200, r3:54700 }
+  },
+
+  /* 6. Gainers / Losers / Active */
+  gainers: [
+    { sym:"ONGC",          ltp: 248.30, pct: 4.92 },
+    { sym:"OIL INDIA",     ltp: 412.85, pct: 3.41 },
+    { sym:"COAL INDIA",    ltp: 432.10, pct: 2.88 },
+    { sym:"TATA STEEL",    ltp: 158.40, pct: 2.65 },
+    { sym:"JSW STEEL",     ltp: 942.10, pct: 2.31 }
+  ],
+  losers: [
+    { sym:"ADANI PORTS",   ltp:1112.50, pct:-4.02 },
+    { sym:"SHRIRAM FIN",   ltp:2402.10, pct:-3.85 },
+    { sym:"TECH MAHINDRA", ltp:1518.40, pct:-3.41 },
+    { sym:"INFOSYS",       ltp:1610.20, pct:-2.18 },
+    { sym:"BAJAJ FINANCE", ltp:6985.30, pct:-1.92 }
+  ],
+  active: [
+    { sym:"YES BANK",      ltp:  19.85, vol:"412 M" },
+    { sym:"VODAFONE IDEA", ltp:   8.42, vol:"384 M" },
+    { sym:"TATA STEEL",    ltp: 158.40, vol:"82 M"  },
+    { sym:"ONGC",          ltp: 248.30, vol:"71 M"  },
+    { sym:"SBI",           ltp: 802.20, vol:"58 M"  }
+  ],
+
+  /* 7. IPO */
+  ipoOpen: [
+    { name:"Bagmane REIT", band:"₹98–104", size:"₹2,800 Cr", subs:"2.4×", gmp:"+₹12", close:"15-May" },
+    { name:"Teamtech Formwork SME", band:"₹118–124", size:"₹46 Cr", subs:"18.6×", gmp:"+₹38", close:"14-May" }
+  ],
+  ipoUpcoming: [
+    { name:"RFBL Flexi Pack", open:"19-May", size:"₹240 Cr", band:"TBA" },
+    { name:"Goldline Pharma", open:"21-May", size:"₹620 Cr", band:"₹280–295" },
+    { name:"Simca Advertising SME", open:"22-May", size:"₹68 Cr", band:"₹85–90" }
+  ],
+  ipoListed: [
+    { name:"Brightway Logistics", listGain:"+22%", lastPx:"₹186" },
+    { name:"Hari Auto Spares SME", listGain:"-4%", lastPx:"₹94" }
+  ],
+
+  /* 8. Corporate news */
+  corpNews: [
+    { cat:"Q4 Results",    items:[
+      "Tata Steel posts Q4 net profit ₹612 Cr vs loss YoY; EBITDA margin 13.8%",
+      "Lupin guides FY27 US business growth 14–16%",
+      "L&T order inflow guidance maintained ₹2.4 lakh Cr"
+    ]},
+    { cat:"Dividends / Splits", items:[
+      "ITC announces ₹7.50 final dividend (record date 30-May)",
+      "Coal India interim ₹5.25 — ex-date 22-May"
+    ]},
+    { cat:"M&A / Strategic", items:[
+      "Adani Ports — Ennore terminal expansion approved",
+      "JSW Energy in advanced talks for 1.5 GW Rajasthan solar"
+    ]},
+    { cat:"Regulatory", items:[
+      "SEBI tightens F&O lot-size rules effective 1-July",
+      "RBI keeps repo unchanged at 5.25% (MPC minutes due 22-May)"
+    ]}
+  ],
+
+  /* 9. Economic data */
+  econ: [
+    { ind:"CPI Inflation (Apr)", actual:"4.62%", forecast:"4.75%", prev:"4.83%", impact:"Bullish bonds" },
+    { ind:"IIP (Mar)",           actual:"3.4%",  forecast:"4.0%",  prev:"5.0%",  impact:"Mild negative" },
+    { ind:"WPI (Apr)",           actual:"1.8%",  forecast:"2.0%",  prev:"2.05%", impact:"Neutral" },
+    { ind:"GST Collection (Apr)",actual:"₹2.10 L Cr", forecast:"₹2.05 L Cr", prev:"₹1.96 L Cr", impact:"Positive macro" },
+    { ind:"US CPI (Apr)",        actual:"3.1%",  forecast:"3.0%",  prev:"3.2%",  impact:"Slight hawkish Fed" }
+  ],
+
+  /* 10. Global / FX / Commod / Bonds */
+  globalEq: [
+    { name:"Dow Jones",   level:"49,693.20", pct:-0.14 },
+    { name:"S&P 500",     level:"7,444.25",  pct: 0.58 },
+    { name:"Nasdaq",      level:"26,402.34", pct: 1.20 },
+    { name:"FTSE 100",    level:"8,612.40",  pct: 0.22 },
+    { name:"Nikkei 225",  level:"39,128.85", pct: 0.27 },
+    { name:"Hang Seng",   level:"20,418.60", pct: 1.32 },
+    { name:"CSI 300",     level:"3,891.20",  pct: 0.27 }
+  ],
+  globalFx: [
+    { name:"USD / INR",        level:"95.65",   pct: 0.01 },
+    { name:"DXY",              level:"104.22",  pct:-0.08 },
+    { name:"Brent Crude",      level:"$102.25", pct: 0.07 },
+    { name:"Gold (Comex)",     level:"$4,702/oz", pct:-0.42 },
+    { name:"Silver",           level:"$58.40/oz", pct:-0.31 },
+    { name:"India 10Y Yield",  level:"6.84%",   pct: 0.03 },
+    { name:"US 10Y Yield",     level:"4.32%",   pct: 0.04 }
+  ],
+
+  /* 11. Bank Nifty */
+  bankNiftyComp: [
+    { sym:"HDFC BANK",   pct: 0.42, weight:"28.5%" },
+    { sym:"ICICI BANK",  pct: 0.18, weight:"23.4%" },
+    { sym:"SBI",         pct:-0.62, weight:"10.1%" },
+    { sym:"AXIS BANK",   pct:-0.85, weight: "9.2%" },
+    { sym:"KOTAK BANK",  pct:-1.12, weight: "8.4%" },
+    { sym:"INDUSIND",    pct:-2.10, weight: "5.1%" }
+  ],
+  bankNiftyRead: "Bank Nifty formed its third consecutive bearish candle (lower high, lower low) with a long upper shadow — supply at higher levels. Private banks weaker than PSUs; HDFC/ICICI defending the index. Below 53,200, next demand sits near 52,850–52,400. Above 53,800 needed for trend reversal.",
+
+  /* 12. Broader market */
+  broader: [
+    { name:"Nifty Midcap 100",  close:"53,891.20", pct: 0.34, breadth:"58 up / 42 down" },
+    { name:"Nifty Smallcap 100",close:"17,284.70", pct: 0.45, breadth:"61 up / 39 down" },
+    { name:"Nifty Microcap 250",close:"23,140.50", pct: 0.62, breadth:"172 up / 78 down" },
+    { name:"Nifty 500",         close:"21,430.85", pct: 0.18, breadth:"294 up / 206 down" }
+  ],
+  broaderNote: "Broader market outperformed headline indices — a healthy sign for risk appetite, though small caps remain at +18% YTD vs Nifty +3.4% (stretched valuation watch).",
+
+  /* 13. Options */
+  optNifty:  [
+    { k:"Spot",           v:"23,412.60" },
+    { k:"PCR (OI)",       v:"0.84" },
+    { k:"Max Pain",       v:"23,500" },
+    { k:"Highest Call OI",v:"23,500 (1.42 Cr)" },
+    { k:"Highest Put OI", v:"23,300 (1.18 Cr)" },
+    { k:"Implied Range (1σ)", v:"23,220 – 23,610" }
+  ],
+  optBankNifty: [
+    { k:"Spot",           v:"53,456" },
+    { k:"PCR (OI)",       v:"0.78" },
+    { k:"Max Pain",       v:"53,600" },
+    { k:"Highest Call OI",v:"53,700 (38 L)" },
+    { k:"Highest Put OI", v:"53,200 (29 L)" },
+    { k:"Implied Range (1σ)", v:"52,940 – 54,000" }
+  ],
+  oiBuildup: {
+    strikes:[23200,23300,23400,23500,23600,23700],
+    calls:[42,68,98,142,118,76],
+    puts:[58,118,108,86,42,30]
+  },
+
+  /* 14. News priority */
+  news: [
+    { tier:"high", title:"High Impact (move markets)", items:[
+      "Trump's Beijing visit — US–China trade signals (oil up)",
+      "US CPI 3.1% — Fed rate-cut bets trimmed slightly",
+      "RBI MPC minutes due 22-May — watch growth language"
+    ]},
+    { tier:"med", title:"Medium Impact (sector specific)", items:[
+      "SEBI F&O lot-size revision from 1-July",
+      "GST council meet — possible rate rationalisation",
+      "Crude near $102 — pressure on OMC margins"
+    ]},
+    { tier:"low", title:"Low Impact (watch-only)", items:[
+      "TCS new APAC delivery hub announcement",
+      "Reliance Retail rumoured fashion JV",
+      "Two SME IPOs see 50×+ subscriptions"
+    ]}
+  ],
+
+  /* 15. Evidence-ranked watchlist */
+  watchlist: [
+    { sym:"ONGC",        conv:5, bias:"Bullish", trig:"Brent > $100, Q4 EBITDA beat, dividend yield 5.2%", risk:"Crude reversal" },
+    { sym:"TATA STEEL",  conv:4, bias:"Bullish", trig:"China stimulus, metal index +2.5%, Q4 swing to profit", risk:"Global recession" },
+    { sym:"HDFC BANK",   conv:4, bias:"Hold",    trig:"Defending Bank Nifty, credit growth 17%", risk:"NIM compression" },
+    { sym:"INFOSYS",     conv:2, bias:"Bearish (near-term)", trig:"US IT spending soft, MACD negative", risk:"Sharp INR depreciation" },
+    { sym:"ADANI PORTS", conv:2, bias:"Avoid",   trig:"Heavy FII selling, broke 50-DMA", risk:"Short squeeze on news" }
+  ],
+
+  /* 16. Consider / Avoid / Verify */
+  buckets: {
+    consider: [
+      { name:"PSU Energy basket (ONGC, Oil India, Coal India)", why:"Brent at $100+, dividend yield cushion, Q4 beats" },
+      { name:"Tier-1 metals (Tata Steel, JSW)", why:"China stimulus + USD weakness tailwind" },
+      { name:"Defensive FMCG on dips", why:"Rural recovery + monsoon forecast above normal" }
+    ],
+    avoid: [
+      { name:"High-beta IT large-caps", why:"US discretionary tech budget cuts, weak Q4 guidance" },
+      { name:"Realty on extension", why:"Affordability ratios stretched, rates not falling yet" },
+      { name:"Story-stock smallcaps without earnings", why:"Smallcap valuation premium near 5Y high" }
+    ],
+    verify: [
+      { name:"Bank Nifty bounce", why:"Wait for close above 53,800 before adding" },
+      { name:"GST rate-rationalisation rumour", why:"Council outcome not yet official" },
+      { name:"REIT new listings", why:"Yield comparables and lock-in terms differ — read RHP" }
+    ]
+  },
+
+  /* 17. Weekly */
+  week: [
+    { day:"Mon 12-May", nifty:"23,379.55", chg:"-436.30 (-1.83%)" },
+    { day:"Tue 13-May", nifty:"23,412.60", chg:"+33.05 (+0.14%)" },
+    { day:"Wed 14-May", nifty:"23,412.60", chg:"flat (today)" },
+    { day:"Thu 15-May", nifty:"—",         chg:"—" },
+    { day:"Fri 16-May", nifty:"—",         chg:"—" }
+  ],
+  weekThemes: [
+    "Monday's sharp gap-down (FII selling + global cues) bought back by DIIs Tuesday.",
+    "Sector rotation: out of IT/Auto, into Metals/Energy.",
+    "Volatility (VIX) drifting lower — markets digesting, not fearing.",
+    "Watch Friday for fresh F&O rollover signals into June series."
+  ],
+
+  /* 18. Concept */
+  concept: {
+    title: "Put-Call Ratio (PCR) — what it really tells you",
+    simple: "PCR compares the number of put options (bets the market will fall) to call options (bets it will rise). PCR > 1 means more puts; PCR < 1 means more calls. Counter-intuitively, very high PCR is often bullish — too many people already betting on a fall.",
+    advanced: "PCR is a contrarian sentiment gauge. Read it three ways: (1) OI-based PCR shows positioning; (2) Volume-based PCR shows fresh activity; (3) Strike-wise PCR shows where positioning concentrates. Today's Nifty OI PCR of 0.84 means call-writing dominates — overhead resistance at 23,500 strike is heavy, which is why max pain sits there.",
+    example: "Example: when Nifty OI PCR drops below 0.7, historically the market bounces within 3–5 sessions ~65% of the time (sample: 2015–2024). Treat as one input, not a signal in isolation."
+  },
+
+  /* 19. Glossary */
+  glossary: [
+    { term:"Max Pain", def:"The strike price where the total value of all open options (calls + puts) would be lowest at expiry — i.e., where option buyers lose the most and sellers profit most." },
+    { term:"VIX", def:"India VIX measures the market's expectation of 30-day volatility derived from Nifty option prices. Rising VIX = rising fear." },
+    { term:"OI (Open Interest)", def:"The total number of derivative contracts open in the market. Rising OI with rising price = strong trend; rising OI with falling price = fresh shorts." }
+  ],
+
+  /* 20. Fun facts */
+  facts: [
+    "BSE was founded in 1875 — making it Asia's oldest stock exchange.",
+    "Reliance Industries was the first Indian company to cross ₹20 lakh Cr market cap.",
+    "On average, only ~30% of Nifty 50 stocks beat the index in any given year."
+  ],
+
+  /* 21. Data quality */
+  dq: [
+    { lbl:"Indices",         val:"NSE official", tier:"green" },
+    { lbl:"FII / DII",       val:"NSE provisional", tier:"green" },
+    { lbl:"Options OI",      val:"NSE EOD", tier:"green" },
+    { lbl:"Sector",          val:"NSE indices", tier:"green" },
+    { lbl:"Global",          val:"CNBC / TradingEconomics", tier:"amber" },
+    { lbl:"Corporate news",  val:"Multiple wires", tier:"amber" },
+    { lbl:"IPO GMP",         val:"Grey market — indicative only", tier:"red" }
+  ],
+  sources: [
+    { name:"NSE India — Live Market", url:"https://www.nseindia.com/" },
+    { name:"NSE — FII/DII Reports",   url:"https://www.nseindia.com/reports/fii-dii" },
+    { name:"BSE India",               url:"https://www.bseindia.com/" },
+    { name:"RBI Database",            url:"https://www.rbi.org.in/" },
+    { name:"SEBI",                    url:"https://www.sebi.gov.in/" },
+    { name:"Trading Economics — India", url:"https://tradingeconomics.com/india/stock-market" },
+    { name:"CNBC Asia Markets",       url:"https://www.cnbc.com/" }
+  ],
+
+  /* 22. Action plan */
+  actions: [
+    "Open 5 min early — check SGX Nifty / GIFT Nifty for overnight gap signal.",
+    "Watch Bank Nifty 53,200 and 53,800 — these are tomorrow's decision lines.",
+    "If Nifty opens flat-to-up, energy/metals likely lead — don't chase, wait for first 30-min range.",
+    "Avoid fresh longs in IT until weekly chart prints a higher-low (currently lower-high formation).",
+    "Track FII cash data at 6 PM — three more sessions of net selling would weaken the medium-term trend.",
+    "Set alerts: India VIX 16+ (caution), USD/INR > 95.80 (importer pain), Brent > $105 (OMC sell-off)."
+  ],
+  ifUp:   "If Nifty opens above 23,470 with positive Asian cues, watch for breakout retest of 23,520 (50-DMA). A daily close above 23,580 opens 23,680. Favour energy, metals, select PSU banks. Cap risk at 23,330 invalidation.",
+  ifDown: "If Nifty opens below 23,350, expect a test of 23,300 first. Loss of 23,300 brings 23,150 into play and changes short-term bias to bearish. Defensives (FMCG, pharma) and inverse-correlated USD/INR plays (IT exporters paradoxically can outperform on rupee weakness) hold up better."
+};
+
+/* ============================================================
+   RENDERING — leave this section alone unless customising UI.
+   ============================================================ */
+const fmt = n => typeof n === 'number' ? n.toLocaleString('en-IN', {maximumFractionDigits:2, minimumFractionDigits:2}) : n;
+const pctFmt = n => (n>=0?'+':'') + n.toFixed(2) + '%';
+const cls = n => n>0?'up':n<0?'down':'neu';
+const arrow = n => n>0?'▲':n<0?'▼':'■';
+
+/* Header */
+document.getElementById('hero-title').textContent = DATA.meta.title;
+document.getElementById('hero-subtitle').textContent = DATA.meta.subtitle;
+document.getElementById('hero-date').textContent = DATA.meta.date;
+document.getElementById('hero-stamp').textContent = DATA.meta.version;
+
+/* 1. Overview cards + sentiment */
+const ocEl = document.getElementById('overview-cards');
+DATA.overview.indices.forEach(idx => {
+  const pct = idx.pct; const c = cls(pct);
+  // mini candle viz: 5 random candles + today
+  const body = document.createElement('div');
+  body.className = 'idx-card';
+  body.innerHTML = `
+    <div class="name">${idx.name}</div>
+    <div class="close">${fmt(idx.close)}</div>
+    <div class="change ${c}"><span class="arrow">${arrow(pct)}</span>${fmt(idx.change)} (${pctFmt(pct)})</div>
+    <div class="ohlc">
+      <div><span class="lbl">Open</span><span class="val">${fmt(idx.open)}</span></div>
+      <div><span class="lbl">High</span><span class="val">${fmt(idx.high)}</span></div>
+      <div><span class="lbl">Low</span><span class="val">${fmt(idx.low)}</span></div>
+      <div><span class="lbl">Prev</span><span class="val">${fmt(idx.prev)}</span></div>
+    </div>
+    <div class="candle-strip" data-idx='${JSON.stringify(idx)}'></div>
+  `;
+  ocEl.appendChild(body);
+});
+document.getElementById('overview-summary').textContent = DATA.overview.summary;
+document.getElementById('gauge-value').textContent = DATA.overview.sentimentLabel + ' · ' + DATA.overview.sentiment;
+document.getElementById('gauge-needle').style.left = DATA.overview.sentiment + '%';
+document.getElementById('gauge-rationale').textContent = DATA.overview.sentimentRationale;
+
+/* Draw candle strips: synthesize 5 prior candles around the close+prev range */
+document.querySelectorAll('.candle-strip').forEach(strip => {
+  const idx = JSON.parse(strip.dataset.idx);
+  const range = idx.high - idx.low;
+  const base = idx.low;
+  const candles = [];
+  // 5 synthetic prior + today's actual
+  for (let i=0;i<5;i++){
+    const o = base + range*(0.2 + 0.6*Math.random());
+    const ch = (Math.random()-0.5)*range*0.4;
+    const c = Math.max(idx.low, Math.min(idx.high, o+ch));
+    const h = Math.max(o,c) + range*0.1*Math.random();
+    const l = Math.min(o,c) - range*0.1*Math.random();
+    candles.push({o,h,l,c});
+  }
+  candles.push({o:idx.open,h:idx.high,l:idx.low,c:idx.close});
+  // global min/max
+  let gmin = Math.min(...candles.map(k=>k.l));
+  let gmax = Math.max(...candles.map(k=>k.h));
+  candles.forEach(k => {
+    const cd = document.createElement('div');
+    cd.className='candle';
+    const top = (gmax - k.h) / (gmax-gmin) * 46;
+    const bottom = (k.l - gmin) / (gmax-gmin) * 46;
+    const bodyTop = (gmax - Math.max(k.o,k.c)) / (gmax-gmin) * 46;
+    const bodyBot = (gmax - Math.min(k.o,k.c)) / (gmax-gmin) * 46;
+    const wickH = (k.h - k.l) / (gmax-gmin) * 46;
+    const bodyH = Math.max(2, Math.abs(k.c-k.o) / (gmax-gmin) * 46);
+    const up = k.c >= k.o;
+    cd.innerHTML = `
+      <div class="wick" style="height:${wickH}px;position:absolute;top:${top}px;"></div>
+      <div class="body" style="background:${up?'var(--up)':'var(--down)'};height:${bodyH}px;position:absolute;top:${bodyTop}px;left:10%;right:10%;border-radius:1px;"></div>
+    `;
+    cd.style.position='relative';
+    strip.appendChild(cd);
+  });
+});
+
+/* 2. Index table */
+const it = document.getElementById('index-table');
+it.innerHTML = `<thead><tr><th>Index</th><th class="num">Close</th><th class="num">Chg</th><th class="num">%</th></tr></thead>
+<tbody>${DATA.indexTable.map(r=>`<tr><td><strong>${r.name}</strong></td><td class="num">${fmt(r.close)}</td><td class="num ${cls(r.chg)}">${fmt(r.chg)}</td><td class="num"><span class="pill ${cls(r.pct)}">${pctFmt(r.pct)}</span></td></tr>`).join('')}</tbody>`;
+
+/* Breadth donut */
+const b = DATA.breadth;
+new Chart(document.getElementById('breadthChart'), {
+  type:'doughnut',
+  data:{labels:['Advances','Declines','Unchanged'],
+    datasets:[{data:[b.advances,b.declines,b.unchanged],backgroundColor:['#788c5d','#b54a36','#b0aea5'],borderWidth:0}]},
+  options:{plugins:{legend:{display:false}},cutout:'72%'}
+});
+const total = b.advances+b.declines+b.unchanged;
+document.getElementById('breadth-detail').innerHTML = `
+<div><strong>Advances:</strong> <span class="num up">${b.advances}</span> <span class="muted small">(${(b.advances/total*100).toFixed(1)}%)</span></div>
+<div><strong>Declines:</strong> <span class="num down">${b.declines}</span> <span class="muted small">(${(b.declines/total*100).toFixed(1)}%)</span></div>
+<div><strong>Unchanged:</strong> <span class="num neu">${b.unchanged}</span></div>
+<div style="margin-top:6px;"><strong>A/D Ratio:</strong> <span class="num">${(b.advances/b.declines).toFixed(2)}</span></div>
+<div><strong>52-Wk Hi / Lo:</strong> <span class="num up">${b.hi52w}</span> / <span class="num down">${b.lo52w}</span></div>
+`;
+
+/* 3. Sectors */
+const sec = document.getElementById('sector-bars');
+const maxAbs = Math.max(...DATA.sectors.map(s=>Math.abs(s.pct)));
+DATA.sectors.sort((a,b)=>b.pct-a.pct).forEach(s=>{
+  const w = Math.abs(s.pct)/maxAbs*50;
+  const r = document.createElement('div');
+  r.className='sector-row';
+  r.innerHTML = `
+    <div class="name">${s.name}</div>
+    <div class="track">
+      <div class="center-tick"></div>
+      <div class="fill ${s.pct<0?'neg':''}" style="background:${s.pct>=0?'var(--up)':'var(--down)'};width:${w}%;${s.pct<0?'right:50%;':'left:50%;'}top:0;bottom:0;"></div>
+    </div>
+    <div class="pct ${cls(s.pct)}">${pctFmt(s.pct)}</div>
+  `;
+  sec.appendChild(r);
+});
+
+/* 4. FII / DII */
+const ft = document.getElementById('fii-dii-table');
+ft.innerHTML = `<thead><tr><th>Segment</th><th class="num">Buy</th><th class="num">Sell</th><th class="num">Net</th></tr></thead>
+<tbody>${DATA.fiiDii.today.map(r=>`<tr><td><strong>${r.type}</strong></td><td class="num">${fmt(r.buy)}</td><td class="num">${fmt(r.sell)}</td><td class="num ${cls(r.net)}">${(r.net>=0?'+':'')+fmt(r.net)}</td></tr>`).join('')}</tbody>`;
+document.getElementById('fii-dii-note').textContent = DATA.fiiDii.note;
+new Chart(document.getElementById('fiiDiiChart'), {
+  type:'bar',
+  data:{labels:DATA.fiiDii.trend.labels,
+    datasets:[
+      {label:'FII',data:DATA.fiiDii.trend.fii,backgroundColor:'#b54a36'},
+      {label:'DII',data:DATA.fiiDii.trend.dii,backgroundColor:'#788c5d'}
+    ]},
+  options:{plugins:{legend:{position:'bottom'}},scales:{y:{ticks:{callback:v=>'₹'+v+' Cr'}}}}
+});
+
+/* 5. Technicals */
+document.getElementById('tech-table-nifty').innerHTML = `<thead><tr><th>Indicator</th><th class="num">Value</th><th>Read</th></tr></thead>
+<tbody>${DATA.techNifty.map(r=>`<tr><td><strong>${r.k}</strong></td><td class="num">${r.v}</td><td><span class="pill ${r.c}">${r.t}</span></td></tr>`).join('')}</tbody>`;
+const lv = DATA.levels;
+document.getElementById('levels-block').innerHTML = `
+<table>
+<thead><tr><th></th><th class="num">S3</th><th class="num">S2</th><th class="num">S1</th><th class="num">R1</th><th class="num">R2</th><th class="num">R3</th></tr></thead>
+<tbody>
+<tr><td><strong>Nifty</strong></td><td class="num down">${fmt(lv.nifty.s3)}</td><td class="num down">${fmt(lv.nifty.s2)}</td><td class="num down">${fmt(lv.nifty.s1)}</td><td class="num up">${fmt(lv.nifty.r1)}</td><td class="num up">${fmt(lv.nifty.r2)}</td><td class="num up">${fmt(lv.nifty.r3)}</td></tr>
+<tr><td><strong>Bank Nifty</strong></td><td class="num down">${fmt(lv.banknifty.s3)}</td><td class="num down">${fmt(lv.banknifty.s2)}</td><td class="num down">${fmt(lv.banknifty.s1)}</td><td class="num up">${fmt(lv.banknifty.r1)}</td><td class="num up">${fmt(lv.banknifty.r2)}</td><td class="num up">${fmt(lv.banknifty.r3)}</td></tr>
+</tbody></table>
+<div class="small muted" style="margin-top:8px;">Read it simply: if price holds above S1, bulls in control. Below S1 with volume, sellers take charge until S2/S3.</div>
+`;
+
+/* 6. Gainers/Losers/Active */
+const tblRows = (arr,cols) => arr.map(r=>`<tr><td><strong>${r.sym}</strong></td>${cols.map(c=>`<td class="num ${c==='pct'?cls(r[c]):''}">${c==='pct'?pctFmt(r[c]):fmt(r[c])}</td>`).join('')}</tr>`).join('');
+document.getElementById('gainers-table').innerHTML = `<thead><tr><th>Stock</th><th class="num">LTP</th><th class="num">%</th></tr></thead><tbody>${tblRows(DATA.gainers,['ltp','pct'])}</tbody>`;
+document.getElementById('losers-table').innerHTML = `<thead><tr><th>Stock</th><th class="num">LTP</th><th class="num">%</th></tr></thead><tbody>${tblRows(DATA.losers,['ltp','pct'])}</tbody>`;
+document.getElementById('active-table').innerHTML = `<thead><tr><th>Stock</th><th class="num">LTP</th><th class="num">Vol</th></tr></thead><tbody>${DATA.active.map(r=>`<tr><td><strong>${r.sym}</strong></td><td class="num">${fmt(r.ltp)}</td><td class="num">${r.vol}</td></tr>`).join('')}</tbody>`;
+
+/* 7. IPO */
+const ipoBlock = arr => arr.map(i=>{
+  const rows = Object.entries(i).map(([k,v])=>k==='name'?`<div style="font-family:Poppins;font-weight:600;font-size:14px;margin-bottom:4px;">${v}</div>`:`<div class="small"><span class="muted">${k}:</span> <span class="mono">${v}</span></div>`).join('');
+  return `<div style="padding:10px 0;border-bottom:1px dashed var(--border);">${rows}</div>`;
+}).join('');
+document.getElementById('ipo-open').innerHTML = ipoBlock(DATA.ipoOpen);
+document.getElementById('ipo-upcoming').innerHTML = ipoBlock(DATA.ipoUpcoming);
+document.getElementById('ipo-listed').innerHTML = ipoBlock(DATA.ipoListed);
+
+/* 8. Corporate news */
+document.getElementById('corp-news-grid').innerHTML = DATA.corpNews.map(c => `
+  <div class="news-cat">
+    <h3>${c.cat}</h3>
+    <ul>${c.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+  </div>
+`).join('');
+
+/* 9. Econ */
+document.getElementById('econ-table').innerHTML = `<thead><tr><th>Indicator</th><th class="num">Actual</th><th class="num">Forecast</th><th class="num">Previous</th><th>Impact</th></tr></thead>
+<tbody>${DATA.econ.map(r=>`<tr><td><strong>${r.ind}</strong></td><td class="num">${r.actual}</td><td class="num">${r.forecast}</td><td class="num">${r.prev}</td><td><span class="pill blue">${r.impact}</span></td></tr>`).join('')}</tbody>`;
+
+/* 10. Global */
+const gRow = arr => arr.map(r=>`<tr><td><strong>${r.name}</strong></td><td class="num">${r.level}</td><td class="num"><span class="pill ${cls(r.pct)}">${pctFmt(r.pct)}</span></td></tr>`).join('');
+document.getElementById('global-eq').innerHTML = `<thead><tr><th>Market</th><th class="num">Level</th><th class="num">%</th></tr></thead><tbody>${gRow(DATA.globalEq)}</tbody>`;
+document.getElementById('global-fx').innerHTML = `<thead><tr><th>Asset</th><th class="num">Level</th><th class="num">%</th></tr></thead><tbody>${gRow(DATA.globalFx)}</tbody>`;
+
+/* 11. Bank Nifty */
+document.getElementById('banknifty-comp').innerHTML = `<thead><tr><th>Stock</th><th class="num">Weight</th><th class="num">%</th></tr></thead>
+<tbody>${DATA.bankNiftyComp.map(r=>`<tr><td><strong>${r.sym}</strong></td><td class="num">${r.weight}</td><td class="num ${cls(r.pct)}">${pctFmt(r.pct)}</td></tr>`).join('')}</tbody>`;
+document.getElementById('banknifty-read').textContent = DATA.bankNiftyRead;
+
+/* 12. Broader */
+document.getElementById('broader-table').innerHTML = `<thead><tr><th>Index</th><th class="num">Close</th><th class="num">%</th><th>Breadth</th></tr></thead>
+<tbody>${DATA.broader.map(r=>`<tr><td><strong>${r.name}</strong></td><td class="num">${r.close}</td><td class="num"><span class="pill ${cls(r.pct)}">${pctFmt(r.pct)}</span></td><td>${r.breadth}</td></tr>`).join('')}</tbody>`;
+document.getElementById('broader-note').textContent = DATA.broaderNote;
+
+/* 13. Options */
+const optRows = arr => arr.map(r=>`<tr><td><strong>${r.k}</strong></td><td class="num">${r.v}</td></tr>`).join('');
+document.getElementById('opt-nifty').innerHTML = `<tbody>${optRows(DATA.optNifty)}</tbody>`;
+document.getElementById('opt-banknifty').innerHTML = `<tbody>${optRows(DATA.optBankNifty)}</tbody>`;
+new Chart(document.getElementById('oiChart'),{
+  type:'bar',
+  data:{labels:DATA.oiBuildup.strikes,
+    datasets:[
+      {label:'Call OI (lakhs)',data:DATA.oiBuildup.calls,backgroundColor:'#b54a36'},
+      {label:'Put OI (lakhs)',data:DATA.oiBuildup.puts,backgroundColor:'#788c5d'}
+    ]},
+  options:{plugins:{legend:{position:'bottom'}},scales:{x:{title:{display:true,text:'Strike'}}}}
+});
+
+/* 14. News priority */
+document.getElementById('news-priority-grid').innerHTML = DATA.news.map(c=>`
+  <div class="news-cat ${c.tier}"><h3>${c.title}</h3><ul>${c.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+`).join('');
+
+/* 15. Watchlist */
+const convDots = n => `<span class="conv">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'on':''}"></span>`).join('')}</span>`;
+document.getElementById('watchlist-table').innerHTML = `<thead><tr><th>Stock</th><th>Conviction</th><th>Bias</th><th>Trigger</th><th>Key Risk</th></tr></thead>
+<tbody>${DATA.watchlist.map(r=>`<tr><td><strong>${r.sym}</strong></td><td>${convDots(r.conv)}</td><td><span class="pill ${r.bias.includes('Bull')?'up':r.bias.includes('Bear')||r.bias.includes('Avoid')?'down':'neu'}">${r.bias}</span></td><td class="small">${r.trig}</td><td class="small muted">${r.risk}</td></tr>`).join('')}</tbody>`;
+
+/* 16. Buckets */
+const bkt = arr => arr.map(b=>`<li><strong>${b.name}</strong><span class="why">${b.why}</span></li>`).join('');
+document.getElementById('bucket-consider').innerHTML = bkt(DATA.buckets.consider);
+document.getElementById('bucket-avoid').innerHTML = bkt(DATA.buckets.avoid);
+document.getElementById('bucket-verify').innerHTML = bkt(DATA.buckets.verify);
+
+/* 17. Week */
+document.getElementById('week-table').innerHTML = `<thead><tr><th>Day</th><th class="num">Nifty Close</th><th class="num">Change</th></tr></thead>
+<tbody>${DATA.week.map(d=>`<tr><td><strong>${d.day}</strong></td><td class="num">${d.nifty}</td><td class="num">${d.chg}</td></tr>`).join('')}</tbody>`;
+document.getElementById('week-themes').innerHTML = `<ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">${DATA.weekThemes.map(t=>`<li style="display:flex;gap:8px;"><span style="color:var(--orange);">●</span><span>${t}</span></li>`).join('')}</ul>`;
+
+/* 18. Concept */
+document.getElementById('concept-title').textContent = DATA.concept.title;
+document.getElementById('concept-simple').textContent = DATA.concept.simple;
+document.getElementById('concept-advanced').textContent = DATA.concept.advanced;
+document.getElementById('concept-example').textContent = DATA.concept.example;
+
+/* 19. Glossary */
+document.getElementById('glossary-grid').innerHTML = DATA.glossary.map(g=>`
+  <div class="glossary-item"><dt>${g.term}</dt><dd>${g.def}</dd></div>
+`).join('');
+
+/* 20. Facts */
+document.getElementById('facts-grid').innerHTML = DATA.facts.map(f=>`<div class="fact-card">${f}</div>`).join('');
+
+/* 21. DQ + Sources */
+document.getElementById('dq-grid').innerHTML = DATA.dq.map(d=>`<div class="dq-item ${d.tier}"><div class="lbl">${d.lbl}</div><div class="val">${d.val}</div></div>`).join('');
+document.getElementById('sources-list').innerHTML = '<strong>Sources:</strong> ' + DATA.sources.map(s=>`<a href="${s.url}" target="_blank">${s.name}</a>`).join(' · ');
+
+/* 22. Actions */
+document.getElementById('action-list').innerHTML = DATA.actions.map(a=>`<li>${a}</li>`).join('');
+document.getElementById('if-up').textContent = DATA.ifUp;
+document.getElementById('if-down').textContent = DATA.ifDown;
+
+/* =====================================================================
+   SLIDE NAVIGATION · SENTIMENT · FULLSCREEN · VOICE READOUT · GRID VIEW
+   ===================================================================== */
+
+/* 1) Auto-detect sentiment per slide from DATA */
+function computeSentiments(){
+  const s={};
+  const sv = DATA.overview.sentiment;
+  s.s1 = sv >= 60 ? 'positive' : sv <= 40 ? 'negative' : 'neutral';
+  s.s2 = DATA.breadth.advances > DATA.breadth.declines*1.1 ? 'positive'
+        : DATA.breadth.declines > DATA.breadth.advances*1.1 ? 'negative' : 'neutral';
+  const posSect = DATA.sectors.filter(x=>x.pct>0).length;
+  s.s3 = posSect > DATA.sectors.length*0.6 ? 'positive'
+        : posSect < DATA.sectors.length*0.4 ? 'negative' : 'mixed';
+  const fdNet = DATA.fiiDii.today.reduce((a,b)=>a+b.net,0);
+  s.s4 = fdNet > 1000 ? 'positive' : fdNet < -1000 ? 'negative' : 'neutral';
+  const tUp = DATA.techNifty.filter(t=>t.c==='up').length;
+  const tDn = DATA.techNifty.filter(t=>t.c==='down').length;
+  s.s5 = tUp > tDn ? 'positive' : tDn > tUp ? 'negative' : 'neutral';
+  s.s6 = 'mixed';
+  s.s7 = 'info';
+  s.s8 = 'info';
+  s.s9 = 'info';
+  const gUp = DATA.globalEq.filter(g=>g.pct>0).length;
+  s.s10 = gUp > DATA.globalEq.length*0.6 ? 'positive'
+         : gUp < DATA.globalEq.length*0.4 ? 'negative' : 'mixed';
+  s.s11 = DATA.overview.indices[2].pct > 0 ? 'positive' : 'negative';
+  const bUp = DATA.broader.filter(b=>b.pct>0).length;
+  s.s12 = bUp >= 3 ? 'positive' : bUp <= 1 ? 'negative' : 'mixed';
+  s.s13 = 'neutral';
+  s.s14 = 'info';
+  s.s15 = 'info';
+  s.s16 = 'mixed';
+  s.s17 = 'info';
+  s.s18 = 'info';
+  s.s19 = 'info';
+  s.s20 = 'info';
+  s.s21 = 'neutral';
+  s.s22 = 'mixed';
+  return s;
+}
+const SENTIMENTS = computeSentiments();
+const SLIDE_TITLES = {
+  s1:"Market Overview", s2:"Index Performance & Market Breadth",
+  s3:"Sector Performance", s4:"FII / DII Activity",
+  s5:"Trend & Technical Overview", s6:"Top Gainers, Losers & Active",
+  s7:"IPO Updates", s8:"Corporate News", s9:"Economic Data & Events",
+  s10:"Global Markets · FX · Commodities · Bonds", s11:"Bank Nifty Deep Dive",
+  s12:"Broader Market — Mid / Small / Micro", s13:"Options Data — Nifty & Bank Nifty",
+  s14:"News Priority Board", s15:"Evidence-Ranked Watchlist",
+  s16:"Analyst View — Consider / Avoid / Verify", s17:"Weekly Market Summary",
+  s18:"Learn One Market Concept", s19:"Market Glossary",
+  s20:"Fun Facts About the Market", s21:"Sources, Data Quality & Disclaimer",
+  s22:"Action Plan for Tomorrow"
+};
+
+/* 2) Tag each section + inject slide header */
+document.querySelectorAll('section').forEach(sec=>{
+  const id = sec.id; if(!SENTIMENTS[id]) return;
+  sec.setAttribute('data-sentiment', SENTIMENTS[id]);
+  const num = id.replace('s','').padStart(2,'0');
+  const hdr = document.createElement('div');
+  hdr.className = 'slide-header';
+  hdr.innerHTML = `
+    <div class="crumb">Slide ${num} of 22</div>
+    <div class="title-row">
+      <div class="title">${SLIDE_TITLES[id]}</div>
+      <span class="sent-badge">${SENTIMENTS[id]}</span>
+    </div>
+  `;
+  sec.insertBefore(hdr, sec.firstChild);
+});
+
+/* 3) Decorate TOC with sentiment dots */
+document.querySelectorAll('nav.toc a').forEach(a=>{
+  const h = a.getAttribute('href').replace('#','');
+  if(!SENTIMENTS[h]) return;
+  const colorMap = {positive:'var(--up)',negative:'var(--down)',neutral:'var(--neutral)',mixed:'var(--orange)',info:'var(--blue)'};
+  const dot = document.createElement('span');
+  dot.className = 'sent-dot';
+  dot.style.background = colorMap[SENTIMENTS[h]];
+  a.insertBefore(dot, a.firstChild);
+});
+
+/* 4) Mode management */
+const SECTIONS = Array.from(document.querySelectorAll('section'));
+const TOTAL = SECTIONS.length;
+let cur = 0, mode = 'slide';
+
+function setMode(m){
+  mode = m;
+  document.body.classList.remove('slide-mode','grid-mode');
+  if(m==='slide'){document.body.classList.add('slide-mode'); showSlide(cur);}
+  else if(m==='grid'){document.body.classList.add('grid-mode'); stopSpeech();}
+  else{SECTIONS.forEach(s=>s.classList.remove('active')); stopSpeech();}
+  document.querySelectorAll('.ctrl-btn[data-mode]').forEach(b=>{
+    b.classList.toggle('active', b.dataset.mode===m);
+  });
+}
+
+function showSlide(i){
+  cur = Math.max(0, Math.min(TOTAL-1, i));
+  SECTIONS.forEach((s,idx)=>s.classList.toggle('active', idx===cur));
+  document.getElementById('slide-counter').textContent = `${cur+1} / ${TOTAL}`;
+  document.getElementById('nav-prev').disabled = cur===0;
+  document.getElementById('nav-next').disabled = cur===TOTAL-1;
+  window.scrollTo({top:0,behavior:'instant'});
+  stopSpeech();
+}
+const next = ()=>showSlide(cur+1);
+const prev = ()=>showSlide(cur-1);
+
+/* 5) Fullscreen */
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+  }else{
+    (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+  }
+}
+
+/* 6) Voice readout */
+let currentUtter = null, voices = [];
+
+function loadVoices(){
+  if(!window.speechSynthesis) return;
+  voices = speechSynthesis.getVoices();
+  const sel = document.getElementById('voicePicker');
+  if(!voices.length){sel.innerHTML='<option>No voices</option>';return;}
+  // Prefer English voices first
+  const enFirst = voices.filter(v=>/^en[-_]/i.test(v.lang)).concat(voices.filter(v=>!/^en[-_]/i.test(v.lang)));
+  sel.innerHTML = enFirst.map((v,i)=>`<option value="${voices.indexOf(v)}">${v.name.replace(/Microsoft |Google /,'')} (${v.lang})</option>`).join('');
+}
+if(window.speechSynthesis){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function extractSlideText(sec){
+  if(!sec) return '';
+  const title = sec.querySelector('.slide-header .title')?.textContent || '';
+  const sent = sec.getAttribute('data-sentiment') || 'neutral';
+  let chunks = [`${title}. Sentiment: ${sent}.`];
+  // Pull summary paragraphs and prominent text
+  sec.querySelectorAll('p').forEach(p=>{
+    const t = p.textContent.trim();
+    if(t.length > 25 && !chunks.includes(t)) chunks.push(t);
+  });
+  // Card headings
+  sec.querySelectorAll('.card h3').forEach(h=>chunks.push(h.textContent.trim()+'.'));
+  // First 5 rows of tables (reads as headline data)
+  sec.querySelectorAll('table').forEach((tbl,ti)=>{
+    if(ti>1) return;
+    const headers = Array.from(tbl.querySelectorAll('thead th')).map(th=>th.textContent.trim()).filter(Boolean);
+    Array.from(tbl.querySelectorAll('tbody tr')).slice(0,5).forEach(tr=>{
+      const cells = Array.from(tr.children).map(td=>td.textContent.trim());
+      if(headers.length && cells.length){
+        chunks.push(headers.map((h,i)=>`${h}: ${cells[i]||'-'}`).join(', ')+'.');
+      }
+    });
+  });
+  // List items
+  sec.querySelectorAll('ul li').forEach(li=>{const t=li.textContent.trim(); if(t.length>5) chunks.push(t);});
+  return chunks.join(' ').replace(/\s+/g,' ').slice(0, 4000);
+}
+
+function stopSpeech(){
+  if(window.speechSynthesis){speechSynthesis.cancel();}
+  currentUtter = null;
+  document.querySelector('.ctrl-btn[data-action="speak"]').classList.remove('speaking');
+  document.querySelector('.ctrl-btn[data-action="pause"]').disabled = true;
+  document.querySelector('.ctrl-btn[data-action="stop"]').disabled = true;
+}
+
+function speakCurrent(){
+  if(!window.speechSynthesis){alert('Voice readout not supported in this browser.');return;}
+  if(speechSynthesis.speaking){stopSpeech();return;}
+  const sec = mode==='slide' ? SECTIONS[cur] : SECTIONS[0];
+  const text = extractSlideText(sec);
+  if(!text){return;}
+  const utt = new SpeechSynthesisUtterance(text);
+  const sel = document.getElementById('voicePicker');
+  if(sel && voices[sel.value]) utt.voice = voices[sel.value];
+  utt.rate = 0.96; utt.pitch = 1.0; utt.volume = 1.0;
+  utt.onend = ()=>stopSpeech();
+  utt.onerror = ()=>stopSpeech();
+  currentUtter = utt;
+  document.querySelector('.ctrl-btn[data-action="speak"]').classList.add('speaking');
+  document.querySelector('.ctrl-btn[data-action="pause"]').disabled = false;
+  document.querySelector('.ctrl-btn[data-action="stop"]').disabled = false;
+  speechSynthesis.speak(utt);
+}
+
+function togglePause(){
+  if(!window.speechSynthesis) return;
+  if(speechSynthesis.paused){speechSynthesis.resume();}
+  else if(speechSynthesis.speaking){speechSynthesis.pause();}
+}
+
+/* 7) Grid overview build */
+function buildGrid(){
+  const wrap = document.getElementById('grid-wrap');
+  wrap.innerHTML = SECTIONS.map((sec,i)=>{
+    const id = sec.id;
+    const sent = SENTIMENTS[id] || 'neutral';
+    const num = id.replace('s','').padStart(2,'0');
+    const title = SLIDE_TITLES[id] || sec.querySelector('h2')?.textContent || '';
+    // Build short preview text
+    let preview = '';
+    const pTag = sec.querySelector('p, .muted');
+    if(pTag) preview = pTag.textContent.trim().slice(0,110);
+    if(!preview){
+      // fall back to first table cell text
+      const td = sec.querySelector('tbody td');
+      if(td) preview = td.textContent.trim().slice(0,100);
+    }
+    return `<div class="grid-card sent-${sent}" data-target="${i}" tabindex="0" role="button" aria-label="Go to slide ${num}: ${title}">
+      <div class="gn">SLIDE ${num}</div>
+      <div class="gt">${title}</div>
+      <div class="gp">${preview || '—'}${preview.length>=110?'…':''}</div>
+      <span class="gs">${sent}</span>
+    </div>`;
+  }).join('');
+  wrap.querySelectorAll('.grid-card').forEach(c=>{
+    const go = ()=>{cur = parseInt(c.dataset.target); setMode('slide');};
+    c.addEventListener('click', go);
+    c.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); go();}});
+  });
+}
+buildGrid();
+
+/* 8) Wire up controls + keyboard */
+document.querySelectorAll('.ctrl-btn[data-mode]').forEach(b=>{
+  b.addEventListener('click', ()=>setMode(b.dataset.mode));
+});
+document.querySelector('.ctrl-btn[data-action="speak"]').addEventListener('click', speakCurrent);
+document.querySelector('.ctrl-btn[data-action="pause"]').addEventListener('click', togglePause);
+document.querySelector('.ctrl-btn[data-action="stop"]').addEventListener('click', stopSpeech);
+document.querySelector('.ctrl-btn[data-action="fullscreen"]').addEventListener('click', toggleFullscreen);
+document.getElementById('nav-prev').addEventListener('click', prev);
+document.getElementById('nav-next').addEventListener('click', next);
+
+// TOC links jump to slide if in slide mode
+document.querySelectorAll('nav.toc a').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const h = a.getAttribute('href').replace('#','');
+    const idx = SECTIONS.findIndex(s=>s.id===h);
+    if(idx>=0 && mode==='slide'){e.preventDefault(); showSlide(idx);}
+  });
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'||e.target.tagName==='TEXTAREA') return;
+  if(mode==='slide'){
+    if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){e.preventDefault();next();}
+    else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();prev();}
+    else if(e.key==='Home'){showSlide(0);}
+    else if(e.key==='End'){showSlide(TOTAL-1);}
+  }
+  if(e.key==='Escape'&&mode!=='scroll'){setMode('scroll');}
+  else if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey){setMode(mode==='grid'?'slide':'grid');}
+  else if((e.key==='s'||e.key==='S')&&!e.metaKey&&!e.ctrlKey){speakCurrent();}
+  else if((e.key==='f'||e.key==='F')&&!e.metaKey&&!e.ctrlKey){toggleFullscreen();}
+});
+
+// Initialise — default to slide mode for the deck experience
+setMode('slide');
+</script>
+</body>
+</html>

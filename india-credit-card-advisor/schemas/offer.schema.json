@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreditCardOffer",
+  "type": "object",
+  "required": [
+    "offer_id",
+    "issuer_name",
+    "merchant_or_category",
+    "valid_to",
+    "source_url",
+    "confidence_score"
+  ],
+  "properties": {
+    "offer_id": {
+      "type": "string"
+    },
+    "issuer_name": {
+      "type": "string"
+    },
+    "card_name_or_type": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "merchant_or_category": {
+      "type": "string"
+    },
+    "offer_type": {
+      "enum": [
+        "cashback",
+        "discount",
+        "reward_points",
+        "voucher",
+        "emi",
+        "no_cost_emi",
+        "unknown"
+      ]
+    },
+    "minimum_transaction_value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "maximum_benefit": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "activation_required": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "targeted_offer": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "last_verified_on": {
+      "type": "string"
+    },
+    "confidence_score": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    }
+  }
+}

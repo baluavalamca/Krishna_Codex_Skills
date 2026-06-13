@@ -1,0 +1,8 @@
+interface:
+  display_name: "Concept Doc v3"
+  short_description: "Create polished LinkedIn-style concept PDFs"
+  icon_small: "./assets/concept-doc-v3-icon-small.png"
+  icon_large: "./assets/concept-doc-v3-icon-large.png"
+  brand_color: "#8B1E3F"
+  default_prompt: "Use $concept-doc-v3 to create a polished concept explainer PDF for [topic]."
+

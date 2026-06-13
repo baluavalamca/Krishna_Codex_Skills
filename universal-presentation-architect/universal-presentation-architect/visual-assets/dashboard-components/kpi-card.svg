@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="140" viewBox="0 0 280 140" role="img" aria-label="KPI card">
+  <rect x="1" y="1" width="278" height="138" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="20" y="34" font-family="Aptos, Arial, sans-serif" font-size="14" fill="#64748B">KPI label</text>
+  <text x="20" y="78" font-family="Aptos Display, Aptos, Arial, sans-serif" font-size="38" font-weight="700" fill="#111827">98.4%</text>
+  <rect x="20" y="98" width="86" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="34" y="115" font-family="Aptos, Arial, sans-serif" font-size="13" fill="#166534">+4.2%</text>
+  <path d="M132 104h112" stroke="#E2E8F0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M132 104h72" stroke="#0F766E" stroke-width="8" stroke-linecap="round"/>
+</svg>

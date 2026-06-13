@@ -1,0 +1,26 @@
+{
+  "created": "2026-05-08",
+  "requirement_summary": "# draw.io Diagram Requirement\n\nCreate an editable draw.io XML architecture diagram for a web application with customer user, web app, API service, primary database, identity provider, external payment API, production trust boundary, relationship labels, title, scope, and legend.\n",
+  "selected_templates": [
+    "adr.md",
+    "architecture-intake.md",
+    "architecture-vision.md",
+    "backup-dr-architecture.md",
+    "c4-diagram-pack.md",
+    "data-architecture.md",
+    "drawio-architecture-diagram.md",
+    "integration-architecture.md",
+    "nfr-catalog.md",
+    "solution-architecture-document.md"
+  ],
+  "selected_references": [
+    "official-research-guide.md",
+    "production-grade-rules.md",
+    "template-catalog.md"
+  ],
+  "validation": [
+    "Run scripts/validate_output.py against completed Markdown artifacts.",
+    "Run scripts/validate_drawio_xml.py for .drawio/.xml diagrams.",
+    "Run scripts/score_architecture_pack.py for readiness scoring."
+  ]
+}

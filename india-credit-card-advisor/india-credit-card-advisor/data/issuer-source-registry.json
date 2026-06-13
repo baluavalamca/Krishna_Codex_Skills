@@ -1,0 +1,169 @@
+{
+  "description": "Registry of official issuer sources. Add official URLs and refresh settings.",
+  "last_updated_on": "2026-05-09",
+  "issuers": [
+    {
+      "issuer_name": "HDFC Bank",
+      "official_home": "https://www.hdfcbank.com/personal/pay/cards/credit-cards",
+      "card_pages": [
+        "https://www.hdfcbank.com/personal/pay/cards/credit-cards/swiggy-hdfc-bank-credit-card",
+        "https://www.hdfcbank.com/personal/pay/cards/credit-cards/indianoil-hdfc-bank-credit-card",
+        "https://www.hdfc.bank.in/commercial-credit-cards/corporate-platinum-credit-card"
+      ],
+      "mitc_pages": [
+        "https://www.hdfcbank.com/personal/pay/cards/credit-cards"
+      ],
+      "fees_pages": [
+        "https://www.hdfcbank.com/personal/pay/cards/credit-cards/indianoil-hdfc-bank-credit-card/fees-and-charges",
+        "https://www.hdfc.bank.in/commercial-credit-cards/corporate-platinum-credit-card/fees-and-charges"
+      ],
+      "reward_terms_pages": [],
+      "offer_pages": [
+        "https://offers.smartbuy.hdfcbank.com/"
+      ],
+      "refresh_frequency": "weekly",
+      "notes": "Use SmartBuy for current HDFC merchant offers; verify corporate-card eligibility separately."
+    },
+    {
+      "issuer_name": "SBI Card",
+      "official_home": "https://www.sbicard.com/",
+      "card_pages": [
+        "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card.html",
+        "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html"
+      ],
+      "mitc_pages": [
+        "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+        "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/BPCL-VISA-Rupay-TnC.pdf",
+        "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/BPCLOctanetnc.pdf"
+      ],
+      "fees_pages": [
+        "https://www.sbicard.com/en/most-important-terms-and-conditions.page"
+      ],
+      "reward_terms_pages": [
+        "https://www.sbicard.com/en/faq/rewards-information.page"
+      ],
+      "offer_pages": [
+        "https://www.sbicard.com/en/personal/offers.page",
+        "https://www.sbicard.com/en/offer-terms-conditions.page"
+      ],
+      "refresh_frequency": "weekly",
+      "notes": "Filter SBI offers by Electronics & Mobiles, Online marketplace, Dining, Dept stores & Grocery, and Offers This Week."
+    },
+    {
+      "issuer_name": "ICICI Bank",
+      "official_home": "https://www.icicibank.com/personal-banking/cards/credit-card",
+      "card_pages": [
+        "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card.html",
+        "https://www.icicibank.com/personal-banking/cards/credit-card/hpcl-super-saver"
+      ],
+      "mitc_pages": [
+        "https://www.icicibank.com/personal-banking/cards/credit-card"
+      ],
+      "fees_pages": [
+        "https://www.icicibank.com/personal-banking/cards/credit-card/hpcl-super-saver/fees-charges"
+      ],
+      "reward_terms_pages": [
+        "https://www.icicibank.com/personal-banking/cards/credit-card/amazon-pay-credit-card.html"
+      ],
+      "offer_pages": [
+        "https://www.icicibank.com/offers"
+      ],
+      "refresh_frequency": "weekly",
+      "notes": "Amazon Pay ICICI is an important alternative for Amazon purchases; issuer page states no annual fee and Amazon Pay earnings."
+    },
+    {
+      "issuer_name": "Axis Bank",
+      "official_home": "https://www.axisbank.com/retail/cards/credit-card",
+      "card_pages": [
+        "https://www.axisbank.com/retail/cards/credit-card/indianoil-axis-bank-credit-card",
+        "https://www.axis.bank.in/cards/credit-card/titanium-smart-traveler-credit-card",
+        "https://www.axisbank.com/retail/cards/credit-card/flipkart-axisbank-credit-card"
+      ],
+      "mitc_pages": [
+        "https://www.axisbank.com/retail/cards/credit-card"
+      ],
+      "fees_pages": [
+        "https://www.axisbank.com/retail/cards/credit-card/indianoil-axis-bank-credit-card",
+        "https://www.axis.bank.in/cards/credit-card/titanium-smart-traveler-credit-card"
+      ],
+      "reward_terms_pages": [
+        "https://www.axis.bank.in/offers-rewards/axis-edge-rewards/credit-card"
+      ],
+      "offer_pages": [
+        "https://www.axisbank.com/grab-deals/online-offers",
+        "https://www.axisbank.com/grab-deals/festive-offers"
+      ],
+      "refresh_frequency": "weekly",
+      "notes": "Grab Deals is the primary official source for Axis instant discounts, Wednesday Delight, electronics, food, and online offers."
+    },
+    {
+      "issuer_name": "American Express India",
+      "official_home": "https://www.americanexpress.com/in/credit-cards/",
+      "card_pages": [],
+      "mitc_pages": [],
+      "fees_pages": [],
+      "reward_terms_pages": [],
+      "offer_pages": [
+        "https://www.americanexpress.com/in/benefits/offers/"
+      ],
+      "refresh_frequency": "weekly",
+      "notes": "Currently not in the saved user wallet, but retained for recommendations."
+    },
+    {
+      "issuer_name": "IndusInd Bank",
+      "official_home": "https://www.indusind.com/in/en/personal/cards/credit-card.html",
+      "card_pages": [
+        "https://www.indusind.com/in/en/personal/cards/credit-card/platinum-aura-edge-credit-card-for-government-employees.html",
+        "https://www.indusind.com/in/en/personal/cards/credit-card/platinum-aura-edge-visa-and-mastercard-credit-card-easy-credit.html"
+      ],
+      "mitc_pages": [
+        "https://www.indusind.com/in/en/personal/cards/credit-card.html"
+      ],
+      "fees_pages": [],
+      "reward_terms_pages": [],
+      "offer_pages": [
+        "https://www.indusind.com/in/en/personal/offer-tnc.html"
+      ],
+      "refresh_frequency": "weekly",
+      "notes": "Verify exact Aura Edge variant because IndusInd has multiple Aura/Aura Edge pages."
+    },
+    {
+      "issuer_name": "IDFC FIRST Bank",
+      "official_home": "https://www.idfcfirstbank.com/credit-card",
+      "card_pages": [
+        "https://www.idfcfirstbank.com/credit-card/hpcl-power-fuel-credit-card",
+        "https://www.idfcfirstbank.com/credit-card/fuel-credit-cards"
+      ],
+      "mitc_pages": [
+        "https://www.idfcfirstbank.com/credit-card/fees-and-charges"
+      ],
+      "fees_pages": [
+        "https://www.idfcfirstbank.com/credit-card/fees-and-charges"
+      ],
+      "reward_terms_pages": [],
+      "offer_pages": [
+        "https://www.idfcfirstbank.com/credit-card/offers"
+      ],
+      "refresh_frequency": "weekly",
+      "notes": "Useful HPCL fuel-card alternative; official page states Power and Power+ details."
+    },
+    {
+      "issuer_name": "RBL Bank",
+      "official_home": "https://www.rblbank.com/personal-banking/cards/credit-cards",
+      "card_pages": [
+        "https://www.rblbank.com/personal-banking/cards/credit-cards/indianoil-rbl-bank-credit-card",
+        "https://www.rblbank.com/personal-banking/cards/credit-cards/indianoil-rbl-bank-xtra-credit-card"
+      ],
+      "mitc_pages": [
+        "https://www.rblbank.com/personal-banking/cards/credit-cards"
+      ],
+      "fees_pages": [],
+      "reward_terms_pages": [],
+      "offer_pages": [
+        "https://www.rblbank.com/personal-banking/cards/credit-cards"
+      ],
+      "refresh_frequency": "weekly",
+      "notes": "Useful IndianOil alternative; verify membership fee and fuel-point caps from official terms."
+    }
+  ]
+}

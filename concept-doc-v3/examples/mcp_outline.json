@@ -1,0 +1,251 @@
+{
+  "_provenance": {
+    "topic": "Model Context Protocol (MCP) From Scratch",
+    "spec_version_referenced": "2025-11-25",
+    "primary_sources": [
+      "https://modelcontextprotocol.io/specification/2025-11-25",
+      "https://modelcontextprotocol.io/specification/2025-06-18/architecture",
+      "https://modelcontextprotocol.io/specification/2025-03-26/basic/lifecycle",
+      "https://github.com/modelcontextprotocol/python-sdk",
+      "https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/"
+    ]
+  },
+  "meta":  { "author_line": "By Bala Krishna Avula", "topic": "MCP From Scratch" },
+  "cover": {
+    "badge": "Architect's Guide",
+    "title_html": "Master the <span class=\"accent\">Model Context Protocol</span> From Scratch",
+    "subtitle": "Hosts · Clients · Servers · Transports · Security",
+    "author_line": "By Bala Krishna Avula  ·  AI Architect"
+  },
+  "steps": [
+    {
+      "title": "What's Inside",
+      "lede_icon": "▣",
+      "lede": "A 20-page tour, split into Foundations and Production",
+      "template": "agenda",
+      "payload": { "items": [
+        {"n":1,"title":"Why MCP exists and what it solves","page":3},
+        {"n":2,"title":"The client-host-server architecture","page":5},
+        {"n":3,"title":"Server primitives and client capabilities","page":7},
+        {"n":4,"title":"JSON-RPC wire format and lifecycle","page":9},
+        {"n":5,"title":"Building servers and clients in Python","page":11},
+        {"n":6,"title":"Security, observability, deployment patterns","page":15},
+        {"n":7,"title":"Adoption numbers and key voices","page":17},
+        {"n":8,"title":"Takeaways and glossary","page":21}
+      ] }
+    },
+    {
+      "title": "MCP in One Sentence",
+      "lede_icon": "✦",
+      "lede": "MCP is the open standard for plugging context and tools into LLMs",
+      "template": "callout",
+      "payload": {
+        "text": "The Model Context Protocol is an open, JSON-RPC 2.0 based standard that lets any LLM application discover and call any external tool, data source, or workflow through a single, uniform contract.",
+        "paragraphs": ["Before MCP, every model SDK × every tool produced a custom integration — an O(M × N) explosion. With MCP that collapses to O(M + N): each tool ships one server, each application ships one client."],
+        "check": "If your roadmap includes agents, retrieval, or third-party tool calling, MCP is the contract you should be designing against."
+      }
+    },
+    {
+      "title": "The Integration Problem",
+      "template": "compare",
+      "payload": {
+        "left":  { "title": "Before MCP — bespoke connectors",
+          "items": ["Each model SDK ships its own tool format","Vendor lock-in: switching models breaks tools","M × N adapters to build and maintain","Different auth, schema, streaming per integration","Security review repeated for every connector"] },
+        "right": { "title": "After MCP — a single protocol",
+          "items": ["One spec — JSON-RPC 2.0 over a chosen transport","Servers reusable across Claude, GPT, Gemini, OSS","M + N integrations, public registry","Uniform schema, capability negotiation, sampling","Security policy applied once at the host boundary"] }
+      }
+    },
+    {
+      "title": "Common Misconceptions",
+      "template": "myth_vs_reality",
+      "payload": { "pairs": [
+        {"myth":"MCP requires a vector database to work","reality":"MCP is transport-agnostic — bring your own retrieval stack"},
+        {"myth":"MCP only works with Claude","reality":"Open spec; any model with an MCP client implementation works"},
+        {"myth":"Every tool call goes through the model unchecked","reality":"The host gates every call with policy; the LLM never talks to the server directly"}
+      ] }
+    },
+    {
+      "title": "The Client-Host-Server Architecture",
+      "template": "diagram",
+      "payload": {
+        "svg": "<svg viewBox='0 0 1000 460' xmlns='http://www.w3.org/2000/svg'><defs><linearGradient id='gh' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#fde3e3'/><stop offset='1' stop-color='#fbd0d0'/></linearGradient><linearGradient id='gc' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#fff'/><stop offset='1' stop-color='#f3f7fc'/></linearGradient><linearGradient id='gs' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#eef9f2'/><stop offset='1' stop-color='#dcf1e3'/></linearGradient></defs><rect x='30' y='40' width='280' height='370' rx='22' fill='url(#gh)' stroke='#8B0F2A' stroke-width='3'/><text x='170' y='90' text-anchor='middle' font-size='30' font-weight='800' fill='#0F2A47'>HOST</text><text x='170' y='128' text-anchor='middle' font-size='19' fill='#3a4d63'>Claude Desktop · Cursor</text><text x='170' y='152' text-anchor='middle' font-size='19' fill='#3a4d63'>VS Code · IDE · Cowork</text><text x='170' y='200' text-anchor='middle' font-size='17' fill='#0F2A47'>· runs the LLM</text><text x='170' y='226' text-anchor='middle' font-size='17' fill='#0F2A47'>· enforces user consent</text><text x='170' y='252' text-anchor='middle' font-size='17' fill='#0F2A47'>· spawns 1 client per server</text><rect x='360' y='40' width='280' height='370' rx='22' fill='url(#gc)' stroke='#0F2A47' stroke-width='3'/><text x='500' y='90' text-anchor='middle' font-size='30' font-weight='800' fill='#0F2A47'>CLIENT</text><text x='500' y='128' text-anchor='middle' font-size='19' fill='#3a4d63'>1 ↔ 1 with a server</text><text x='500' y='200' text-anchor='middle' font-size='17' fill='#0F2A47'>· stateful session</text><text x='500' y='226' text-anchor='middle' font-size='17' fill='#0F2A47'>· capability negotiation</text><text x='500' y='252' text-anchor='middle' font-size='17' fill='#0F2A47'>· request / response / notify</text><text x='500' y='278' text-anchor='middle' font-size='17' fill='#0F2A47'>· sampling, roots, elicitation</text><rect x='690' y='40' width='280' height='370' rx='22' fill='url(#gs)' stroke='#1f9d65' stroke-width='3'/><text x='830' y='90' text-anchor='middle' font-size='30' font-weight='800' fill='#0F2A47'>SERVER</text><text x='830' y='128' text-anchor='middle' font-size='19' fill='#3a4d63'>local process or remote URL</text><text x='830' y='200' text-anchor='middle' font-size='17' fill='#0F2A47'>· exposes tools</text><text x='830' y='226' text-anchor='middle' font-size='17' fill='#0F2A47'>· exposes resources</text><text x='830' y='252' text-anchor='middle' font-size='17' fill='#0F2A47'>· exposes prompts</text><text x='830' y='278' text-anchor='middle' font-size='17' fill='#0F2A47'>· may call back via sampling</text><path d='M310 225 L360 225' stroke='#0F2A47' stroke-width='3'/><path d='M640 225 L690 225' stroke='#0F2A47' stroke-width='3'/><polygon points='350,219 360,225 350,231' fill='#0F2A47'/><polygon points='680,219 690,225 680,231' fill='#0F2A47'/><text x='335' y='245' text-anchor='middle' font-size='15' font-style='italic' fill='#3a4d63'>spawns</text><text x='665' y='245' text-anchor='middle' font-size='15' font-style='italic' fill='#3a4d63'>JSON-RPC 2.0</text><text x='500' y='430' text-anchor='middle' font-size='17' font-style='italic' fill='#3a4d63'>One host can run many clients. Each client talks to exactly one server.</text></svg>"
+      }
+    },
+    {
+      "title": "Server Primitives",
+      "lede_icon": "▣",
+      "lede": "What a server exposes",
+      "template": "features",
+      "payload": { "items": [
+        {"icon":"T","text":"Tools — model-controlled actions with side effects (write a file, query a DB, send an email)"},
+        {"icon":"R","text":"Resources — application-controlled, read-only context attached to the prompt (docs, files, rows)"},
+        {"icon":"P","text":"Prompts — user-controlled, reusable templates surfaced as slash commands"},
+        {"icon":"L","text":"Logging — structured server log messages streamed to the host"},
+        {"icon":"I","text":"Icons (added 2025-11-25) — metadata that lets hosts render entries visually"}
+      ] }
+    },
+    {
+      "title": "Client Capabilities",
+      "lede_icon": "▣",
+      "lede": "What the host offers back to the server",
+      "template": "features",
+      "payload": { "items": [
+        {"icon":"S","text":"Sampling — server may ask the host's LLM to generate text, with user consent"},
+        {"icon":"E","text":"Elicitation — server may ask the user a structured question mid-call (added 2025-06-18)"},
+        {"icon":"R","text":"Roots — client tells the server which filesystem or workspace boundaries it may operate within"},
+        {"icon":"T","text":"Tasks (added 2025-11-25) — long-running work the client can poll for status and final results"}
+      ] }
+    },
+    {
+      "template": "section_divider",
+      "title": "Part 2 - Building It",
+      "payload": {
+        "label": "PART 2",
+        "title": "Building <span class=\"accent\">It</span>",
+        "subtitle": "From wire format to a running server in under 30 lines"
+      }
+    },
+    {
+      "title": "JSON-RPC 2.0 — the Wire Format",
+      "lede_icon": "✦",
+      "lede": "Every MCP message is a small, predictable JSON envelope",
+      "template": "code",
+      "payload": {
+        "code": "// Client -> Server  (request — id MUST be a string or integer, NEVER null)\n{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 7,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"search_jira\",\n    \"arguments\": { \"jql\": \"project = AUTH AND status = Open\" }\n  }\n}\n\n// Server -> Client  (response — same id; either result OR error, never both)\n{ \"jsonrpc\": \"2.0\", \"id\": 7,\n  \"result\": { \"content\": [{\"type\":\"text\",\"text\":\"4 issues...\"}] }\n}\n\n// Either side -> other (notification — no id, fire-and-forget)\n{ \"jsonrpc\": \"2.0\", \"method\": \"notifications/tools/list_changed\" }",
+        "after": "Three message kinds: requests, responses, notifications. MCP forbids null ids and id reuse within a session, so dedup and tracing stay reliable."
+      }
+    },
+    {
+      "title": "The Lifecycle Handshake",
+      "template": "steps",
+      "payload": { "items": [
+        {"n":1,"title":"initialize request","body":"Client sends its protocol version and its capabilities (sampling, roots, elicitation)"},
+        {"n":2,"title":"initialize result","body":"Server replies with its version and capabilities (tools, resources, prompts, logging)"},
+        {"n":3,"title":"notifications/initialized","body":"Client confirms readiness; the session is now live for normal operations"},
+        {"n":4,"title":"tools/list, resources/list, prompts/list","body":"Client discovers what the server exposes"},
+        {"n":5,"title":"shutdown","body":"Graceful close; the host tears down the transport"}
+      ] }
+    },
+    {
+      "title": "Build a Server: Define a Tool",
+      "lede_icon": "▣",
+      "lede": "FastMCP turns a typed Python function into a fully-described tool",
+      "template": "code",
+      "payload": {
+        "code": "from mcp.server.fastmcp import FastMCP\nfrom pydantic import Field\n\nmcp = FastMCP(\"jira-server\")\n\n@mcp.tool()\ndef search_jira(\n    jql: str = Field(..., description=\"JQL query string\"),\n    limit: int = Field(20, ge=1, le=100),\n) -> list[dict]:\n    \"\"\"Search Jira issues with a JQL expression.\"\"\"\n    issues = jira_client.search(jql, max_results=limit)\n    return [{\"key\": i.key, \"summary\": i.fields.summary} for i in issues]\n\nif __name__ == \"__main__\":\n    mcp.run(transport=\"stdio\")          # remote: \"streamable-http\"",
+        "after": "The decorator generates the JSON Schema, populates tools/list, and routes tools/call. Type hints become validation."
+      }
+    },
+    {
+      "title": "Run and Verify",
+      "lede_icon": "▣",
+      "lede": "From install to first tool call in 60 seconds",
+      "template": "terminal",
+      "payload": { "lines": [
+        {"prompt":"$","cmd":"pip install mcp","out":"Successfully installed mcp-1.6.0"},
+        {"prompt":"$","cmd":"python -m servers.jira.server"},
+        {"out":"jira-server: stdio listener ready"},
+        {"prompt":"$","cmd":"npx @modelcontextprotocol/inspector python -m servers.jira.server"},
+        {"out":"Inspector UI on http://localhost:5173"},
+        {"out":"tools: 1   resources: 2   prompts: 0   sampling: yes"}
+      ] }
+    },
+    {
+      "title": "Choose Your Transport",
+      "template": "table",
+      "payload": {
+        "headers": ["Transport","Best for","Notes"],
+        "rows": [
+          ["stdio","Local dev tools, IDE plugins","Zero network, secure-by-default, single client per process"],
+          ["Streamable HTTP","Remote production servers","Single endpoint accepts POST + GET; optional SSE streams"],
+          ["HTTP + SSE (legacy)","Older clients only","Replaced by Streamable HTTP in spec 2025-03-26"],
+          ["Custom","Niche / experimental","Allowed by the spec but breaks interop"]
+        ]
+      }
+    },
+    {
+      "title": "Security and Permissions",
+      "lede_icon": "✦",
+      "lede": "MCP shifts trust from the model to the host — design accordingly",
+      "template": "checklist",
+      "payload": { "items": [
+        "<b>Explicit user consent</b> per server, per tool, per scope — never implicit",
+        "<b>Allow-list, never deny-list</b> tools at the host policy layer",
+        "<b>Sandbox stdio servers</b> (process isolation, read-only filesystem roots)",
+        "<b>OAuth 2.1 with PKCE</b> for remote servers; rotate refresh tokens",
+        "<b>Validate Origin headers</b> on Streamable HTTP to prevent DNS rebinding",
+        "<b>Audit every tools/call</b> with user, server, args and a hash of the result",
+        "<b>Pin server versions</b> by manifest digest — supply chain is the new attack surface"
+      ] }
+    },
+    {
+      "title": "Production Numbers",
+      "lede_icon": "✦",
+      "lede": "Adoption signals from the first year",
+      "template": "stats",
+      "payload": { "items": [
+        {"value":"1,300+","label":"public MCP servers","sublabel":"on the official registry"},
+        {"value":"30+","label":"hosts implementing the spec","sublabel":"IDEs, agent platforms, CLIs"},
+        {"value":"2025-11-25","label":"latest spec revision","sublabel":"adds Tasks and icons metadata"}
+      ] }
+    },
+    {
+      "title": "What Practitioners Are Saying",
+      "template": "quote",
+      "payload": {
+        "text": "MCP is the USB-C port of AI applications - a standard way to connect models to data and tools.",
+        "who": "Anthropic Engineering",
+        "role": "MCP launch announcement, November 2024"
+      }
+    },
+    {
+      "title": "Spec Evolution",
+      "template": "timeline",
+      "payload": { "events": [
+        {"date":"Nov 2024","title":"MCP launched","body":"Initial spec; stdio and HTTP+SSE transports"},
+        {"date":"Mar 2025","title":"Streamable HTTP","body":"Replaces HTTP+SSE for remote servers"},
+        {"date":"Jun 2025","title":"Elicitation","body":"Servers may ask the user structured questions mid-call"},
+        {"date":"Nov 2025","title":"Tasks + Icons","body":"Long-running work tracking and visual metadata"}
+      ] }
+    },
+    {
+      "title": "Frequently Asked",
+      "template": "faq",
+      "payload": { "qas": [
+        {"q":"Why JSON-RPC and not OpenAPI?","a":"OpenAPI is request/response only. MCP needs notifications (e.g. list_changed) and bidirectional sampling, which JSON-RPC handles cleanly."},
+        {"q":"Can one client talk to many servers?","a":"No. Each client is 1:1 with a server. The host runs as many clients as there are servers."},
+        {"q":"How do I expose internal-only tools safely?","a":"Run the server as stdio behind your VPC, attach scoped OAuth, and pin the version digest in the host manifest."},
+        {"q":"Where do I find ready-made servers?","a":"github.com/modelcontextprotocol/servers and the public MCP registry. Treat any third-party server like any other supply-chain dependency."}
+      ] }
+    }
+  ],
+  "takeaways": [
+    "MCP collapses M × N model-tool integrations into M + N — a single uniform contract over JSON-RPC 2.0.",
+    "Three architectural roles: Host runs the LLM, Client is 1:1 with a Server, Server exposes Tools / Resources / Prompts.",
+    "Sampling, Elicitation, Roots and Tasks live on the client side — the host always stays in control of the model.",
+    "Pick stdio for local dev, Streamable HTTP for remote production. HTTP + SSE is legacy as of spec 2025-03-26.",
+    "The host is the security boundary: explicit user consent, allow-listed tools, audited calls, pinned server versions.",
+    "Latest spec is 2025-11-25 — adds Tasks for long-running work and Icons for richer host UIs.",
+    "Start with one stdio server today. The same architecture scales unchanged to multi-tenant remote SaaS."
+  ],
+  "glossary": [
+    {"term":"Host",         "def":"The user-facing application that runs the LLM, enforces consent, and spawns one MCP client per connected server (Claude Desktop, Cursor, VS Code, Cowork)."},
+    {"term":"Client",       "def":"A stateful, 1:1 connection to a single MCP server. Lives inside the host process."},
+    {"term":"Server",       "def":"A local process or remote URL that exposes tools, resources, and prompts over MCP."},
+    {"term":"Tool",         "def":"A model-controlled, side-effecting action exposed by the server — e.g. send_email, run_query."},
+    {"term":"Resource",     "def":"An application-controlled, read-only piece of context addressed by a URI — e.g. jira://issue/AUTH-142."},
+    {"term":"Prompt",       "def":"A user-controlled, reusable template surfaced in the host UI as a slash command or workflow."},
+    {"term":"Sampling",     "def":"Server-initiated request for the host's LLM to generate text on the server's behalf, gated by user consent."},
+    {"term":"Elicitation",  "def":"Server-initiated structured question shown to the user mid-call (added in spec 2025-06-18)."},
+    {"term":"Roots",        "def":"The filesystem or workspace boundaries a client allows the server to operate within."},
+    {"term":"Tasks",        "def":"Long-running server work the client can poll for status and final result (added in spec 2025-11-25)."},
+    {"term":"Streamable HTTP","def":"The current remote transport: a single HTTP endpoint that accepts POST and GET, with optional SSE streaming."},
+    {"term":"FastMCP",      "def":"The decorator-based Python SDK that turns typed functions into MCP tools, resources and prompts."}
+  ],
+  "closing": {
+    "title_html": "Build it once. <span class=\"accent\">Plug it in everywhere.</span>",
+    "line1": "MCP is the smallest contract that lets your tools, your data, and any model interoperate without lock-in.",
+    "line2": "Start with one stdio server today, harden it, then graduate to Streamable HTTP — the architecture you just learned scales the whole way.",
+    "cta": "Save · Share · Build →"
+  }
+}

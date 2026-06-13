@@ -1,0 +1,22 @@
+{
+  "description": "Runtime storage configuration for local user-specific credit-card advisor data. Keep reusable skill templates in this skill folder; keep user profile data outside the skill package.",
+  "user_data_root": "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\credit-card-advisor-data",
+  "profile_file": "user-profile.json",
+  "wallet_file": "user-card-wallet.json",
+  "spend_file": "user-spend-profile.json",
+  "preference_log_file": "user-preference-log.md",
+  "recommendation_history_file": "recommendation-history.json",
+  "auto_save_safe_user_facts_when_consented": true,
+  "never_store": [
+    "full_card_number",
+    "expiry_date",
+    "cvv",
+    "otp",
+    "pin",
+    "upi_pin",
+    "bank_password",
+    "full_pan",
+    "aadhaar",
+    "unredacted_statement"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "overall_score": 1.5,
+  "raw_coverage_score": 5.0,
+  "scale": "0-5",
+  "completion": {
+    "empty_fields": 378,
+    "empty_table_rows": 49,
+    "unresolved_tokens": 0,
+    "completion_factor": 0.3
+  },
+  "dimensions": {
+    "requirements_traceability": {
+      "score": 5.0,
+      "hits": [
+        "requirement-to-architecture",
+        "traceability",
+        "validation evidence"
+      ],
+      "missing": []
+    },
+    "nfr_quality": {
+      "score": 5.0,
+      "hits": [
+        "quality attribute",
+        "stimulus",
+        "measure/target",
+        "validation method"
+      ],
+      "missing": []
+    },
+    "security": {
+      "score": 5.0,
+      "hits": [
+        "identity",
+        "authorization",
+        "threat model",
+        "residual risk",
+        "encryption"
+      ],
+      "missing": []
+    },
+    "operations": {
+      "score": 5.0,
+      "hits": [
+        "observability",
+        "runbook",
+        "alert",
+        "slo",
+        "incident"
+      ],
+      "missing": []
+    },
+    "backup_dr": {
+      "score": 5.0,
+      "hits": [
+        "backup",
+        "restore",
+        "rpo",
+        "rto",
+        "disaster recovery"
+      ],
+      "missing": []
+    },
+    "deployment": {
+      "score": 5.0,
+      "hits": [
+        "environment",
+        "release",
+        "rollback",
+        "configuration",
+        "secrets"
+      ],
+      "missing": []
+    },
+    "evidence": {
+      "score": 5.0,
+      "hits": [
+        "official source",
+        "user-provided",
+        "assumption",
+        "evidence"
+      ],
+      "missing": []
+    },
+    "risk_management": {
+      "score": 5.0,
+      "hits": [
+        "severity",
+        "owner",
+        "due date",
+        "waiver",
+        "residual risk"
+      ],
+      "missing": []
+    }
+  },
+  "files_scored": [
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\adr.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\architecture-governance-checklist.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\architecture-intake.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\architecture-vision.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\azure-cloud-architecture.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\backup-dr-architecture.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\c4-diagram-pack.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\cloud-architecture.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\data-architecture.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\drawio-architecture-diagram.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\integration-architecture.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\nfr-catalog.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\observability-architecture.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\production-readiness-review.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\security-architecture.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\solution-architecture-document.md",
+    "C:\\Users\\eswar\\OneDrive\\Documents\\Copilot\\generated-skills\\software-solution-architect\\assets\\examples\\sample-packs\\cloud-saas\\docs\\well-architected-review.md"
+  ]
+}

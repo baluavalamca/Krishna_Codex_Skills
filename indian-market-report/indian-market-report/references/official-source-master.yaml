@@ -1,0 +1,111 @@
+version: 1
+source_hierarchy:
+  official_authority:
+    - name: NSE India
+      uses: indices, bhavcopy, corporate announcements, holidays, option chain, FII/F&O where available
+      url: https://www.nseindia.com/
+    - name: BSE India
+      uses: indices, filings, announcements, results, corporate actions, holidays
+      url: https://www.bseindia.com/
+    - name: SEBI
+      uses: regulations, circulars, IPO/RA/IA rules, investor cautions
+      url: https://www.sebi.gov.in/
+    - name: RBI
+      uses: rates, policy, liquidity, macro releases, exchange rate reference
+      url: https://www.rbi.org.in/
+    - name: Company investor relations and exchange filings
+      uses: results, dividends, board meetings, fundraising, M&A, orders, litigation, management changes
+      url: official company site or NSE/BSE filing
+  exchange_filings_fetch:
+    primary_rule: Fetch date-filtered official exchange announcements before using static corporate-news placeholders.
+    nse:
+      page: https://www.nseindia.com/companies-listing/corporate-filings-announcements
+      api_pattern: https://www.nseindia.com/api/corporate-announcements?index=equities&from_date=DD-MM-YYYY&to_date=DD-MM-YYYY
+      notes:
+        - NSE endpoints often require a browser-like session, cookies, and headers.
+        - If automated fetch is blocked, record the blockage and use BSE/company filing links or reputable earnings live blogs as source-labeled secondary context.
+    bse:
+      page: https://www.bseindia.com/corporates/ann.html
+      api_pattern: https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w
+      notes:
+        - Use report-date filters and parse category/headline/company/date/attachment link when available.
+        - Prefer PDF attachment text over news summaries for high-impact conclusions.
+    fallback_news:
+      - Moneycontrol results calendar / earnings live blog
+      - NDTV Profit earnings calendar / live blog
+      - Business Standard / Mint / CNBC-TV18 earnings articles
+    report_rule: Corporate News must contain actual date-current items or a source-labeled fetch limitation. Do not fill the section with generic instructions such as "verify filings" unless it is inside Data Quality & Coverage.
+  market_data:
+    - name: Zerodha Kite
+      uses: quotes, OHLC, instruments, historical candles when MCP/API is available
+    - name: Zerodha Pulse
+      uses: market news aggregator and cross-source discovery
+      url: https://pulse.zerodha.com/
+    - name: Yahoo Finance / yfinance
+      uses: report-support one-day and one-week stock/index/sector history when exchange automation or Kite is unavailable
+      caveat: Source-label as Yahoo Finance support data; official exchange data overrides it.
+    - name: StockEdge
+      uses: analytics, scans, sector and stock context
+      url: https://web.stockedge.com/
+  ipo_data:
+    official:
+      - name: NSE Public Issues / IPO
+        uses: current issues, forthcoming issues, RHP links
+        url: https://www.nseindia.com/market-data/public-issues-initial-public-offering-ipo
+      - name: NSE Corporate Filings - Offer Documents
+        uses: RHP, prospectus, final listing documents
+        url: https://www.nseindia.com/companies-listing/corporate-filings-offer-documents
+      - name: NSE Corporate Filings - Summary Documents
+        uses: basis of allotment, issue summary, final listing documents
+        url: https://www.nseindia.com/companies-listing/corporate-filings-summary-documents
+      - name: BSE Public Issues
+        uses: BSE/Mainboard/SME issue status and public issue details
+        url: https://www.bseindia.com/publicissue.html
+      - name: SEBI Public Issues Filings
+        uses: DRHP, RHP, final offer document verification
+        url: https://www.sebi.gov.in/filings/public-issues.html
+      - name: Official registrars
+        uses: allotment status through KFintech, MUFG Intime/Link Intime, Bigshare, or issue-specific registrar links
+        caveat: Registrar pages can be JavaScript/CAPTCHA protected; include link and mark manual verify when automation cannot read it.
+    practical_aggregators:
+      - name: Moneycontrol IPO
+        uses: open/upcoming/closed/listed IPOs, subscriptions, dates, registrar links
+        url: https://www.moneycontrol.com/ipo/
+      - name: Chittorgarh IPO
+        uses: IPO calendar, subscription, registrar links, SME/mainboard separation, GMP context
+        url: https://www.chittorgarh.com/
+    context_only:
+      - IPO Watch
+      - IPO Central
+      - IPOCraft
+      - broker IPO pages
+      - Telegram/social posts
+  official_brokers:
+    - Axis Direct
+    - Zerodha
+    - Kite
+    - StockEdge
+    - Angel One
+    - ICICI Direct
+    - HDFC Securities
+    - Kotak Neo
+    - Upstox
+    - Motilal Oswal
+    - Fyers
+  reputable_news:
+    - NDTV Profit
+    - Moneycontrol
+    - Mint
+    - Business Standard
+    - CNBC-TV18
+    - Bloomberg
+    - BusinessLine
+    - Reuters
+validation_rules:
+  exchange_filings: Verify from NSE/BSE/company filing before using for high-impact conclusions.
+  corporate_news: Use actual report-date exchange/news items in DATA.corpNews; move missing-feed explanations to DATA.dq.
+  recommendations: Label as source-stated broker/research view and include broker name.
+  tips_social: Treat as unverified/watch only unless confirmed by official or reputable sources.
+  gmp: Label as market chatter, never official valuation.
+  prices: Prefer exchange/Kite data over news or Telegram screenshots.
+  ipo: Official NSE/BSE/SEBI/registrar data overrides aggregators, broker pages, Telegram, and GMP sources. Use Moneycontrol/Chittorgarh as practical aggregators only with source labels.

@@ -1,0 +1,19 @@
+sources:
+  - title: "User-provided requirement"
+    url: "user-provided"
+    accessed: "2026-05-08"
+    facts_used:
+      - "Initial requirement text used for template selection."
+    influenced_outputs:
+      - "adr.md"
+      - "architecture-intake.md"
+      - "architecture-vision.md"
+      - "backup-dr-architecture.md"
+      - "c4-diagram-pack.md"
+      - "integration-architecture.md"
+      - "nfr-catalog.md"
+      - "solution-architecture-document.md"
+assumptions:
+  - "Official platform and compliance sources must be refreshed before final delivery."
+open_questions:
+  - "Confirm platform, compliance scope, NFR targets, and production date."

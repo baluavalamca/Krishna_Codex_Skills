@@ -1,0 +1,21 @@
+version: 1
+privacy_rule: Broker mail may guide investigation, but do not expose private email provenance unless the user asks.
+queries:
+  broker_research:
+    - '(research OR report OR market outlook OR morning note OR technical) newer:{days}d'
+    - '(Axis Direct OR ICICI Direct OR HDFC Securities OR Kotak Securities OR Motilal Oswal OR Angel One OR Upstox OR Fyers) newer:{days}d'
+  ipo:
+    - '(IPO OR allotment OR listing OR subscription OR GMP OR RHP OR DRHP) newer:{days}d'
+  results:
+    - '(Q4 OR Q3 OR results OR earnings OR dividend OR record date) newer:{days}d'
+  macro:
+    - '(RBI OR inflation OR CPI OR WPI OR GDP OR PMI OR IIP OR bond yield OR rupee OR USDINR) newer:{days}d'
+  options:
+    - '(option chain OR OI OR PCR OR max pain OR Nifty options OR Bank Nifty options) newer:{days}d'
+attachment_filters:
+  - has:attachment
+  - filename:pdf
+  - filename:xlsx
+  - filename:docx
+default_days: 3
+

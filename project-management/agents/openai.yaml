@@ -1,0 +1,8 @@
+interface:
+  display_name: "Project Management"
+  short_description: "Plan, control, report, and close projects with PMP-grade rigor."
+  icon_small: "./assets/project-management-icon-small.png"
+  icon_large: "./assets/project-management-icon-large.png"
+  brand_color: "#D97706"
+  default_prompt: "Use $project-management to create a project management plan for [project] with scope, schedule, budget, RAID, stakeholders, governance, and delivery controls."
+

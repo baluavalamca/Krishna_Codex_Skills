@@ -1,0 +1,62 @@
+{
+  "description": "Approximate mapping between customer spend categories and merchant categories. Actual MCC can vary.",
+  "categories": {
+    "food_delivery": {
+      "examples": [
+        "Swiggy",
+        "Zomato"
+      ],
+      "mcc_uncertainty": "medium"
+    },
+    "grocery": {
+      "examples": [
+        "BigBasket",
+        "Blinkit",
+        "supermarkets"
+      ],
+      "mcc_uncertainty": "medium"
+    },
+    "fuel": {
+      "examples": [
+        "petrol pumps"
+      ],
+      "mcc_uncertainty": "medium"
+    },
+    "movies": {
+      "examples": [
+        "BookMyShow",
+        "cinemas"
+      ],
+      "mcc_uncertainty": "medium"
+    },
+    "online_shopping": {
+      "examples": [
+        "Amazon",
+        "Flipkart",
+        "Myntra"
+      ],
+      "mcc_uncertainty": "medium"
+    },
+    "travel_flights": {
+      "examples": [
+        "airlines",
+        "travel portals"
+      ],
+      "mcc_uncertainty": "medium"
+    },
+    "utilities": {
+      "examples": [
+        "electricity",
+        "mobile",
+        "broadband"
+      ],
+      "mcc_uncertainty": "medium"
+    },
+    "rent": {
+      "examples": [
+        "rent platforms"
+      ],
+      "mcc_uncertainty": "high"
+    }
+  }
+}

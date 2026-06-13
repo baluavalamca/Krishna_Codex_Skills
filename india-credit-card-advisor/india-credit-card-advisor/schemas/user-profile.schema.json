@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UserCreditCardProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "consent_to_store_locally": {
+      "type": "boolean"
+    },
+    "card_names_or_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "monthly_spend_estimate": {
+      "type": "object"
+    },
+    "annual_fee_comfort": {
+      "type": "object"
+    },
+    "benefit_preference": {
+      "type": "object"
+    },
+    "auto_save_safe_user_facts": {
+      "type": "boolean"
+    },
+    "runtime_data_root": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" modified="2026-05-08T00:00:00.000Z" agent="software-solution-architect" version="24.0.0">
+  <diagram name="Cloud Context">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="Title: Sample Cloud Context Architecture" style="text;html=1;strokeColor=none;fillColor=none;fontSize=22;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="700" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="scope" value="Scope: Internet user to cloud web app, API, database, identity provider, and external payment API" style="text;html=1;strokeColor=none;fillColor=none;fontSize=14" vertex="1" parent="1">
+          <mxGeometry x="40" y="65" width="900" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="Legend: Blue=Application, Green=Data, Gray=External, Dashed=Trust Boundary" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="1040" y="20" width="430" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="boundary" value="Cloud Trust Boundary / Production Environment" style="swimlane;whiteSpace=wrap;html=1;dashed=1;fillColor=#f8f9fa;strokeColor=#6c757d;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="300" y="120" width="920" height="560" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" value="Customer User&#xa;Type: Person&#xa;Responsibility: submits request" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="60" y="300" width="160" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="web" value="Web App&#xa;Type: Container&#xa;Responsibility: UI and session flow&#xa;Tech: web runtime" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="380" y="250" width="180" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="API Service&#xa;Type: Container&#xa;Responsibility: business APIs&#xa;Tech: REST/JSON" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="650" y="250" width="180" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="Primary Database&#xa;Type: Data Store&#xa;Responsibility: transactional data&#xa;Tech: relational database" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="920" y="250" width="180" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="idp" value="Identity Provider&#xa;Type: External System&#xa;Responsibility: authentication" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="380" y="480" width="180" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="payment" value="External Payment API&#xa;Type: External System&#xa;Responsibility: payment authorization" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eeeeee;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="1270" y="285" width="190" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="HTTPS traffic" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle" edge="1" parent="1" source="user" target="web">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="REST API calls" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle" edge="1" parent="1" source="web" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Reads/writes transactional data" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle" edge="1" parent="1" source="api" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="OIDC auth redirect/token validation" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle" edge="1" parent="1" source="web" target="idp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="HTTPS payment authorization API" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle" edge="1" parent="1" source="api" target="payment">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

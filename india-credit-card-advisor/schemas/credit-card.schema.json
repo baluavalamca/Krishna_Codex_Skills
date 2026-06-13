@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CreditCardRecord",
+  "type": "object",
+  "required": [
+    "card_id",
+    "issuer_name",
+    "card_name",
+    "card_status",
+    "source_metadata",
+    "confidence_score"
+  ],
+  "properties": {
+    "card_id": {
+      "type": "string"
+    },
+    "issuer_name": {
+      "type": "string"
+    },
+    "card_name": {
+      "type": "string"
+    },
+    "card_status": {
+      "enum": [
+        "active",
+        "discontinued",
+        "invite_only",
+        "temporarily_paused",
+        "unknown"
+      ]
+    },
+    "network": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "card_type": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fees": {
+      "type": "object",
+      "properties": {
+        "joining_fee": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "annual_fee": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "renewal_fee": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "gst_applicable": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "fee_waiver_condition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "benefits": {
+      "type": "object"
+    },
+    "category_benefits": {
+      "type": "object"
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "offer_rules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "source_metadata": {
+      "type": "object",
+      "required": [
+        "official_source_url",
+        "last_verified_on"
+      ],
+      "properties": {
+        "official_source_url": {
+          "type": "string"
+        },
+        "source_type": {
+          "enum": [
+            "html",
+            "pdf",
+            "manual_official",
+            "unknown"
+          ]
+        },
+        "extracted_on": {
+          "type": "string"
+        },
+        "last_verified_on": {
+          "type": "string"
+        },
+        "effective_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "confidence_score": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "reviewer_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "review_required"
+      ]
+    }
+  }
+}

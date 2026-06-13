@@ -1,0 +1,31 @@
+{
+  "user_id": "local_user",
+  "profile_created_on": "",
+  "last_updated_on": "",
+  "consent_to_store_locally": false,
+  "preferred_currency": "INR",
+  "location_country": "India",
+  "city": "",
+  "credit_card_goals": [],
+  "benefit_preference": {
+    "cashback": false,
+    "reward_points": false,
+    "travel": false,
+    "lounge_access": false,
+    "fuel": false,
+    "movies": false,
+    "upi": false,
+    "simple_redemption": true
+  },
+  "annual_fee_comfort": {
+    "max_annual_fee": 0,
+    "premium_card_allowed_if_value_high": false
+  },
+  "risk_preferences": {
+    "avoid_high_annual_fee": true,
+    "avoid_complex_redemption": true,
+    "avoid_low_confidence_offers": true,
+    "prefer_lifetime_free_cards": false
+  },
+  "notes": []
+}

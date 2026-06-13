@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="AI SRE Architecture as Data icon">
+  <rect width="512" height="512" rx="112" fill="#0F766E"/>
+  <path d="M136 344V160h240v184H136Z" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M176 216h160M176 264h160M176 312h104" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round" opacity="0.72"/>
+  <circle cx="376" cy="136" r="48" fill="#FFFFFF" opacity="0.18"/>
+  <text x="256" y="420" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="700" fill="#FFFFFF">SRE</text>
+</svg>

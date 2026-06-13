@@ -1,0 +1,32 @@
+{
+  "name": "premium-editorial",
+  "version": "1.0.0",
+  "colors": {
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "ink": "#111827",
+    "muted": "#64748B",
+    "primary": "#2563EB",
+    "secondary": "#0F766E",
+    "accent": "#F59E0B",
+    "danger": "#DC2626"
+  },
+  "typography": {
+    "title": "Aptos Display",
+    "body": "Aptos",
+    "mono": "Cascadia Mono"
+  },
+  "spacing": {
+    "safe_margin_percent": 6,
+    "card_radius_px": 8,
+    "grid_gap_px": 18
+  },
+  "components": [
+    "action-title",
+    "kpi-card",
+    "insight-card",
+    "timeline",
+    "concept-map",
+    "chart-panel"
+  ]
+}

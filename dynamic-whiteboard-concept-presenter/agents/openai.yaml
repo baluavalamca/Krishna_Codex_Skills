@@ -1,0 +1,8 @@
+interface:
+  display_name: "Dynamic Whiteboard Concept Presenter"
+  short_description: "Board-style concept slide plans and image prompts"
+  brand_color: "#2563EB"
+  default_prompt: "Use $dynamic-whiteboard-concept-presenter to turn this concept into a whiteboard slide plan, per-slide image prompts, and sequential image generation workflow."
+
+policy:
+  allow_implicit_invocation: true

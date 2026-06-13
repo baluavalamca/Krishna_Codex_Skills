@@ -1,0 +1,55 @@
+version: 1
+source_hierarchy:
+  official_authority:
+    - name: NSE India
+      uses: indices, bhavcopy, corporate announcements, holidays, option chain, FII/F&O where available
+      url: https://www.nseindia.com/
+    - name: BSE India
+      uses: indices, filings, announcements, results, corporate actions, holidays
+      url: https://www.bseindia.com/
+    - name: SEBI
+      uses: regulations, circulars, IPO/RA/IA rules, investor cautions
+      url: https://www.sebi.gov.in/
+    - name: RBI
+      uses: rates, policy, liquidity, macro releases, exchange rate reference
+      url: https://www.rbi.org.in/
+    - name: Company investor relations and exchange filings
+      uses: results, dividends, board meetings, fundraising, M&A, orders, litigation, management changes
+      url: official company site or NSE/BSE filing
+  market_data:
+    - name: Zerodha Kite
+      uses: quotes, OHLC, instruments, historical candles when MCP/API is available
+    - name: Zerodha Pulse
+      uses: market news aggregator and cross-source discovery
+      url: https://pulse.zerodha.com/
+    - name: StockEdge
+      uses: analytics, scans, sector and stock context
+      url: https://web.stockedge.com/
+  official_brokers:
+    - Axis Direct
+    - Zerodha
+    - Kite
+    - StockEdge
+    - Angel One
+    - ICICI Direct
+    - HDFC Securities
+    - Kotak Neo
+    - Upstox
+    - Motilal Oswal
+    - Fyers
+  reputable_news:
+    - NDTV Profit
+    - Moneycontrol
+    - Mint
+    - Business Standard
+    - CNBC-TV18
+    - Bloomberg
+    - BusinessLine
+    - Reuters
+validation_rules:
+  exchange_filings: Verify from NSE/BSE/company filing before using for high-impact conclusions.
+  recommendations: Label as source-stated broker/research view and include broker name.
+  tips_social: Treat as unverified/watch only unless confirmed by official or reputable sources.
+  gmp: Label as market chatter, never official valuation.
+  prices: Prefer exchange/Kite data over news or Telegram screenshots.
+

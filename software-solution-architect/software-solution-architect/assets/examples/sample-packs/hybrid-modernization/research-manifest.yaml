@@ -1,0 +1,29 @@
+sources:
+  - title: "User-provided requirement"
+    url: "user-provided"
+    accessed: "2026-05-08"
+    facts_used:
+      - "Initial requirement text used for template selection."
+    influenced_outputs:
+      - "adr.md"
+      - "architecture-governance-checklist.md"
+      - "architecture-intake.md"
+      - "architecture-vision.md"
+      - "c4-diagram-pack.md"
+      - "cloud-architecture.md"
+      - "current-state-assessment.md"
+      - "data-architecture.md"
+      - "hybrid-architecture.md"
+      - "infrastructure-architecture.md"
+      - "integration-architecture.md"
+      - "nfr-catalog.md"
+      - "observability-architecture.md"
+      - "onprem-architecture.md"
+      - "production-readiness-review.md"
+      - "security-architecture.md"
+      - "solution-architecture-document.md"
+      - "target-state-architecture.md"
+assumptions:
+  - "Official platform and compliance sources must be refreshed before final delivery."
+open_questions:
+  - "Confirm platform, compliance scope, NFR targets, and production date."

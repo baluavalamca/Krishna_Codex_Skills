@@ -1,0 +1,7 @@
+interface:
+  display_name: "Software Solution Architect"
+  short_description: "Production-grade architecture templates"
+  default_prompt: "Use $software-solution-architect to create a production-grade solution architecture document from this requirement."
+  brand_color: "#2563EB"
+policy:
+  allow_implicit_invocation: true

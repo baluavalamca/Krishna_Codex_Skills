@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Fundamentals</title>
+  <style>
+    :root { --bg:#F8FAFC; --ink:#111827; --primary:#2563EB; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Aptos, Arial, sans-serif; }
+    .slide { aspect-ratio:16/9; min-height:100vh; padding:6%; box-sizing:border-box; display:grid; gap:24px; }
+    .controls { position:fixed; right:24px; bottom:24px; display:flex; gap:8px; }
+    button { border:1px solid #CBD5E1; background:white; border-radius:8px; padding:8px 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="slide" data-slide="1">
+      <h1>RAG connects search with generation</h1>
+      <p>Retrieval provides context before the model generates an answer.</p>
+      <aside class="notes">Explain retrieval before generation.</aside>
+    </section>
+  </main>
+  <nav class="controls" aria-label="Slide controls">
+    <button id="prev" type="button">Previous</button>
+    <button id="next" type="button">Next</button>
+    <button id="fullscreen" type="button">Fullscreen</button>
+  </nav>
+  <progress id="progress" value="1" max="1"></progress>
+  <script>
+    document.addEventListener("keydown", (event) => {
+      if (["ArrowRight", " ", "ArrowLeft", "Home", "End", "f", "F"].includes(event.key)) {
+        event.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "deck_title": "",
+  "created_date": "",
+  "research_required": true,
+  "freshness_date": "",
+  "sources": [
+    {
+      "title": "",
+      "url_or_path": "",
+      "source_type": "official-docs|vendor-docs|uploaded-file|trusted-source|community",
+      "retrieved_date": "",
+      "used_for_slides": [],
+      "notes": ""
+    }
+  ],
+  "assumptions": [],
+  "limitations": [],
+  "disclaimers": []
+}

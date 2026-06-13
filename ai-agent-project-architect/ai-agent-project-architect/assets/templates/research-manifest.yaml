@@ -1,0 +1,26 @@
+research_manifest:
+  generated_at: "<YYYY-MM-DD>"
+  project_name: "<project-name>"
+  research_policy:
+    preferred_sources:
+      - official_documentation
+      - user_provided_documents
+      - vendor_reference_architecture
+      - maintained_repository_documentation
+    unverified_guidance_policy: "Mark as assumption and avoid fragile API details."
+  sources:
+    - id: "source-001"
+      title: "<source title>"
+      publisher: "<publisher or vendor>"
+      url: "<url or local document path>"
+      accessed_at: "<YYYY-MM-DD>"
+      product_or_framework: "<technology>"
+      version_assumption: "<version/date assumption>"
+      source_type: "official_documentation"
+      relevance: "<why this source matters>"
+      influenced_decisions:
+        - "<architecture, dependency, API, security, deployment, or test decision>"
+      deprecated_or_avoided_patterns:
+        - "<old API or approach avoided>"
+      notes: "<short notes>"
+

@@ -1,0 +1,18 @@
+{
+  "name": "Universal Presentation Architect Skill",
+  "version": "1.0.0",
+  "description": "Research-first, design-first, modular presentation system for PPTX, PDF, and HTML slide decks across technical, non-technical, dashboard, finance, market, executive, and learning use cases.",
+  "entrypoint": "SKILL.md",
+  "supports": [
+    "PowerPoint",
+    "PDF",
+    "HTML slides",
+    "technical learning",
+    "non-technical learning",
+    "executive briefing",
+    "solution architecture",
+    "Power BI-style dashboards",
+    "finance and market presentations",
+    "visual asset planning"
+  ]
+}

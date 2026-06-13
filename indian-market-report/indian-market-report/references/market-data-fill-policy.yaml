@@ -1,0 +1,156 @@
+version: 1
+purpose: Fill canonical EOD HTML template market-data fields before rendering.
+default_report_window:
+  daily: previous Asia/Kolkata calendar day
+source_order:
+  - official_exchange:
+      sources:
+        - NSE India
+        - BSE India
+      use_for:
+        - final index/sector values when accessible
+        - official bhavcopy / market activity
+        - corporate announcements
+  - kite:
+      use_when: logged in and authorized
+      use_for:
+        - live quotes
+        - OHLC
+        - volume
+        - historical candles
+      fallback_if_unavailable: yfinance and public official pages
+      failure_rule: If Kite returns an error or no payload in the current Codex/MCP session, record Kite as a source-state failure and continue immediately with yfinance/public sources. Do not mark stock, sector, index, or Bank Nifty component prices as unavailable solely because Kite failed.
+  - yfinance:
+      use_when: official exchange automation is unavailable or slow
+      use_for:
+        - one_day_stock_close
+        - one_week_stock_history
+        - one_day_sector_pct
+        - one_week_index_history
+      note: Yahoo Finance data is report-support data and must be source-labeled.
+  - reputable_public_aggregators:
+      use_for:
+        - cross-checking market movers
+        - filling missing labels after price data is sourced
+fallback_labels:
+  allowed_only_after_source_attempts:
+    - Verify
+    - Login required
+    - Data unavailable
+    - Public preview only
+  disallowed_when_yfinance_has_data:
+    - ltp: Verify
+    - vol: Verify
+    - pct: Verify
+required_template_fields:
+  sectors:
+    path: DATA.sectors[].pct
+    type: number
+    fill_rule: Use one-day percent change for report date.
+  gainers:
+    path:
+      - DATA.gainers[].ltp
+      - DATA.gainers[].pct
+    fill_rule: Use close and percent change for report date from mapped symbol.
+  losers:
+    path:
+      - DATA.losers[].ltp
+      - DATA.losers[].pct
+    fill_rule: Use close and percent change for report date from mapped symbol.
+  active:
+    path:
+      - DATA.active[].ltp
+      - DATA.active[].vol
+    fill_rule: Use close and volume for report date from mapped symbol.
+  bank_nifty_components:
+    path:
+      - DATA.bankNiftyComp[].pct
+      - DATA.bankNiftyComp[].weight
+    type: number_and_display_string
+    fill_rule: Use one-day percent change for mapped bank stock. If the canonical template has no separate LTP column, encode EOD LTP plus weight tier in the existing display field, for example "Rs 749.60 · High", without changing the template shell.
+  weekly:
+    path: DATA.week
+    fill_rule: Use one-week Nifty close history when available.
+stock_symbol_map:
+  ASIAN PAINTS:
+    yfinance: ASIANPAINT.NS
+    kite: NSE:ASIANPAINT
+  ADANI ENT:
+    yfinance: ADANIENT.NS
+    kite: NSE:ADANIENT
+  TATA STEEL:
+    yfinance: TATASTEEL.NS
+    kite: NSE:TATASTEEL
+  HINDALCO:
+    yfinance: HINDALCO.NS
+    kite: NSE:HINDALCO
+  BEL:
+    yfinance: BEL.NS
+    kite: NSE:BEL
+  EICHER MOTORS:
+    yfinance: EICHERMOT.NS
+    kite: NSE:EICHERMOT
+  BAJAJ AUTO:
+    yfinance: BAJAJ-AUTO.NS
+    kite: NSE:BAJAJ-AUTO
+  INFOSYS:
+    yfinance: INFY.NS
+    kite: NSE:INFY
+  TECH MAHINDRA:
+    yfinance: TECHM.NS
+    kite: NSE:TECHM
+  SUN PHARMA:
+    yfinance: SUNPHARMA.NS
+    kite: NSE:SUNPHARMA
+  HDFC BANK:
+    yfinance: HDFCBANK.NS
+    kite: NSE:HDFCBANK
+  ICICI BANK:
+    yfinance: ICICIBANK.NS
+    kite: NSE:ICICIBANK
+  SBI:
+    yfinance: SBIN.NS
+    kite: NSE:SBIN
+  AXIS BANK:
+    yfinance: AXISBANK.NS
+    kite: NSE:AXISBANK
+  KOTAK BANK:
+    yfinance: KOTAKBANK.NS
+    kite: NSE:KOTAKBANK
+  INDUSIND:
+    yfinance: INDUSINDBK.NS
+    kite: NSE:INDUSINDBK
+problem_symbols:
+  M&M:
+    issue: The yfinance MCP wrapper rejects M&M.NS because of the ampersand.
+    preferred_fallbacks:
+      - Kite NSE:M&M after login
+      - official NSE/BSE quote page
+      - reputable public quote page with source label
+sector_symbol_map:
+  NIFTY 50:
+    yfinance: ^NSEI
+  BANK NIFTY:
+    yfinance: ^NSEBANK
+  NIFTY METAL:
+    yfinance: ^CNXMETAL
+  NIFTY IT:
+    yfinance: ^CNXIT
+  NIFTY AUTO:
+    yfinance: ^CNXAUTO
+  NIFTY FMCG:
+    yfinance: ^CNXFMCG
+  NIFTY PHARMA:
+    yfinance: ^CNXPHARMA
+  NIFTY REALTY:
+    yfinance: ^CNXREALTY
+  NIFTY ENERGY:
+    yfinance: ^CNXENERGY
+  NIFTY PSU BANK:
+    yfinance: ^CNXPSUBANK
+validation_expectations:
+  - Do not leave ltp:"Verify" for any stock present in stock_symbol_map when yfinance returned report-date data.
+  - If Kite fails but yfinance succeeds, state "Kite MCP quote call failed in this session; yfinance EOD used" in DATA.dq and continue.
+  - Do not put text strings in numeric percentage fields rendered by pctFmt().
+  - Record unavailable Kite login or failed symbols in DATA.dq.
+  - Preserve the canonical template shell and edit only DATA.

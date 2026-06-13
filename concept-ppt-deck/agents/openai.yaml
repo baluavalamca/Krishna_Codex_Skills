@@ -1,0 +1,8 @@
+interface:
+  display_name: "Concept PPT Deck"
+  short_description: "Create maroon-on-cream concept-explainer PowerPoint decks."
+  icon_small: "./assets/concept-ppt-deck-icon-small.png"
+  icon_large: "./assets/concept-ppt-deck-icon-large.png"
+  brand_color: "#9F1239"
+  default_prompt: "Use $concept-ppt-deck to create a maroon-on-cream PowerPoint concept deck about [topic] for [audience]."
+

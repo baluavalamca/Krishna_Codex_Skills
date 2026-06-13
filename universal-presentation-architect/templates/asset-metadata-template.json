@@ -1,0 +1,14 @@
+{
+  "asset_id": "icon-vector-database-outline-cyan",
+  "file_name": "icon-vector-database-outline-cyan.svg",
+  "asset_type": "icon",
+  "topic": "RAG",
+  "style": "technical-dark-outline",
+  "source": "AI-generated or free library",
+  "license": "verify before commercial use",
+  "created_date": "YYYY-MM-DD",
+  "recommended_use": ["RAG architecture", "Vector database slide"],
+  "tags": ["vector-db", "rag", "database"],
+  "themes": ["technical-dark", "ai-modern"],
+  "status": "approved"
+}

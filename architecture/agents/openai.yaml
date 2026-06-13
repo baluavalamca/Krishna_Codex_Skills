@@ -1,0 +1,8 @@
+interface:
+  display_name: "Architecture ADRs"
+  short_description: "Create research-grounded architecture decision records."
+  icon_small: "./assets/architecture-icon-small.png"
+  icon_large: "./assets/architecture-icon-large.png"
+  brand_color: "#1D4ED8"
+  default_prompt: "Use $architecture to create a research-grounded ADR for [decision] with official sources, assumptions, options, trade-offs, consequences, and action items."
+

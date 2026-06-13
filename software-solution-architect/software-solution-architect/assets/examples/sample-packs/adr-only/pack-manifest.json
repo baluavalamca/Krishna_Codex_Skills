@@ -1,0 +1,24 @@
+{
+  "created": "2026-05-08",
+  "requirement_summary": "# ADR-Only Requirement\n\nCreate an ADR comparing synchronous REST APIs, asynchronous messaging, and managed event streaming for order-status updates between internal systems and partner applications. Include integration contracts, failure handling, operability, scalability, and cost tradeoffs.\n",
+  "selected_templates": [
+    "adr.md",
+    "architecture-intake.md",
+    "architecture-vision.md",
+    "backup-dr-architecture.md",
+    "c4-diagram-pack.md",
+    "integration-architecture.md",
+    "nfr-catalog.md",
+    "solution-architecture-document.md"
+  ],
+  "selected_references": [
+    "official-research-guide.md",
+    "production-grade-rules.md",
+    "template-catalog.md"
+  ],
+  "validation": [
+    "Run scripts/validate_output.py against completed Markdown artifacts.",
+    "Run scripts/validate_drawio_xml.py for .drawio/.xml diagrams.",
+    "Run scripts/score_architecture_pack.py for readiness scoring."
+  ]
+}

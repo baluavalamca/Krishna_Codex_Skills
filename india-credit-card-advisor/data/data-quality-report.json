@@ -1,0 +1,18 @@
+{
+  "description": "Latest data quality and freshness report.",
+  "generated_on": "",
+  "card_master_summary": {
+    "total_cards": 0,
+    "high_confidence": 0,
+    "medium_confidence": 0,
+    "low_confidence": 0,
+    "stale_records": 0,
+    "review_required": 0
+  },
+  "offer_master_summary": {
+    "total_offers": 0,
+    "stale_offers": 0,
+    "targeted_offers": 0,
+    "review_required": 0
+  }
+}

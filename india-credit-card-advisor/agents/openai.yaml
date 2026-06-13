@@ -1,0 +1,8 @@
+interface:
+  display_name: "India Credit Card Advisor"
+  short_description: "Official-source Indian card advisor"
+  brand_color: "#0F766E"
+  default_prompt: "Use $india-credit-card-advisor to optimize my Indian credit cards using official issuer data and safe local preferences."
+
+policy:
+  allow_implicit_invocation: true

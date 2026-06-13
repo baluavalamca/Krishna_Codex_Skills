@@ -1,0 +1,8 @@
+interface:
+  display_name: "Technical Concept Visual Architect"
+  short_description: "Deep technical concept and code explanations"
+  brand_color: "#2F5BEA"
+  default_prompt: "Use $technical-concept-visual-architect to explain a technical concept with code flow, parameters, debugging, production risks, and a presentation-ready outline."
+
+policy:
+  allow_implicit_invocation: true
